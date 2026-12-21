@@ -611,6 +611,38 @@ body.hide .st:has(>input:checked) .stt{text-decoration:none}
 body.hide .st:has(>input:checked) .stt:after{content:" · item pendente";color:var(--gold);font-size:13px}
 
 </style>
+<style>
+.build-sheet{grid-template-columns:minmax(310px,35%) minmax(0,1fr)}
+.class-path{display:grid;gap:6px;margin:12px 0 10px}
+.class-path>div{display:flex;align-items:center;gap:12px;padding:9px 12px;background:#10111475;border-left:2px solid var(--c);border-radius:3px;line-height:1.4}
+.class-path small,.abilities small{display:block;font-size:13px;color:var(--dim)}
+.class-path strong{display:block;font-size:15px;color:var(--c)}
+.domain-grid{display:grid;grid-template-columns:repeat(4,8px);gap:5px;flex:none;margin:2px}
+.domain-grid i{width:8px;height:8px;border-radius:2px;background:#5b5864}
+.domain-grid .picked{background:var(--gold);outline:1px solid var(--gold);outline-offset:2px}
+.abilities{margin-top:16px;container-type:inline-size}
+.abilities h4{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:14px;margin:0 0 7px}
+.abilities h4 span{font-size:13px;color:var(--mint);font-variant-numeric:tabular-nums}
+.abilities table{font-size:14px;background:#11131677;font-variant-numeric:tabular-nums}
+.abilities th,.abilities td{padding:5px 3px;border-color:#ffffff18;line-height:1.4;text-align:center}
+.abilities th:first-child{text-align:left;padding-left:7px}
+.abilities thead th{font-weight:400;color:var(--dim);font-size:12px}
+.abilities th[scope=row]{font-weight:400}
+.abilities td:nth-child(3){color:var(--dim)}
+.abilities td:last-child{color:var(--c);font-weight:700;background:color-mix(in srgb,var(--c) 7%,transparent)}
+.abilities td.boost{color:var(--gold);font-weight:600}
+.abilities small{margin-top:7px;line-height:1.4}
+.amulet-points{margin-top:12px;font-size:14px}
+.amulet-points summary{cursor:pointer;color:var(--gold)}
+.build-choice+.build-choice{margin-top:7px}
+.build-choice>b{color:var(--c);font-weight:600;display:block;font-size:13px}
+.build-levels .level-tag{white-space:nowrap}
+.build-levels .build-choice .tt{margin:2px 0}
+@container(max-width:760px){.build-sheet{grid-template-columns:1fr}.build-description{padding:14px}.build-levels li{grid-template-columns:45px minmax(0,1fr)}}
+@container(max-width:275px){.abilities th,.abilities td{font-size:13px;padding:5px 2px}.abilities thead th{font-size:11px}.abilities th:first-child{padding-left:4px}.abilities h4{font-size:13px}}
+@container(max-width:370px){.build-description{padding:12px}.build-levels li{gap:7px}.class-path>div{padding:8px}.formation .tt{font-size:13px}}
+
+</style>
 <dialog id="build-dialog" aria-labelledby="build-heading">
  <header><h2 id="build-heading">Grupo e builds</h2><button type="button" class="btn" autofocus>Fechar</button></header>
  <div class="formation"></div>
@@ -688,6 +720,16 @@ helldusk_boots:["Helldusk Boots","Botas, muito raras","Ignora terreno difícil, 
 
 /* magias e habilidades: [nome em português, nome em inglês, efeito] */
 const SP={
+taumaturgia:["Taumaturgia","Thaumaturgy","Por 10 turnos, quem lançou o truque tem vantagem em testes de Intimidação e Atuação. Use com o personagem que conduz o diálogo."],
+trapaceiro:["Bênção do Trapaceiro","Blessing of the Trickster","Ação do Domínio da Enganação. Concede vantagem nos testes de Furtividade de outra criatura. Exige concentração.",null,true],
+enfeiticar:["Enfeitiçar Pessoa","Charm Person","Encanta um humanoide e concede vantagem em testes de Carisma no diálogo. No Honra, o alvo pode reagir mal quando o efeito terminar.",null,true],
+disfarce:["Disfarçar-se","Disguise Self","Mude de aparência para explorar ou conversar sob outra identidade.",null,true],
+favor:["Favor Divino","Divine Favour","Com concentração, suas armas causam mais 1d4 de dano radiante.",null,true],
+toque_gelido:["Toque Arrepiante","Bone Chill","Ataque à distância que impede o alvo de se curar até seu próximo turno.",null,true],
+bruxaria:["Bruxaria","Hex","Concentração. Seus ataques contra o alvo causam 1d6 de dano necrótico adicional por acerto. É uma magia diferente da Maldição da Arma da Danação.",null,true],
+repreensao:["Repreensão Infernal","Hellish Rebuke","Reação ao sofrer um ataque. Causa 2d10 de fogo no 1º círculo. Um teste de Destreza reduz o dano à metade.",null,true],
+choque:["Toque Chocante","Shocking Grasp","Ataque elétrico corpo a corpo. Se acertar, impede reações do alvo e facilita seu recuo.",null,true],
+resistencia:["Resistência","Resistance","Concentração. O alvo soma 1d4 aos testes de resistência.",null,true],
 onda:["Onda Trovejante","Thunderwave","Explosão curta de 2d8 trovejante. Quem falha no teste de Constituição é empurrado. Confira onde os alvos vão cair.",null,true],
 nebuloso:["Passo Nebuloso","Misty Step","Use uma ação bônus para se teleportar até 18 m para um espaço livre que você consiga ver.",null,true],
 escaldante:["Raio Ardente","Scorching Ray","Dispare três raios de fogo. Cada raio tem sua própria jogada de ataque e causa 2d6 se acertar.",null,true],
@@ -700,7 +742,7 @@ luz:["Luz","Light","Truque: faz um objeto ou criatura brilhar. Use em você para
 mao_magica:["Mão Mágica","Mage Hand","Mão espectral que pega objetos e puxa alavancas à distância."],
 ilusao_menor:["Ilusão Menor","Minor Illusion","Cria um som ou imagem que atrai inimigos para um ponto sem começar combate."],
 rajada:["Rajada Mística","Eldritch Blast","Truque: 1d10 de força por feixe. Ganha feixes extras nos níveis 5 e 10 de personagem; cada feixe pode mirar um alvo diferente."],
-maldicao:["Maldição do Arma da Danação","Hexblade's Curse","Ação bônus, 1x por descanso curto: contra o alvo você soma a proficiência ao dano, causa crítico com 19 ou 20 e recupera vida se ele morrer."],
+maldicao:["Maldição da Arma da Danação","Hexblade's Curse","Ação bônus, 1x por descanso curto: contra o alvo você soma a proficiência ao dano, causa crítico com 19 ou 20 e recupera vida se ele morrer."],
 armadura_agathys:["Armadura de Agathys","Armour of Agathys","Dá PV temporários e causa dano de frio a quem acerta você corpo a corpo enquanto eles durarem."],
 agonizante:["Rajada Agonizante","Agonizing Blast","Invocação: soma o seu Carisma ao dano de cada feixe da Rajada Mística."],
 repulsora:["Rajada Repulsora","Repelling Blast","Invocação: cada feixe da Rajada Mística empurra o alvo 4,5 m. Serve para jogar inimigos de beiradas."],
@@ -714,21 +756,21 @@ escuridao:["Escuridão","Darkness","Área de escuridão mágica (concentração)
 reflexos:["Reflexos","Mirror Image","Três cópias ilusórias suas fazem os ataques errarem mais; cada ataque que erra desfaz uma."],
 padrao:["Padrão Hipnótico","Hypnotic Pattern","Área: quem falhar no teste de Sabedoria fica incapacitado até levar dano ou a magia acabar (concentração)."],
 bola_fogo:["Bola de Fogo","Fireball","8d6 de fogo numa explosão de 4 m de raio; teste de Destreza para metade."],
-cao:["Cão da Profecia","Hound of Ill Omen","3 pontos de feitiçaria, ação bônus: um cão das sombras surge junto ao alvo; enquanto estiver ao lado dele, o alvo tem desvantagem nos testes contra as suas magias."],
+cao:["Cão da Profecia","Hound of Ill Omen","Com uma ação bônus e 3 pontos de feitiçaria, invoque Nimbus. A mordida dele pode aplicar um presságio ao alvo."],
 contramagica:["Contramágica","Counterspell","Reação: anula uma magia sendo lançada. Até o nível 3 anula sempre; acima disso, exige teste."],
 banimento:["Banimento","Banishment","Teste de Carisma: o alvo some do combate enquanto você mantiver a concentração."],
 conjurador:["Conjurador de Guerra","War Caster","Talento: vantagem nos testes de Constituição para manter concentração."],
 porta:["Porta Dimensional","Dimension Door","Teleporta você e um aliado adjacente até 18 m. Fuga de emergência."],
 imob_monstro:["Imobilizar Monstro","Hold Monster","Como Imobilizar Pessoa, mas em qualquer criatura. Paralisado não usa Ação Lendária."],
 cone_frio:["Cone de Frio","Cone of Cold","8d8 de frio em cone; teste de Constituição para metade."],
-armadura_arcana:["Armadura Arcana","Mage Armour","Sem armadura, a CA vira 13 + Destreza até o descanso longo. Combina com a Potent Robe."],
+armadura_arcana:["Armadura Arcana","Mage Armour","Sem armadura, a CA base vira 13 + modificador de Destreza até o descanso longo. Combina com a Potent Robe."],
 furia:["Fúria","Rage","Ação bônus: resistência a dano contundente, perfurante e cortante, dano extra corpo a corpo e vantagem em testes de Força. Em fúria não se lança magia nem se concentra."],
-defesa_sem_armadura:["Defesa sem Armadura","Unarmoured Defence","Sem armadura, CA = 10 + Destreza + Constituição."],
+defesa_sem_armadura:["Defesa sem Armadura","Unarmoured Defence","Sem armadura, a CA é 10 + os modificadores de Destreza e Constituição."],
 ataque_descuidado:["Ataque Descuidado","Reckless Attack","Vantagem nos ataques corpo a corpo no turno; em troca, os inimigos têm vantagem contra você até o seu próximo turno."],
 frenesi:["Frenesi","Frenzy","Use a ação bônus para entrar em Frenesi. Nos turnos seguintes, pode usá-la para atacar ou arremessar. O ataque extra de Frenesi acumula −1 nas jogadas de ataque até o nível 9."],
 ataque_extra1:["Ataque Extra","Extra Attack","Dois ataques por ação."],
 furia_insensata:["Fúria Insensata","Mindless Rage","Em fúria, não pode ser enfeitiçado nem amedrontado."],
-instinto_selvagem:["Instinto Selvagem","Feral Instinct","Vantagem na iniciativa."],
+instinto_selvagem:["Instinto Selvagem","Feral Instinct","+3 de iniciativa e imunidade a Surpresa."],
 furia_implacavel:["Fúria Implacável","Relentless Rage","Em fúria, ao cair a 0 PV faz um teste de Constituição para ficar com 1 PV."],
 defesa:["Defesa","Defence","Estilo de luta: +1 de CA usando armadura."],
 retomar:["Retomar o Fôlego","Second Wind","Ação bônus: cura 1d10 + nível de Guerreiro, 1x por descanso curto."],
@@ -744,7 +786,7 @@ indomavel:["Indomável","Indomitable","Repete um teste de resistência que falho
 reunir:["Reunir","Rally","Ação bônus: dá PV temporários a um aliado."],
 provocar:["Ataque Provocante","Goading Attack","Ataque + dado de superioridade; teste de Sabedoria ou o alvo tem desvantagem para atacar quem não for a Lae'zel."],
 ataque_extra:["Ataque Extra Aprimorado","Improved Extra Attack","Três ataques por ação."],
-sacerdote:["Sacerdote da Guerra","War Priest","Clérigo da Guerra: ataque extra com ação bônus algumas vezes por descanso."],
+sacerdote:["Sacerdote da Guerra","War Priest","Após atacar, use a ação bônus e uma carga para atacar outra vez. No primeiro nível de Clérigo da Guerra, são três cargas por descanso longo."],
 orientacao:["Orientação","Guidance","Truque: +1d4 no próximo teste de perícia de um aliado. Use antes de toda conversa difícil."],
 prot_bem_mal:["Proteção contra o Bem e o Mal","Protection from Evil and Good","Aberrações, celestiais, elementais, fadas, corruptores e mortos-vivos têm desvantagem para atacar o alvo e não podem enfeitiçá-lo nem amedrontá-lo."],
 escudo_fe:["Escudo da Fé","Shield of Faith","+2 de CA em um aliado (concentração)."],
@@ -754,7 +796,7 @@ comando:["Comando","Command","Uma palavra (Parar, Aproximar, Fugir, Largar, Rast
 pal_cur:["Palavra Curativa","Healing Word","Ação bônus, à distância: cura um aliado, inclusive caído, sem gastar a ação."],
 bencao:["Bênção","Bless","Até 3 aliados somam 1d4 em ataques e testes de resistência (concentração)."],
 duplicidade:["Invocar Duplicidade","Invoke Duplicity","Canalizar Divindade: cria uma cópia ilusória; você e aliados têm vantagem contra inimigos perto dela."],
-passos:["Passos sem Pegadas","Pass without Trace","+10 em Furtividade para o grupo todo. Abre combates com surpresa."],
+passos:["Passos sem Pegadas","Pass without Trace","Com concentração, concede +10 nos testes de Furtividade dos aliados próximos."],
 silencio:["Silêncio","Silence","Esfera onde ninguém lança magias com componente verbal. Corta conjuradores e o canto das harpias."],
 guardioes:["Guardiões Espirituais","Spirit Guardians","Aura em volta da clériga (concentração): inimigos que entram ou começam o turno nela levam 3d8 radiante (Sabedoria para metade) e ficam lentos."],
 pal_cur_massa:["Palavra Curativa em Massa","Mass Healing Word","Ação bônus: cura até 6 aliados à distância de uma vez."],
@@ -838,59 +880,59 @@ function chip(t,k,withLink=true){const d=(t==="i"?IT:SP)[k];if(!d)return esc(k);
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>chip(t,k));
 
 const PARTY=[
- {k:"vc",cls:"Feiticeiro 10 (Magia das Trevas) / Bruxo 2 (Arma da Danação)",role:"Controle e dano à distância, rosto do grupo e fechaduras. Meio-Orc, Charlatão. FOR 8 DES 14 CON 16 INT 8 SAB 10 CAR 17.",
-  note:"Quando pegar a Potent Robe (Ato 2), troque {s:misseis} por {s:armadura_arcana}.",
-  lv:[[1,"Feiticeiro 1, Magia das Trevas","Truques {s:raio_fogo}, {s:luz}, {s:mao_magica} e {s:ilusao_menor}; magias {s:escudo} e {s:sono}; {s:forca_tumulo} e {s:olhos_escuridao}"],
-  [2,"Bruxo 1, Arma da Danação","Armadura média e escudo; {s:maldicao}; truque {s:rajada}; magia {s:armadura_agathys}"],
-  [3,"Bruxo 2","Invocações {s:agonizante} e {s:repulsora}"],
-  [4,"Feiticeiro 2","Metamagia {s:duplicada} e {s:cuidadosa}; magia {s:misseis}"],
-  [5,"Feiticeiro 3","Metamagia {s:acelerada}; magia {s:imobilizar}; {s:escuridao} com pontos de feitiçaria"],
-  [6,"Feiticeiro 4","Talento: +2 Carisma; magia {s:reflexos}"],
-  [7,"Feiticeiro 5","Magia {s:padrao}; troque {s:sono} por {s:bola_fogo}"],
-  [8,"Feiticeiro 6","{s:cao}; magia {s:contramagica}"],
-  [9,"Feiticeiro 7","Magia {s:banimento}"],
-  [10,"Feiticeiro 8","Talento {s:conjurador}; magia {s:porta}"],
-  [11,"Feiticeiro 9","Magia {s:imob_monstro}"],
-  [12,"Feiticeiro 10","Metamagia {s:elevada}; magia {s:cone_frio}"]]},
- {k:"ka",cls:"Bárbaro 12 (Berserker)",role:"Linha de frente principal: aguenta o dano e bate forte. Respec no Withers: FOR 17 DES 14 CON 16 INT 8 SAB 10 CAR 8.",
-  lv:[[1,"Bárbaro 1","{s:furia} e {s:defesa_sem_armadura}"],
-  [2,"Bárbaro 2","{s:ataque_descuidado} e Sentido de Perigo"],
-  [3,"Bárbaro 3, Berserker","{s:frenesi}"],
-  [4,"Bárbaro 4","Talento {s:gwm}"],
-  [5,"Bárbaro 5","{s:ataque_extra1} e Movimento Rápido"],
-  [6,"Bárbaro 6","{s:furia_insensata}"],
-  [7,"Bárbaro 7","{s:instinto_selvagem}"],
-  [8,"Bárbaro 8","Talento: +2 Força"],
-  [9,"Bárbaro 9","Crítico Brutal"],
-  [10,"Bárbaro 10","Presença Intimidadora"],
-  [11,"Bárbaro 11","{s:furia_implacavel}"],
-  [12,"Bárbaro 12","Talento {s:alerta}"]]},
- {k:"lz",cls:"Guerreiro 11 (Mestre de Batalha) / Clérigo 1 (Domínio da Guerra)",role:"Segunda linha de frente, com controle pelas manobras. Respec no Withers: FOR 17 DES 16 CON 14 INT 8 SAB 10 CAR 8.",
-  lv:[[1,"Guerreiro 1","Estilo de luta {s:defesa}; {s:retomar}"],
-  [2,"Guerreiro 2","{s:surto}"],
-  [3,"Guerreiro 3, Mestre de Batalha","Manobras {s:precisao}, {s:desarmar} e {s:derrubar}"],
-  [4,"Guerreiro 4","Talento {s:gwm}"],
-  [5,"Guerreiro 5","{s:ataque_extra1}"],
-  [6,"Guerreiro 6","Talento: +2 Força"],
-  [7,"Guerreiro 7","Manobras {s:empurrar} e {s:riposte}"],
-  [8,"Guerreiro 8","Talento {s:alerta}"],
-  [9,"Guerreiro 9","{s:indomavel}"],
-  [10,"Guerreiro 10","Manobras {s:reunir} e {s:provocar}"],
-  [11,"Guerreiro 11","{s:ataque_extra}"],
-  [12,"Clérigo 1, Domínio da Guerra","Divindade Vlaakith; {s:sacerdote}; truques {s:orientacao} e Taumaturgia; prepare {s:escudo_fe} e {s:prot_bem_mal}"]]},
- {k:"sh",cls:"Clérigo 12 (Domínio da Trapaça)",role:"Cura, Guardiões Espirituais e controle, logo atrás das duas linhas de frente. Respec no Withers: FOR 8 DES 15 CON 16 INT 8 SAB 17 CAR 8.",
-  lv:[[1,"Clérigo 1, Domínio da Trapaça","Truques {s:orientacao}, {s:chama_sagrada} e Taumaturgia; prepare {s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}"],
-  [2,"Clérigo 2","{s:duplicidade}"],
-  [3,"Clérigo 3","Prepare {s:calmaria} para as harpias. Depois, use {s:silencio} e {s:imobilizar}. O domínio concede {s:passos}."],
-  [4,"Clérigo 4","Talento {s:conjurador}"],
-  [5,"Clérigo 5","Prepare {s:guardioes}, {s:pal_cur_massa} e {s:revivificar}"],
-  [6,"Clérigo 6","Manto de Sombras (Canalizar Divindade: fica invisível)"],
-  [7,"Clérigo 7","Prepare {s:protecao_morte} e {s:banimento}"],
-  [8,"Clérigo 8","Talento: +2 Sabedoria"],
-  [9,"Clérigo 9","Prepare Restauração Maior"],
-  [10,"Clérigo 10","Intervenção Divina"],
-  [11,"Clérigo 11","Prepare {s:banquete}"],
-  [12,"Clérigo 12","Talento: +2 Sabedoria"]]}
+ {k:"vc",cls:"Feiticeiro 10 / Bruxo 2",role:"Ataque de longe e conduza os diálogos. Meio-orc com antecedente Charlatão. Em perícias, escolha Persuasão e Intuição.",
+  note:"Ao obter a Potent Robe, troque {s:misseis} por {s:armadura_arcana} na próxima subida de nível de Feiticeiro.",
+  lv:[[1,"Feiticeiro 1 · Magia das Trevas","Truques · escolha 4~{s:raio_fogo}, {s:luz}, {s:mao_magica} e {s:ilusao_menor}.|Magias · escolha 2~{s:escudo} e {s:sono}.|Automático~{s:forca_tumulo} e {s:olhos_escuridao}."],
+  [2,"Adicione Bruxo 1 · Arma da Danação","Truques · escolha 2~{s:rajada} e {s:toque_gelido}.|Magias · escolha 2~{s:armadura_agathys} e {s:bruxaria}.|Automático~{s:maldicao}, vínculo com a arma e proficiência com armadura média, escudos e armas marciais."],
+  [3,"Bruxo 2","Invocações · escolha 2~{s:agonizante} e {s:repulsora}.|Nova magia~{s:repreensao}. Mantenha as outras."],
+  [4,"Volte a Feiticeiro 2","Metamagia~{s:duplicada} e {s:cuidadosa}.|Nova magia~{s:misseis}."],
+  [5,"Feiticeiro 3","Escolhas~{s:acelerada} e {s:imobilizar}.|Automático~{s:escuridao} pela subclasse."],
+  [6,"Feiticeiro 4","Aumento de atributo~+2 Carisma, de 17 para 19. Com o +1 do cabelo da Ethel, chega a 20.|Truque e magia~{s:raio_gelo} e {s:reflexos}."],
+  [7,"Feiticeiro 5","Aprenda {s:padrao}. Troque {s:sono} por {s:bola_fogo}."],
+  [8,"Feiticeiro 6","Aprenda {s:contramagica}. A subclasse concede {s:cao}."],
+  [9,"Feiticeiro 7","Aprenda {s:banimento}."],
+  [10,"Feiticeiro 8","Escolha o talento {s:conjurador} e aprenda {s:porta}."],
+  [11,"Feiticeiro 9","Aprenda {s:imob_monstro}."],
+  [12,"Feiticeiro 10","Metamagia~{s:elevada}.|Truque e magia~{s:choque} e {s:cone_frio}."]]},
+ {k:"ka",cls:"Bárbara 12",role:"Entre na linha de frente junto da Lae'zel. Mantenha Bárbaro e evite armadura pesada para aproveitar a Fúria.",
+  lv:[[1,"Bárbara 1","Automático~{s:furia} e {s:defesa_sem_armadura}. Karlach já possui o truque {s:taumaturgia} como tiefling de Zariel."],
+  [2,"Bárbara 2","Automático~{s:ataque_descuidado} e Sentido de Perigo."],
+  [3,"Bárbara 3 · Berserker","Escolha Berserker. {s:frenesi} substitui a Fúria e libera Golpe Frenético e Arremesso Enfurecido."],
+  [4,"Bárbara 4","Talento~{s:gwm}. Desative a penalidade de −5 quando a chance de acertar estiver baixa."],
+  [5,"Bárbara 5","Automático~{s:ataque_extra1} e Movimento Rápido."],
+  [6,"Bárbara 6","Automático~{s:furia_insensata}."],
+  [7,"Bárbara 7","Automático~{s:instinto_selvagem}."],
+  [8,"Bárbara 8","Aumento de atributo~+2 Força, de 17 para 19."],
+  [9,"Bárbara 9","Automático~Crítico Brutal."],
+  [10,"Bárbara 10","Automático~Presença Intimidadora."],
+  [11,"Bárbara 11","Automático~{s:furia_implacavel}."],
+  [12,"Bárbara 12","Talento~{s:alerta}. O bônus de iniciativa se soma ao Instinto Selvagem."]]},
+ {k:"lz",cls:"Guerreira 11 / Clériga 1",role:"Controle a linha de frente com manobras. Mantenha os 11 níveis de Guerreiro para ter três ataques antes de adicionar Clérigo.",
+  lv:[[1,"Guerreira 1","Estilo de luta~{s:defesa}.|Automático~{s:retomar}."],
+  [2,"Guerreira 2","Automático~{s:surto}."],
+  [3,"Guerreira 3 · Mestre de Batalha","Manobras · escolha 3~{s:precisao}, {s:desarmar} e {s:derrubar}."],
+  [4,"Guerreira 4","Talento~{s:gwm}."],
+  [5,"Guerreira 5","Automático~{s:ataque_extra1}."],
+  [6,"Guerreira 6","Aumento de atributo~+2 Força, de 17 para 19."],
+  [7,"Guerreira 7","Manobras · escolha 2~{s:empurrar} e {s:riposte}."],
+  [8,"Guerreira 8","Talento~{s:alerta}."],
+  [9,"Guerreira 9","Automático~{s:indomavel}."],
+  [10,"Guerreira 10","Manobras · escolha 2~{s:reunir} e {s:provocar}. Os dados de superioridade passam a d10."],
+  [11,"Guerreira 11","Automático~{s:ataque_extra}."],
+  [12,"Adicione Clériga 1 · Domínio da Guerra","Divindade~Vlaakith.|Truques · escolha 3~{s:orientacao}, {s:taumaturgia} e {s:luz}.|Prepare 1 magia com Sabedoria 10~{s:prot_bem_mal}.|Automático~{s:sacerdote}. {s:favor} e {s:escudo_fe} já ficam preparados."]]},
+ {k:"sh",cls:"Clériga 12",role:"Cure e controle atrás da linha de frente. No Withers, mantenha a classe Clérigo e selecione o domínio na primeira tela. A divindade inicial é Shar.",
+  lv:[[1,"Clériga 1 · Domínio da Enganação","Truques · escolha 3~{s:orientacao}, {s:chama_sagrada} e {s:taumaturgia}.|Prepare 4 magias com Sabedoria 17~{s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}.|Ação do domínio~{s:trapaceiro}.|Sempre preparadas pelo domínio~{s:enfeiticar} e {s:disfarce}. Estas duas não ocupam suas quatro escolhas."],
+  [2,"Clériga 2","Prepare mais uma~{s:criar_agua}.|Automático~Canalizar Divindade, Expulsar Mortos-Vivos e {s:duplicidade}."],
+  [3,"Clériga 3","Prepare antes das harpias~{s:calmaria}. Depois, troque as magias conforme a luta para usar {s:silencio} ou {s:imobilizar}.|Sempre preparadas pelo domínio~{s:reflexos} e {s:passos}."],
+  [4,"Clériga 4","Talento e truque~{s:conjurador} e {s:luz}."],
+  [5,"Clériga 5","Priorize~{s:guardioes}, {s:pal_cur_massa} e {s:revivificar}.|Sempre preparadas pelo domínio~Rogar Maldição e Medo."],
+  [6,"Clériga 6","Automático~Manto de Sombras. Use Canalizar Divindade para se tornar invisível em uma área obscurecida."],
+  [7,"Clériga 7","Priorize~{s:protecao_morte} e {s:banimento}.|Sempre preparadas pelo domínio~{s:porta} e Metamorfose."],
+  [8,"Clériga 8","Aumento de atributo~+2 Sabedoria, de 17 para 19.|Automático~Golpe Divino de veneno."],
+  [9,"Clériga 9","Priorize~Restauração Maior.|Sempre preparadas pelo domínio~Dominar Pessoa e Aparência."],
+  [10,"Clériga 10","Truque~{s:resistencia}.|Automático~Intervenção Divina. Guarde o uso único para uma emergência."],
+  [11,"Clériga 11","Prepare {s:banquete} antes de lutas importantes."],
+  [12,"Clériga 12","Aumento de atributo~+1 Sabedoria (19 → 20) e +1 Destreza (15 → 16). O limite do talento é 20 por atributo."]]}
 ];
 const PARTYWHY=[
  "**Praia, nível 2.** você, Lae'zel, Shadowheart e Gale. O Gale tem {s:raio_fogo}, que acende os braseiros da cripta. Recrute também o Astarion e deixe no acampamento como reserva para fechaduras difíceis.",
@@ -1089,7 +1131,7 @@ const ACTS=[
   {id:"a3-4",t:"Sorcerous Sundries",lv:"11",map:"b",find:"Sorcerous Sundries",p:["O Rolan ou a projeção do Lorroakan vendem o Birthright e o Ring of Regeneration."],items:[["i3-3","birthright","vc",""],["i3-4","regen","ka",""]]},
   {id:"a3-5",t:"Forge of the Nine (Dammon)",lv:"11",map:"b",find:"Forge of the Nine",p:["O Dammon vende as duas peças mais caras do grupo. Junte ouro desde o fim do Ato 2."],items:[["i3-5","legacy","lz","2.100 po no Honra."],["i3-6","persistence","sh",""]]}]},
  {t:"House of Hope",steps:[
-  {id:"a3-6",t:"Archive: Amulet of Greater Health",lv:"12",map:"b",find:"House of Hope",p:["No Archive, o amuleto fica no pedestal da esquerda. Pegue com Prestidigitação CD 20 ou troque por um item de mesmo peso."],items:[["i3-7","greaterhealth","vc","No respec, ponha Constituição 8 e use os pontos em Carisma e Destreza."]]},
+  {id:"a3-6",t:"Archive: Amulet of Greater Health",lv:"12",map:"b",find:"House of Hope",p:["No Archive, o amuleto fica no pedestal da esquerda. Pegue com Prestidigitação CD 20 ou troque por um item de mesmo peso."],items:[["i3-7","greaterhealth","vc","Só reduza a Constituição para 8 enquanto usar o amuleto. Consulte a segunda tabela de atributos na ficha de Você."]]},
   {id:"a3-7",t:"Raphael",lv:"12",map:"b",p:["Ligue os quatro pilares com barris e pegue o Raphael e o Yurgir na mesma explosão."],items:[["i3-8","helldusk_armour","ka","CA 21 na Karlach sem exigir proficiência."]]},
   {id:"a3-8",t:"Haarlep, no Boudoir",lv:"12",map:"b",p:["A Haarlep usa as Helldusk Gloves."],items:[["i3-9","helldusk_gloves","ka",""]]}]},
  {t:"Chefes no nível 12",steps:[
@@ -1144,20 +1186,20 @@ function invHtml(a){return `<div class="inv">${OWN.map((k,ci)=>`<article class="
  return `<div class="slot${empty?" empty":""}${si===0||si===7?" wide":""}"><span class="sl"><svg aria-hidden="true"><use href="#ic-${SLOTICON[si]}"/></svg>${SLOTS[si]}</span><span class="now">${empty?"vazio":fmt(now)}</span>${bf.length?`<span class="bf">antes: ${bf.map(fmt).join(", depois ")}</span>`:""}</div>`}).join("")}</div></article>`).join("")}</div>`}
 // No início, mantenha o mago padrão. O passo da troca é independente do nível.
 const initialBuilds=[
- {k:"ga",cls:"Mago da Evocação",tag:"Mago",role:"Ataque à distância e controle. Mantenha a classe e os atributos originais para economizar 100 po no Withers.",
+ {k:"ga",cls:"Mago 1 a 3",tag:"Mago",role:"Ataque à distância e controle. Mantenha a classe inicial. Use o terreno para atacar sem ficar exposto.",
   equipment:"Use a túnica e o cajado iniciais. Equipe um escudo comum na outra mão. Evite peças classificadas como armadura.",
   lv:[
-   [1,"Grimório inicial","Prepare {s:armadura_arcana}, {s:misseis}, {s:graxa} e {s:onda}. Após cada descanso longo, lance Armadura Arcana e mantenha a magia preparada."],
-   [2,"Escola de Evocação","Aprenda {s:escudo} e {s:queda_suave}. Prepare Escudo Arcano como quinta magia. Após lançar Armadura Arcana, use Recuperação Arcana fora de combate para repor o espaço gasto."],
-   [3,"Magias de 2º círculo","Aprenda e prepare {s:nebuloso} e {s:escaldante}. Tire Onda Trovejante da lista. Use o teleporte para sair do corpo a corpo e os raios para focar um alvo."]],
+   [1,"Grimório inicial","Prepare 4 magias~{s:armadura_arcana}, {s:misseis}, {s:graxa} e {s:onda}.|Após o descanso longo~Lance Armadura Arcana e mantenha a magia preparada."],
+   [2,"Escola de Evocação","Aprenda 2 magias~{s:escudo} e {s:queda_suave}. Prepare Escudo Arcano como quinta magia. Use Recuperação Arcana fora de combate para repor o espaço gasto com Armadura Arcana.|Automático~Esculpir Magias protege aliados de dano nas suas evocações em área. Aprender evocações por pergaminho custa metade do ouro."],
+   [3,"Magias de 2º círculo","Aprenda 2 magias~{s:nebuloso} e {s:escaldante}.|Prepare 6 no total~Mantenha as cinco do nível 2, retire Onda Trovejante e inclua as duas novas."]],
   note:"Na cripta, acenda os braseiros com {s:raio_fogo}. Nas harpias, concentre os {s:misseis} na que estiver cantando."},
- {k:"vc",cls:"Feiticeiro 1 / Bruxo 2",tag:"Feiticeiro",role:"Cuide dos diálogos e ataque de longe. Comece como Feiticeiro de Magia das Trevas. FOR 8 DES 14 CON 16 INT 8 SAB 10 CAR 17.",
+ {k:"vc",cls:"Feiticeiro 1 / Bruxo 2",tag:"Feiticeiro",role:"Cuide dos diálogos e ataque de longe. Comece como Feiticeiro de Magia das Trevas.",
   equipment:"No nível 2, equipe armadura média e escudo. Se só tiver um escudo sobrando, priorize quem estiver mais exposto.",
   note:"Guarde {s:sono} para inimigos vivos com pouca vida. Na cripta, use {s:rajada} contra os esqueletos."},
- {k:"lz",cls:"Guerreira • Mestre de Batalha",tag:"Guerreira",role:"Segure a linha de frente sozinha. Se refizer os atributos com Withers, use FOR 17 DES 16 CON 14 INT 8 SAB 10 CAR 8.",
+ {k:"lz",cls:"Guerreira 1 a 3",tag:"Guerreira",role:"Segure a linha de frente sozinha.",
   equipment:"Mantenha a armadura githyanki. Use a Everburn Blade se conseguiu desarmar Zhalk. A arma inicial também serve.",
   note:"Bloqueie portas e passagens. Use {s:surto} para derrubar uma ameaça antes que ela aja."},
- {k:"sh",cls:"Clériga da Trapaça",tag:"Clériga",role:"Proteja o grupo atrás da Lae'zel. Se refizer os atributos com Withers, use FOR 8 DES 15 CON 16 INT 8 SAB 17 CAR 8.",
+ {k:"sh",cls:"Clériga 1 a 3",tag:"Clériga",role:"Proteja o grupo atrás da Lae'zel. Após liberar Withers, refaça os atributos e escolha os truques abaixo.",
   equipment:"Use maça e escudo. Na Grove, priorize o anel The Whispering Promise e o Safeguard Shield.",
   note:"Guarde uma ação bônus e um espaço para {s:pal_cur} se um aliado cair. Nas harpias, mantenha {s:calmaria}."}
 ].map(p=>p.lv?p:{...p,lv:PARTY.find(b=>b.k===p.k).lv.slice(0,3)});
@@ -1177,6 +1219,54 @@ function buildStepLink(id){
  if(id===switchStep)return buildShortcut("ka","Build da Karlach · Berserker");
  return "";
 }
+// Atributos na ordem da tela de criação. Os dois bônus não gastam pontos.
+const abilityNames=["Força","Destreza","Constituição","Inteligência","Sabedoria","Carisma"];
+const pointCosts=[0,1,2,3,4,5,7,9]; // valores 8 a 15
+const allocations={
+ vc:{base:[8,14,15,8,10,15],plus2:5,plus1:2,origin:"Criação"},
+ ga:{base:[8,13,14,15,10,12],plus2:3,plus1:2,origin:"Ao recrutar"},
+ ka:{base:[15,14,15,8,10,8],plus2:0,plus1:2,origin:"Withers"},
+ lz:{base:[15,15,14,8,10,8],plus2:0,plus1:1,origin:"Withers"},
+ sh:{base:[8,15,15,8,15,8],plus2:4,plus1:2,origin:"Withers"},
+ amulet:{base:[8,15,8,10,14,15],plus2:5,plus1:1,origin:"Com amuleto"}
+};
+function pointsTable(key){
+ const {base,plus2,plus1,origin}=allocations[key];
+ const used=base.reduce((sum,v)=>sum+pointCosts[v-8],0);
+ return `<section class="abilities" data-points="${key}">
+ <h4>Atributos · ${origin}<span>${used}/27 pts</span></h4>
+ <table aria-label="Atributos de nível 1 · ${origin}">
+  <thead><tr><th scope="col">Atributo</th><th scope="col">Base</th><th scope="col" title="Pontos gastos">Custo</th><th scope="col">Bônus</th><th scope="col">Total</th></tr></thead>
+  <tbody>${base.map((v,i)=>{
+   const bonus=i===plus2?2:i===plus1?1:0;
+   return `<tr><th scope="row">${abilityNames[i]}</th><td>${v}</td><td>${pointCosts[v-8]}</td><td class="${bonus?"boost":""}">${bonus?"+"+bonus:"–"}</td><td>${v+bonus}</td></tr>`;
+  }).join("")}</tbody>
+ </table>
+ <small>${key==="ga"?"Valores padrão de Gale. Pode mantê-los sem pagar ao Withers.":"Ajuste a base, marque +2 em "+abilityNames[plus2]+" e +1 em "+abilityNames[plus1]+". Confira o total antes dos talentos."}</small>
+ </section>`;
+}
+const paths={
+ vc:[[1,"Magia das Trevas","Shadow Magic"],[2,"Arma da Danação","Hexblade"]],
+ ga:[[2,"Escola de Evocação","Evocation School"]],
+ ka:[[3,"Berserker","Berserker"]],
+ lz:[[3,"Mestre de Batalha","Battle Master"],[12,"Domínio da Guerra","War Domain",8]],
+ sh:[[1,"Domínio da Enganação","Trickery Domain",7]]
+};
+function classPath(key,limit){
+ return `<div class="class-path">${paths[key].filter(([n])=>n<=limit).map(([n,title,en,cell])=>`<div>
+ ${cell?`<span class="domain-grid" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="${i===cell-1?"picked":""}"></i>`).join("")}</span>`:""}
+ <div><small>Nv ${n} · ${cell?"Escolher Domínio":"Subclasse"}</small>
+ <strong>${title}</strong>${en!==title?`<small lang="en">${en}</small>`:""}</div></div>`).join("")}</div>`;
+}
+function buildLine(str){
+ return str.split("|").map(row=>{
+  const parts=row.split("~");
+  return parts.length===2?`<div class="build-choice"><b>${esc(parts[0])}</b> ${fmt(parts[1])}</div>`:fmt(row);
+ }).join("");
+}
+const buildLinks={"#gale":["ga","ga"],"#karlach":["ka","ka"],"#shadowheart":["ka","sh"],"#laezel":["ka","lz"],"#voce":["ka","vc"]};
+
+
 function displayBuild(root,stage,key=stage){
  const {group,description}=buildScenes[stage];
  const p=group.find(row=>row.k===key)||group[0];
@@ -1192,12 +1282,15 @@ function displayBuild(root,stage,key=stage){
    <article class="build-sheet" style="--c:${AVC[p.k]}">
    <div class="build-description">
     <h3>${esc(NAMES[p.k])}</h3><strong>${esc(p.cls)}</strong>
+    ${classPath(p.k,p.lv.length)}
     <p>${esc(p.role)}</p>
+    ${pointsTable(p.k)}
+    ${p.k==="vc"&&!fromGale?`<details class="amulet-points"><summary>Ato 3 · Com Amulet of Greater Health</summary><p>Refaça os atributos só depois de equipar o amuleto. Ele fixa Constituição em 23. Sem ele, o valor volta a 8.</p>${pointsTable("amulet")}</details>`:""}
     ${p.equipment?`<h4>Equipamento inicial</h4><p>${esc(p.equipment)}</p>`:""}
     ${p.note?`<p class="build-advice">${fmt(p.note)}</p>`:""}
     ${p.k==="ga"?'<a href="https://bg3.wiki/wiki/Evocation_School" rel="noopener noreferrer" target="_blank">Escola de Evocação ↗</a>':""}
    </div>
-   <ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${fmt(s)}</div></div></li>`).join("")}</ol>
+   <ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${buildLine(s)}</div></div></li>`).join("")}</ol>
    </article>
    ${fromGale?`<div class="handoff"><div><strong>Quando trocar o Gale</strong> Na Risen Road, recupere os itens emprestados ao Gale e mande-o ao acampamento. Recrute Karlach e escolha Berserker no nível 3.</div><button type="button" data-jump-swap>Ver a troca no passo 17 →</button></div>`:""}`;
  markBuildLevel(root);
@@ -1214,15 +1307,15 @@ function markBuildLevel(root){
   else row.removeAttribute("aria-current");
  }
 }
-function openBuild(stage){
+function openBuild(stage,key=stage){
  closeIndex();
- displayBuild(buildDialog.querySelector(".formation"),stage);
+ displayBuild(buildDialog.querySelector(".formation"),stage,key);
  if(!buildDialog.open)buildDialog.showModal();
  buildDialog.scrollTop=0;
 }
 function followBuildLink(){
- if(location.hash==="#gale")openBuild("ga");
- else if(location.hash==="#karlach")openBuild("ka");
+ const selected=buildLinks[location.hash];
+ if(selected)openBuild(...selected);
 }
 window.addEventListener("hashchange",followBuildLink);
 window.addEventListener("DOMContentLoaded",followBuildLink,{once:true});
@@ -1253,13 +1346,13 @@ document.addEventListener("click",e=>{
  const attr=btn.hasAttribute("data-phase")?"data-phase":btn.hasAttribute("data-member-key")?"data-member-key":null;
  if(!attr)return;
  const val=btn.getAttribute(attr);
- displayBuild(root,btn.dataset.phase||root.dataset.stage,btn.dataset.memberKey);
+ displayBuild(root,btn.dataset.phase||root.dataset.stage,btn.dataset.memberKey||root.dataset.member);
  root.querySelector(`[${attr}="${val}"]`).focus({preventScroll:true});
 });
 buildDialog.addEventListener("close",()=>{
  if(buildDialog.open)return;
  hide();buildDialog.querySelector(".formation").replaceChildren();
- if(["#gale","#karlach"].includes(location.hash)&&location.protocol.startsWith("http"))
+ if(buildLinks[location.hash]&&location.protocol.startsWith("http"))
   history.replaceState(history.state,"",location.pathname+location.search);
 });
 buildDialog.querySelector("button").onclick=()=>buildDialog.close();
