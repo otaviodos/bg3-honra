@@ -643,6 +643,20 @@ body.hide .st:has(>input:checked) .stt:after{content:" · item pendente";color:v
 @container(max-width:370px){.build-description{padding:12px}.build-levels li{gap:7px}.class-path>div{padding:8px}.formation .tt{font-size:13px}}
 
 </style>
+<style>
+.prep-book{margin:12px;border:1px solid #42675f;background:#172825;border-radius:6px;font-size:14px}
+.prep-book>summary{color:var(--mint);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+.prep-book>summary::-webkit-details-marker{display:none}
+.prep-book>summary:after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;flex:none;margin:0 3px}
+.prep-book[open]>summary:after{transform:rotate(225deg)}
+.prep-book>summary small{display:block;color:#c6d8d4;font-size:13px;font-weight:400}
+.prep-book kbd{display:inline-block;vertical-align:middle;border-radius:4px;border:1px solid #649b8f;padding:0 5px;font:600 12px/18px "Segoe UI",sans-serif}
+.prep-content{padding:0 13px 4px}
+.prep-content p{margin:0 0 10px}
+.prep-row{display:grid;grid-template-columns:42px 1fr;gap:6px;border-top:1px solid #324642;padding:8px 0}
+.prep-row b{color:var(--mint)}
+@container(max-width:470px){.prep-book{margin:10px 8px}.prep-book>summary{font-size:14px;padding:9px}.prep-content{padding:0 9px 4px}.prep-row{grid-template-columns:35px 1fr}}
+</style>
 <dialog id="build-dialog" aria-labelledby="build-heading">
  <header><h2 id="build-heading">Grupo e builds</h2><button type="button" class="btn" autofocus>Fechar</button></header>
  <div class="formation"></div>
@@ -919,19 +933,19 @@ const PARTY=[
   [9,"Guerreira 9","Automático~{s:indomavel}."],
   [10,"Guerreira 10","Manobras · escolha 2~{s:reunir} e {s:provocar}. Os dados de superioridade passam a d10."],
   [11,"Guerreira 11","Automático~{s:ataque_extra}."],
-  [12,"Adicione Clériga 1 · Domínio da Guerra","Divindade~Vlaakith.|Truques · escolha 3~{s:orientacao}, {s:taumaturgia} e {s:luz}.|Prepare 1 magia com Sabedoria 10~{s:prot_bem_mal}.|Automático~{s:sacerdote}. {s:favor} e {s:escudo_fe} já ficam preparados."]]},
- {k:"sh",cls:"Clériga 12",role:"Cure e controle atrás da linha de frente. No Withers, mantenha a classe Clérigo e selecione o domínio na primeira tela. A divindade inicial é Shar.",
-  lv:[[1,"Clériga 1 · Domínio da Enganação","Truques · escolha 3~{s:orientacao}, {s:chama_sagrada} e {s:taumaturgia}.|Prepare 4 magias com Sabedoria 17~{s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}.|Ação do domínio~{s:trapaceiro}.|Sempre preparadas pelo domínio~{s:enfeiticar} e {s:disfarce}. Estas duas não ocupam suas quatro escolhas."],
-  [2,"Clériga 2","Prepare mais uma~{s:criar_agua}.|Automático~Canalizar Divindade, Expulsar Mortos-Vivos e {s:duplicidade}."],
-  [3,"Clériga 3","Prepare antes das harpias~{s:calmaria}. Depois, troque as magias conforme a luta para usar {s:silencio} ou {s:imobilizar}.|Sempre preparadas pelo domínio~{s:reflexos} e {s:passos}."],
+  [12,"Adicione Clériga 1 · Domínio da Guerra","Divindade~Vlaakith.|Truques · escolha 3~{s:orientacao}, {s:taumaturgia} e {s:luz}.|Automático~{s:sacerdote}. {s:favor} e {s:escudo_fe} já ficam preparados."]]},
+ {k:"sh",cls:"Clériga 12",role:"Cure e controle atrás da linha de frente. No Withers, confirme Classe, Truques, Subclasse e Habilidades. A divindade inicial é Shar.",
+  lv:[[1,"Clériga 1 · Domínio da Enganação","Truques · escolha 3~{s:orientacao}, {s:chama_sagrada} e {s:taumaturgia}.|Ação automática do domínio~{s:trapaceiro}.|Magias automáticas do domínio~{s:enfeiticar} e {s:disfarce}.|Antes de confirmar~Ajuste os atributos e confira as perícias. A preparação de magias fica para depois, no grimório."],
+  [2,"Clériga 2","Automático~Canalizar Divindade, Expulsar Mortos-Vivos e {s:duplicidade}."],
+  [3,"Clériga 3","Sempre preparadas pelo domínio~{s:reflexos} e {s:passos}."],
   [4,"Clériga 4","Talento e truque~{s:conjurador} e {s:luz}."],
-  [5,"Clériga 5","Priorize~{s:guardioes}, {s:pal_cur_massa} e {s:revivificar}.|Sempre preparadas pelo domínio~Rogar Maldição e Medo."],
+  [5,"Clériga 5","Automático~Destruir Mortos-Vivos.|Sempre preparadas pelo domínio~Rogar Maldição e Medo."],
   [6,"Clériga 6","Automático~Manto de Sombras. Use Canalizar Divindade para se tornar invisível em uma área obscurecida."],
-  [7,"Clériga 7","Priorize~{s:protecao_morte} e {s:banimento}.|Sempre preparadas pelo domínio~{s:porta} e Metamorfose."],
+  [7,"Clériga 7","Sempre preparadas pelo domínio~{s:porta} e Metamorfose."],
   [8,"Clériga 8","Aumento de atributo~+2 Sabedoria, de 17 para 19.|Automático~Golpe Divino de veneno."],
-  [9,"Clériga 9","Priorize~Restauração Maior.|Sempre preparadas pelo domínio~Dominar Pessoa e Aparência."],
+  [9,"Clériga 9","Sempre preparadas pelo domínio~Dominar Pessoa e Aparência."],
   [10,"Clériga 10","Truque~{s:resistencia}.|Automático~Intervenção Divina. Guarde o uso único para uma emergência."],
-  [11,"Clériga 11","Prepare {s:banquete} antes de lutas importantes."],
+  [11,"Clériga 11","Automático~Acesso às magias de 6º círculo. Veja as sugestões no grimório."],
   [12,"Clériga 12","Aumento de atributo~+1 Sabedoria (19 → 20) e +1 Destreza (15 → 16). O limite do talento é 20 por atributo."]]}
 ];
 const PARTYWHY=[
@@ -976,6 +990,7 @@ const ACTS=[
   {id:"a1-8",t:"Withers e o Amulet of Lost Voices",lv:"2",map:"w",p:["Com os esqueletos mortos, entre na câmara aberta e abra o sarcófago do Withers. Se tentar antes de a luta acabar, ele manda cuidar dos mortos primeiro. Converse e ele vai para o seu acampamento.",
    "No baú pesado da mesma câmara está o Amulet of Lost Voices."],items:[["i1-2","lostvoices","sh","Deixe na mochila e equipe quando precisar falar com um morto."]]},
   {id:"a1-9",t:"Respec no Withers",lv:"2",p:["No acampamento, o Withers refaz um personagem por 100 po: atributos, classe e talentos. Ajuste Lae'zel e Shadowheart conforme as fichas do grupo. Gale pode manter as escolhas iniciais. Ajuste Karlach quando ela entrar. A partir do nível 3 ele também contrata mercenários, e ressuscita mortos por 200 po.",
+   "**Na tela do Withers**, conclua as escolhas de classe, truques, subclasse, atributos e perícias que aparecerem. Confirme e recupere seus níveis. **Depois**, selecione Shadowheart ou Gale fora de combate e abra o grimório (K no PC) para ajustar as magias. Feiticeiros e bruxos usam as magias que aprenderam.",
    "Ele só ajuda fora do combate. Dentro da luta, a defesa é um Pergaminho de Revivificar em cada personagem."]}]},
  {t:"Emerald Grove",steps:[
   {id:"a1-10",t:"Portão da Grove: a luta contra os goblins",lv:"2",map:"w",find:"Emerald Grove",p:["Seguindo a estrada você chega ao portão da Emerald Grove durante um ataque goblin. Wyll, Zevlor e os tieflings já estão lutando. Entre pelos lados e derrube primeiro os arqueiros goblins nas pedras.",
@@ -1189,9 +1204,9 @@ const initialBuilds=[
  {k:"ga",cls:"Mago 1 a 3",tag:"Mago",role:"Ataque à distância e controle. Mantenha a classe inicial. Use o terreno para atacar sem ficar exposto.",
   equipment:"Use a túnica e o cajado iniciais. Equipe um escudo comum na outra mão. Evite peças classificadas como armadura.",
   lv:[
-   [1,"Grimório inicial","Prepare 4 magias~{s:armadura_arcana}, {s:misseis}, {s:graxa} e {s:onda}.|Após o descanso longo~Lance Armadura Arcana e mantenha a magia preparada."],
-   [2,"Escola de Evocação","Aprenda 2 magias~{s:escudo} e {s:queda_suave}. Prepare Escudo Arcano como quinta magia. Use Recuperação Arcana fora de combate para repor o espaço gasto com Armadura Arcana.|Automático~Esculpir Magias protege aliados de dano nas suas evocações em área. Aprender evocações por pergaminho custa metade do ouro."],
-   [3,"Magias de 2º círculo","Aprenda 2 magias~{s:nebuloso} e {s:escaldante}.|Prepare 6 no total~Mantenha as cinco do nível 2, retire Onda Trovejante e inclua as duas novas."]],
+   [1,"Mago 1 · Recrutamento","Mantenha Gale como veio. Se estiver refazendo a classe, escolha o que ele aprende e confirme antes de organizar o grimório.|Só ao refazer · 3 truques~{s:raio_fogo}, {s:raio_gelo} e {s:mao_magica}.|Só ao refazer · 6 magias conhecidas~{s:armadura_arcana}, {s:misseis}, {s:graxa}, {s:onda}, {s:sono} e {s:disfarce}."],
+   [2,"Escola de Evocação","Aprenda 2 magias~{s:escudo} e {s:queda_suave}.|Automático~Esculpir Magias protege aliados de dano nas suas evocações em área. Aprender evocações por pergaminho custa metade do ouro."],
+   [3,"Magias de 2º círculo","Aprenda 2 magias~{s:nebuloso} e {s:escaldante}."]],
   note:"Na cripta, acenda os braseiros com {s:raio_fogo}. Nas harpias, concentre os {s:misseis} na que estiver cantando."},
  {k:"vc",cls:"Feiticeiro 1 / Bruxo 2",tag:"Feiticeiro",role:"Cuide dos diálogos e ataque de longe. Comece como Feiticeiro de Magia das Trevas.",
   equipment:"No nível 2, equipe armadura média e escudo. Se só tiver um escudo sobrando, priorize quem estiver mais exposto.",
@@ -1199,7 +1214,7 @@ const initialBuilds=[
  {k:"lz",cls:"Guerreira 1 a 3",tag:"Guerreira",role:"Segure a linha de frente sozinha.",
   equipment:"Mantenha a armadura githyanki. Use a Everburn Blade se conseguiu desarmar Zhalk. A arma inicial também serve.",
   note:"Bloqueie portas e passagens. Use {s:surto} para derrubar uma ameaça antes que ela aja."},
- {k:"sh",cls:"Clériga 1 a 3",tag:"Clériga",role:"Proteja o grupo atrás da Lae'zel. Após liberar Withers, refaça os atributos e escolha os truques abaixo.",
+ {k:"sh",cls:"Clériga 1 a 3",tag:"Clériga",role:"No Withers, siga a ordem Classe, Truques, Subclasse e Habilidades. Confira as perícias antes de confirmar.",
   equipment:"Use maça e escudo. Na Grove, priorize o anel The Whispering Promise e o Safeguard Shield.",
   note:"Guarde uma ação bônus e um espaço para {s:pal_cur} se um aliado cair. Nas harpias, mantenha {s:calmaria}."}
 ].map(p=>p.lv?p:{...p,lv:PARTY.find(b=>b.k===p.k).lv.slice(0,3)});
@@ -1211,11 +1226,12 @@ const buildScenes={
  ga:{label:"Com Gale",group:initialBuilds,description:"Da praia à Risen Road, Lae'zel segura a frente. Você e Gale atacam de longe, com Shadowheart no suporte."},
  ka:{label:"Com Karlach",group:lateBuilds,description:"Após recrutar Karlach, deixe Gale no acampamento. Karlach e Lae'zel formam a linha de frente."}
 };
-function buildShortcut(who,label){
- return `<button type="button" class="build-link" data-build="${who}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>${esc(label)}</button>`;
+function buildShortcut(who,label,member=who){
+ return `<button type="button" class="build-link" data-start="${member}" data-build="${who}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>${esc(label)}</button>`;
 }
 function buildStepLink(id){
- if(["a1-4","a1-9","a1-12"].includes(id))return buildShortcut("ga","Build com Gale · Nv 1–3");
+ if(id==="a1-9")return buildShortcut("ga","Atributos e truques de Shadowheart","sh");
+ if(["a1-4","a1-12"].includes(id))return buildShortcut("ga","Build com Gale · Nv 1–3");
  if(id===switchStep)return buildShortcut("ka","Build da Karlach · Berserker");
  return "";
 }
@@ -1267,6 +1283,36 @@ function buildLine(str){
 const buildLinks={"#gale":["ga","ga"],"#karlach":["ka","ka"],"#shadowheart":["ka","sh"],"#laezel":["ka","lz"],"#voce":["ka","vc"]};
 
 
+// Apenas após sair da tela do Withers. Os números aqui indicam o nível do personagem.
+const spellbooks={
+ sh:[
+  [1,"Com Sabedoria 17, selecione {s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}. As duas magias do domínio já estão disponíveis e não ocupam essas quatro vagas."],
+  [2,"Acrescente {s:criar_agua} como quinta magia."],
+  [3,"Antes das harpias, inclua {s:calmaria}. Para outras lutas, troque as magias conforme precisar de {s:silencio} ou {s:imobilizar}."],
+  [5,"Priorize {s:guardioes}, {s:pal_cur_massa} e {s:revivificar}."],
+  [7,"Inclua {s:protecao_morte} e {s:banimento} conforme o combate."],
+  [9,"Leve Restauração Maior."],
+  [11,"Use {s:banquete} antes das lutas importantes."]
+ ],
+ ga:[
+  [1,"Com Inteligência 17, selecione {s:armadura_arcana}, {s:misseis}, {s:graxa} e {s:onda}. Lance Armadura Arcana após o descanso longo e mantenha a magia preparada."],
+  [2,"Adicione {s:escudo} como quinta magia. Use Recuperação Arcana fora de combate para repor o espaço gasto com Armadura Arcana."],
+  [3,"Retire Onda Trovejante. Inclua {s:nebuloso} e {s:escaldante} para ficar com seis magias preparadas."]
+ ],
+ lz:[[12,"Só depois de adicionar Clérigo. Com Sabedoria 10, escolha {s:prot_bem_mal}. O domínio já fornece {s:escudo_fe} e {s:favor} sem ocupar a sua vaga."]]
+};
+function spellbookPanel(key,limit){
+ const rows=spellbooks[key]?.filter(([n])=>n<=limit);
+ if(!rows?.length)return "";
+ return `<details class="prep-book"><summary>
+   <span>Depois de confirmar · Grimório <kbd>K</kbd><small>${key==="lz"?"Após adicionar Clérigo no nível 12":"Preparação de magias fora de combate"}</small></span>
+  </summary><div class="prep-content">
+  <p>Termine as escolhas, confirme e volte ao jogo. Selecione ${esc(NAMES[key])} fora de combate e abra o grimório com <kbd>K</kbd> no PC. Ajuste as magias de acordo com o nível atual.</p>
+  ${rows.map(([n,text])=>`<div class="prep-row"><b>Nv ${n}</b><span>${fmt(text)}</span></div>`).join("")}
+ </div></details>`;
+}
+
+
 function displayBuild(root,stage,key=stage){
  const {group,description}=buildScenes[stage];
  const p=group.find(row=>row.k===key)||group[0];
@@ -1290,7 +1336,7 @@ function displayBuild(root,stage,key=stage){
     ${p.note?`<p class="build-advice">${fmt(p.note)}</p>`:""}
     ${p.k==="ga"?'<a href="https://bg3.wiki/wiki/Evocation_School" rel="noopener noreferrer" target="_blank">Escola de Evocação ↗</a>':""}
    </div>
-   <ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${buildLine(s)}</div></div></li>`).join("")}</ol>
+   <div class="build-progression">${spellbookPanel(p.k,p.lv.length)}<ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${buildLine(s)}</div></div></li>`).join("")}</ol></div>
    </article>
    ${fromGale?`<div class="handoff"><div><strong>Quando trocar o Gale</strong> Na Risen Road, recupere os itens emprestados ao Gale e mande-o ao acampamento. Recrute Karlach e escolha Berserker no nível 3.</div><button type="button" data-jump-swap>Ver a troca no passo 17 →</button></div>`:""}`;
  markBuildLevel(root);
@@ -1330,7 +1376,7 @@ function syncFormation(){
 document.addEventListener("click",e=>{
  const btn=e.target.closest("button");
  if(!btn)return;
- if(btn.dataset.build){openBuild(btn.dataset.build);return}
+ if(btn.dataset.build){openBuild(btn.dataset.build,btn.dataset.start);return}
  const root=btn.closest(".formation");
  if(!root)return;
  if(btn.hasAttribute("data-current-level")){
