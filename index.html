@@ -523,6 +523,23 @@ body:has(#map-dialog[open]){overflow:hidden}
 .build-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .build-link:hover,.handoff button:hover{background:#383021;border-color:var(--gold)}
 .sb .build-link,#eqb .build-link{margin:12px 0 4px}
+.respec-team{margin:12px 0 14px;container-type:inline-size}
+.respec-team h4{font:600 16px/1.4 "Segoe UI",sans-serif;color:var(--gold)}
+.respec-team>small{display:block;color:var(--dim);font-size:14px;margin:3px 0 9px}
+.respec-list{overflow:hidden;border:1px solid #48504e;border-radius:7px;background:#161b1d}
+.respec-list button{width:100%;display:grid;grid-template-columns:28px minmax(100px,1fr) minmax(0,1.8fr) 10px;align-items:center;gap:9px;min-height:46px;padding:8px 12px;text-align:left;color:var(--ink);font-size:14px;line-height:1.35;background:transparent;border:0}
+.respec-list button+button{border-top:1px solid #353f40}
+.respec-list button:hover,.respec-list button:focus-visible{background:color-mix(in srgb,var(--c) 11%,#161b1d);outline-offset:-2px}
+.respec-list button:after{content:"";width:6px;height:6px;justify-self:center;border:solid var(--dim);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.respec-list .av{width:27px;height:27px;font-size:13px}
+.respec-list strong{font-weight:600;color:var(--c)}
+.respec-list .advice{font-size:13px;color:#d2cec6}
+@container(max-width:360px){
+ .respec-list button{grid-template-columns:28px 1fr 10px;gap:2px 9px;padding:7px 10px}
+ .respec-list .av,.respec-list button:after{grid-row:1/3}
+ .respec-list button:after{grid-column:3}
+ .respec-list .advice{grid-column:2}
+}
 #eqb .build-link{margin:0 0 16px}
 #side .build-link{width:100%;margin:4px 0}
 #build-dialog{width:min(980px,96vw);max-width:none;padding:0;max-height:92dvh;border:1px solid #796440;border-radius:10px;background:#151619;overscroll-behavior:contain;scrollbar-width:thin}
@@ -805,7 +822,7 @@ orientacao:["Orientação","Guidance","Truque: +1d4 no próximo teste de períci
 prot_bem_mal:["Proteção contra o Bem e o Mal","Protection from Evil and Good","Aberrações, celestiais, elementais, fadas, corruptores e mortos-vivos têm desvantagem para atacar o alvo e não podem enfeitiçá-lo nem amedrontá-lo."],
 escudo_fe:["Escudo da Fé","Shield of Faith","+2 de CA em um aliado (concentração)."],
 chama_sagrada:["Chama Sagrada","Sacred Flame","Truque: 1d8 radiante, teste de Destreza; ignora cobertura."],
-raio_guiador:["Raio Guiador","Guiding Bolt","4d6 radiante; o próximo ataque contra o alvo tem vantagem."],
+raio_guiador:["Raio Traçante","Guiding Bolt","Causa 4d6 de dano radiante e concede vantagem ao próximo ataque contra o alvo."],
 comando:["Comando","Command","Uma palavra (Parar, Aproximar, Fugir, Largar, Rastejar): se falhar em Sabedoria, o alvo obedece no próximo turno dele."],
 pal_cur:["Palavra Curativa","Healing Word","Ação bônus, à distância: cura um aliado, inclusive caído, sem gastar a ação."],
 bencao:["Bênção","Bless","Até 3 aliados somam 1d4 em ataques e testes de resistência (concentração)."],
@@ -893,6 +910,7 @@ function chip(t,k,withLink=true){const d=(t==="i"?IT:SP)[k];if(!d)return esc(k);
  return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg>${t==="s"&&d[4]?"":`<img loading="lazy" class="ico" alt="" src="${t==="i"?"itens":"magias"}/${k}.png" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">`}${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>chip(t,k));
 
+const shLevelTwo="{s:pal_cur}, {s:bencao}, {s:comando}, {s:raio_guiador} e {s:criar_agua}";
 const PARTY=[
  {k:"vc",cls:"Feiticeiro 10 / Bruxo 2",role:"Ataque de longe e conduza os diálogos. Meio-orc com antecedente Charlatão. Em perícias, escolha Persuasão e Intuição.",
   note:"Ao obter a Potent Robe, troque {s:misseis} por {s:armadura_arcana} na próxima subida de nível de Feiticeiro.",
@@ -935,9 +953,9 @@ const PARTY=[
   [11,"Guerreira 11","Automático~{s:ataque_extra}."],
   [12,"Adicione Clériga 1 · Domínio da Guerra","Divindade~Vlaakith.|Truques · escolha 3~{s:orientacao}, {s:taumaturgia} e {s:luz}.|Automático~{s:sacerdote}. {s:favor} e {s:escudo_fe} já ficam preparados."]]},
  {k:"sh",cls:"Clériga 12",role:"Cure e controle atrás da linha de frente. No Withers, confirme Classe, Truques, Subclasse e Habilidades. A divindade inicial é Shar.",
-  lv:[[1,"Clériga 1 · Domínio da Enganação","Truques · escolha 3~{s:orientacao}, {s:chama_sagrada} e {s:taumaturgia}.|Ação automática do domínio~{s:trapaceiro}.|Magias automáticas do domínio~{s:enfeiticar} e {s:disfarce}.|Antes de confirmar~Ajuste os atributos e confira as perícias. A preparação de magias fica para depois, no grimório."],
-  [2,"Clériga 2","Automático~Canalizar Divindade, Expulsar Mortos-Vivos e {s:duplicidade}."],
-  [3,"Clériga 3","Sempre preparadas pelo domínio~{s:reflexos} e {s:passos}."],
+  lv:[[1,"Clériga 1 · Domínio da Enganação","Truques · escolha 3~{s:orientacao}, {s:chama_sagrada} e {s:taumaturgia}.|Ação automática do domínio~{s:trapaceiro}.|Magias automáticas do domínio~{s:enfeiticar} e {s:disfarce}.|No Withers~Ajuste os atributos e confira as perícias. Confirme o nível 1 sem selecionar magias preparadas."],
+  [2,"Clériga 2 · Nv. 1 → 2",`Preparar Magias · escolha 5~${shLevelTwo}.|Se a tela mostrar 0/5~Selecione as cinco na própria subida de nível. As duas magias do domínio já vêm preparadas à parte.|Automático~Canalizar Divindade, Expulsar Mortos-Vivos e {s:duplicidade}.`],
+  [3,"Clériga 3","Preparar Magias · escolha 6~Mantenha as cinco do nível 2 e acrescente {s:calmaria} antes das harpias.|Sempre preparadas pelo domínio~{s:reflexos} e {s:passos}."],
   [4,"Clériga 4","Talento e truque~{s:conjurador} e {s:luz}."],
   [5,"Clériga 5","Automático~Destruir Mortos-Vivos.|Sempre preparadas pelo domínio~Rogar Maldição e Medo."],
   [6,"Clériga 6","Automático~Manto de Sombras. Use Canalizar Divindade para se tornar invisível em uma área obscurecida."],
@@ -989,9 +1007,10 @@ const ACTS=[
    "Esqueletos levam dano extra de arma contundente, então a maça da Shadowheart rende mais que espada. {s:sono} não funciona em mortos-vivos; use {s:rajada}."]},
   {id:"a1-8",t:"Withers e o Amulet of Lost Voices",lv:"2",map:"w",p:["Com os esqueletos mortos, entre na câmara aberta e abra o sarcófago do Withers. Se tentar antes de a luta acabar, ele manda cuidar dos mortos primeiro. Converse e ele vai para o seu acampamento.",
    "No baú pesado da mesma câmara está o Amulet of Lost Voices."],items:[["i1-2","lostvoices","sh","Deixe na mochila e equipe quando precisar falar com um morto."]]},
-  {id:"a1-9",t:"Respec no Withers",lv:"2",p:["No acampamento, o Withers refaz um personagem por 100 po: atributos, classe e talentos. Ajuste Lae'zel e Shadowheart conforme as fichas do grupo. Gale pode manter as escolhas iniciais. Ajuste Karlach quando ela entrar. A partir do nível 3 ele também contrata mercenários, e ressuscita mortos por 200 po.",
-   "**Na tela do Withers**, conclua as escolhas de classe, truques, subclasse, atributos e perícias que aparecerem. Confirme e recupere seus níveis. **Depois**, selecione Shadowheart ou Gale fora de combate e abra o grimório (K no PC) para ajustar as magias. Feiticeiros e bruxos usam as magias que aprenderam.",
-   "Ele só ajuda fora do combate. Dentro da luta, a defesa é um Pergaminho de Revivificar em cada personagem."]}]},
+  {id:"a1-9",t:"Respec no Withers",lv:"2",p:["**No acampamento**, selecione quem vai ajustar e fale com Withers. Cada respec custa 100 po. Para refazer Lae'zel e Shadowheart, reserve 200 po.",
+   "**No nível 1 do reset**, escolha a classe e os recursos disponíveis, distribua os 27 pontos e confira as perícias. Confirme para recuperar os níveis do personagem.",
+   "**Ao subir de nível**, preencha Preparar Magias quando aparecer. Shadowheart já escolhe cinco na subida do nível 1 para o 2. Clérigos e magos também podem trocar as magias fora de combate pelo grimório (K no PC).",
+   "Withers também ressuscita aliados por 200 po e oferece mercenários a partir do nível 3. Em combate, use um Pergaminho de Revivificar."]}]},
  {t:"Emerald Grove",steps:[
   {id:"a1-10",t:"Portão da Grove: a luta contra os goblins",lv:"2",map:"w",find:"Emerald Grove",p:["Seguindo a estrada você chega ao portão da Emerald Grove durante um ataque goblin. Wyll, Zevlor e os tieflings já estão lutando. Entre pelos lados e derrube primeiro os arqueiros goblins nas pedras.",
    "Perto do guincho do portão há uma corneta de guerra: tocá-la chama mais defensores. O líder goblin, Za'krug, carrega as Gloves of Power, que só funcionam em quem tem a marca do Absoluto; pode deixar.",
@@ -1229,8 +1248,26 @@ const buildScenes={
 function buildShortcut(who,label,member=who){
  return `<button type="button" class="build-link" data-start="${member}" data-build="${who}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>${esc(label)}</button>`;
 }
+function withersTeam(stage){
+ const members=[
+  ["vc","Conferir a build inicial"],
+  ["lz","Ajustar atributos e estilo de luta"],
+  ["sh","Ajustar domínio, truques e atributos"],
+  ["ga","Manter a build inicial"],
+  ["ka",stage==="ka"?"Ajustar como Berserker":"Ajustar quando entrar no grupo"]
+ ];
+ return members.map(([key,advice])=>{
+  const phase=key==="ga"||key==="ka"?key:stage;
+  return `<button type="button" data-build="${phase}" data-start="${key}" aria-haspopup="dialog" style="--c:${AVC[key]}">
+   <span class="av" aria-hidden="true">${esc(NAMES[key][0])}</span>
+   <strong>${esc(NAMES[key])}</strong><span class="advice">${esc(advice)}</span></button>`;
+ }).join("");
+}
 function buildStepLink(id){
- if(id==="a1-9")return buildShortcut("ga","Atributos e truques de Shadowheart","sh");
+ if(id==="a1-9")return `<section class="respec-team" aria-labelledby="team-heading">
+   <h4 id="team-heading">Atributos e builds do grupo</h4>
+   <small>Selecione um personagem para ver os pontos e as escolhas por nível.</small>
+   <div class="respec-list"></div></section>`;
  if(["a1-4","a1-12"].includes(id))return buildShortcut("ga","Build com Gale · Nv 1–3");
  if(id===switchStep)return buildShortcut("ka","Build da Karlach · Berserker");
  return "";
@@ -1280,14 +1317,14 @@ function buildLine(str){
   return parts.length===2?`<div class="build-choice"><b>${esc(parts[0])}</b> ${fmt(parts[1])}</div>`:fmt(row);
  }).join("");
 }
-const buildLinks={"#gale":["ga","ga"],"#karlach":["ka","ka"],"#shadowheart":["ka","sh"],"#laezel":["ka","lz"],"#voce":["ka","vc"]};
+const buildLinks={"#gale":["ga","ga"],"#karlach":["ka","ka"],"#shadowheart":["ka","sh"],"#shadowheart-2":["ga","sh"],"#laezel":["ka","lz"],"#voce":["ka","vc"]};
 
 
 // Apenas após sair da tela do Withers. Os números aqui indicam o nível do personagem.
 const spellbooks={
  sh:[
   [1,"Com Sabedoria 17, selecione {s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}. As duas magias do domínio já estão disponíveis e não ocupam essas quatro vagas."],
-  [2,"Acrescente {s:criar_agua} como quinta magia."],
+  [2,`Na subida do nível 1 para o 2, selecione ${shLevelTwo}.`],
   [3,"Antes das harpias, inclua {s:calmaria}. Para outras lutas, troque as magias conforme precisar de {s:silencio} ou {s:imobilizar}."],
   [5,"Priorize {s:guardioes}, {s:pal_cur_massa} e {s:revivificar}."],
   [7,"Inclua {s:protecao_morte} e {s:banimento} conforme o combate."],
@@ -1305,9 +1342,9 @@ function spellbookPanel(key,limit){
  const rows=spellbooks[key]?.filter(([n])=>n<=limit);
  if(!rows?.length)return "";
  return `<details class="prep-book"><summary>
-   <span>Depois de confirmar · Grimório <kbd>K</kbd><small>${key==="lz"?"Após adicionar Clérigo no nível 12":"Preparação de magias fora de combate"}</small></span>
+   <span>Grimório <kbd>K</kbd><small>${key==="lz"?"Após adicionar Clérigo no nível 12":"Magias recomendadas por nível"}</small></span>
   </summary><div class="prep-content">
-  <p>Termine as escolhas, confirme e volte ao jogo. Selecione ${esc(NAMES[key])} fora de combate e abra o grimório com <kbd>K</kbd> no PC. Ajuste as magias de acordo com o nível atual.</p>
+  <p>Use a lista ao aparecer “Preparar Magias” na subida de nível. Para mudar a seleção depois, escolha ${esc(NAMES[key])} fora de combate e abra o grimório com <kbd>K</kbd> no PC.</p>
   ${rows.map(([n,text])=>`<div class="prep-row"><b>Nv ${n}</b><span>${fmt(text)}</span></div>`).join("")}
  </div></details>`;
 }
@@ -1360,8 +1397,16 @@ function openBuild(stage,key=stage){
  buildDialog.scrollTop=0;
 }
 function followBuildLink(){
+ if(location.hash==="#withers"){
+  openStep("a1-9");
+  document.getElementById("p-a1-9").scrollIntoView({block:"start"});
+  return;
+ }
  const selected=buildLinks[location.hash];
  if(selected)openBuild(...selected);
+ if(location.hash==="#shadowheart-2"){
+  buildDialog.querySelector('[data-level="2"]').scrollIntoView({block:"center"});
+ }
 }
 window.addEventListener("hashchange",followBuildLink);
 window.addEventListener("DOMContentLoaded",followBuildLink,{once:true});
@@ -1369,6 +1414,7 @@ function syncFormation(){
  const current=ticks[switchStep]?"ka":"ga";
  if(teamPanel.dataset.campaign!==current){
   teamPanel.dataset.campaign=current;
+  document.querySelector("#p-a1-9 .respec-list").innerHTML=withersTeam(current);
   if(!query.value.trim())buildEntries.forEach(link=>link.hidden=link.dataset.build!==current);
   displayBuild(teamPanel,current);
  }
