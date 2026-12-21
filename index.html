@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Modo Honra</title>
+<meta name="claude:search" content="Guia unificado e interativo para zerar Baldur's Gate 3 no Modo Honra: grupo recomendado (Sorlock, Karlach, Lae'zel, Shadowheart) com builds nível a nível, rota do Ato 1 passo a passo com explicação de como chegar e como vencer cada luta, links do Map Genie, pop-ups com o efeito de cada item e magia, equipamento de cada personagem por ato e checklist que salva o progresso. Visual de diário de aventura em couro escuro com um d20 que enche de ouro. Também chamado de walkthrough, quest log ou guia de campanha.">
+<style>
+:root{color-scheme:dark;--bg:#1d110d;--panel:#2a1913;--line:#4a2e22;--ink:#ecdfc8;--dim:#b8a487;--gold:#d9a94e;--red:#d0533f;--vc:#d9a94e;--ka:#e5553e;--lz:#9fc35a;--sh:#ad8fe3;--spell:#b39ae8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:2px;color:#1d110d;vertical-align:1px;white-space:nowrap}
+.vc{background:var(--vc)}.ka{background:var(--ka)}.lz{background:var(--lz)}.sh{background:var(--sh)}
+.tt{display:inline-flex;align-items:center;gap:5px;background:#241510;border:1px solid #6b4a2f;border-radius:3px;padding:0 7px 0 4px;margin:1px 0;font-size:.95em;line-height:1.55;color:var(--ink);text-align:start;vertical-align:baseline}
+.tt svg{width:16px;height:16px;flex:none;color:var(--gold)}
+.tt.ts{border-color:#56457f}.tt.ts svg{color:var(--spell)}
+.tt:hover,.tt[aria-expanded=true]{border-color:var(--gold);background:#2f1c15}
+#tip{position:fixed;z-index:30;max-width:min(340px,92vw);background:#2a1913;border:1px solid var(--gold);border-radius:4px;padding:12px 14px;box-shadow:0 10px 28px #000c;font-size:15px;line-height:1.45}
+#tip b{display:block;font-size:17px}
+#tip small{display:block;color:var(--dim);margin:2px 0 8px}
+#tip p{margin:0 0 6px}
+#tip .w{color:var(--dim)}
+#tip .w span{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-sword" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 4 9.5 14.5M6.5 11.5l6 6M8.5 15.5 4.5 19.5"/><circle cx="4" cy="20" r="1.2"/></g></symbol>
+<symbol id="ic-polearm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21 18 7M15 4c4 0 5 1 5 5l-2 2-4-4z"/></g></symbol>
+<symbol id="ic-staff" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 21 15.5 8.5"/><circle cx="17.5" cy="6" r="3"/></g></symbol>
+<symbol id="ic-mace" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20 13 12M17 4v2M21 8h-2M20 4l-1.5 1.5"/><circle cx="15.5" cy="8.5" r="3.5"/></g></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="ic-helm" viewBox="0 0 24 24"><path d="M5 16v-5a7 7 0 0 1 14 0v5h-5v-4h-4v4zM12 4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="ic-armor" viewBox="0 0 24 24"><path d="M8 3 4 6l1 5 2-1v11h10V10l2 1 1-5-4-3c-1 2-7 2-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="ic-gloves" viewBox="0 0 24 24"><path d="M8 21v-8L5.5 10l1.2-1.6L9 10V5a1 1 0 0 1 2 0v4-5a1 1 0 0 1 2 0v5-4a1 1 0 0 1 2 0v5-3a1 1 0 0 1 2 0v7l-1 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="ic-boots" viewBox="0 0 24 24"><path d="M8 3h6v10l6 3v4H6v-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="ic-cloak" viewBox="0 0 24 24"><path d="M9 3h6l4 18H5zM9 3c1 3 5 3 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="ic-amulet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3l7 9 7-9"/><circle cx="12" cy="16" r="3.5"/></g></symbol>
+<symbol id="ic-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M10 6l2-3 2 3-2 2z"/></g></symbol>
+<symbol id="ic-misc" viewBox="0 0 24 24"><path d="M12 3c-5 5 5 9 0 18M9 4c-3 5 4 9 0 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="ic-spell" viewBox="0 0 24 24"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.hero{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 20% 40%,#3a2117 0,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;padding-block:44px}
+.die{position:relative;max-width:340px;width:100%;margin:0 auto}
+.die svg{width:100%;height:auto;display:block}
+.die .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.die .num b{font:400 clamp(44px,8vw,72px)/1 "IM Fell English",serif;text-shadow:0 2px 10px #000}
+.die .num span{font-size:14px;color:var(--dim)}
+.hero h1{font-size:clamp(36px,5vw,52px)}
+.hero p{color:var(--dim);max-width:62ch;margin:14px 0 24px}
+.acts{display:grid;gap:10px}
+.act{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:5px 0}
+.bar{height:12px;background:#120a07;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.act small{text-align:end;color:var(--dim);font-variant-numeric:tabular-nums}
+.sync{margin-top:16px;font-size:14px;color:var(--dim)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:24px;padding-block:28px}.die{max-width:200px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="die">
+      <svg aria-hidden="true" viewBox="0 0 200 220">
+        <defs><clipPath id="d20"><polygon points="100,6 190,58 190,162 100,214 10,162 10,58"/></clipPath></defs>
+        <polygon points="100,6 190,58 190,162 100,214 10,162 10,58" fill="#120a07"/>
+        <rect id="fill" x="0" y="220" width="200" height="220" fill="#d9a94e" clip-path="url(#d20)"/>
+        <g fill="none" stroke="#ecdfc8" stroke-opacity=".55" stroke-width="1.5">
+          <polygon points="100,6 190,58 190,162 100,214 10,162 10,58"/>
+          <polygon points="100,52 154,146 46,146"/>
+          <path d="M100,6 100,52 M190,58 154,146 M10,58 46,146 M100,214 100,190 M100,52 190,58 M100,52 10,58 M154,146 190,162 M46,146 10,162 M154,146 100,190 46,146 M100,190 190,162 M100,190 10,162"/>
+        </g>
+      </svg>
+      <div class="num"><b id="pct">0%</b></div>
+    </div>
+    <div>
+      <div class="eyebrow">Baldur’s Gate 3</div><h1>Guia do Modo Honra</h1>
+      <span id="cnt"></span></div><div>
+      <nav class="acts" id="acts"></nav>
+      <div class="sync" id="sync">Carregando seu progresso…</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-block:8px}
+.tools a{color:var(--dim);text-decoration:none;padding:10px 2px;font-size:15px}
+.tools a:hover{color:var(--gold)}
+.tools .sp{flex:1}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who button{background:none;border:1px solid var(--line);border-radius:3px;padding:8px 12px;font-size:14px;color:var(--dim);min-height:44px}
+.who button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:#2a1913}
+.tg{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--dim);min-height:44px}
+.tg input{width:18px;height:18px;accent-color:var(--gold)}
+.btn{background:none;border:1px solid var(--line);border-radius:3px;padding:9px 14px;font-size:15px;color:var(--dim);min-height:44px}
+.btn:hover{border-color:var(--gold);color:var(--ink)}
+@media(max-width:900px){.tools{position:static}}
+</style>
+<div class="tools">
+  <div class="wrap">
+    <button type="button" class="btn idx" id="idx" aria-expanded="false" aria-controls="side">☰ Buscar</button><a href="#grupo">Grupo</a><a href="#regras">Regras</a><a href="#ato-1">Ato 1</a><a href="#ato-2">Ato 2</a><a href="#ato-3">Ato 3</a>
+    <span class="sp"></span><label class="level-control"><span>Nível</span><select id="player-level" aria-label="Meu nível atual"><option value="">—</option></select></label>
+<button id="resume">Próximo passo →</button>
+    <div class="who" id="who" role="group" aria-label="Filtrar os passos por equipamento de personagem">
+      <button type="button" data-w="" aria-pressed="true">Tudo</button>
+      <button type="button" data-w="vc" aria-pressed="false">Você</button>
+      <button type="button" data-w="ka" aria-pressed="false">Karlach</button>
+      <button type="button" data-w="lz" aria-pressed="false">Lae'zel</button>
+      <button type="button" data-w="sh" aria-pressed="false">Shadowheart</button>
+    </div>
+    <label class="tg"><input type="checkbox" id="hide"> Ocultar feitos</label>
+  </div>
+</div>
+
+<style>
+.sec{padding-block:36px;border-bottom:1px solid var(--line)}
+.sec>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:6px}
+.sec h2{font-size:clamp(32px,4vw,44px);color:var(--gold)}
+.sec>header a{font-size:15px}
+.goal{color:var(--dim);margin:6px 0 22px;max-width:72ch}
+.notice{border-inline-start:3px solid var(--gold);padding:8px 14px;background:#241510;max-width:72ch}
+.tally{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+.party{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:20px}
+.pc{background:var(--panel);border-top:4px solid var(--c);padding:18px 16px 14px}
+.pc h3{font-size:28px;color:var(--c)}
+.pc .cls{font-weight:700;margin:6px 0 2px}
+.pc .role{color:var(--dim);font-size:15px;margin:0 0 10px}
+.pc ol{margin:0;padding:0;list-style:none;font-size:15px}
+.pc li{padding:6px 0;border-top:1px solid #3a241b;display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 8px}
+.pc li b{color:var(--c);grid-row:span 2}
+.pc li .cl{font-weight:700}
+.pc .nt{font-size:14px;color:var(--dim);margin:10px 0 0}
+.why{margin-top:22px;display:grid;gap:8px;max-width:80ch;color:var(--dim);padding:0;list-style:none}
+.why li{padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.why strong,.why b{color:var(--ink)}
+</style>
+<div class="layout"><nav id="side" aria-label="Índice do guia"></nav>
+<main>
+<section class="sec wrap" id="grupo">
+  <header><h2>Grupo e builds</h2></header>
+  <p class="goal">Duas linhas de frente (Karlach e Lae'zel) seguram os inimigos; a Shadowheart cura e controla logo atrás; você controla e causa dano de longe. Respec no Withers: 100 po por personagem.</p>
+  <div class="party" id="party"></div>
+  <ul class="why" id="partywhy"></ul>
+</section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 40px}
+.grp h3{font-size:24px;margin-bottom:8px}
+ul.cl,.loot{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 6px;border-top:1px solid #33201a}
+.it>label,.it .lt label{cursor:pointer}
+input.ck{appearance:none;width:22px;height:22px;margin:3px 0 0;border:1.5px solid var(--dim);border-radius:3px;display:grid;place-content:center;background:#120a07;cursor:pointer}
+input.ck::after{content:"";width:11px;height:6px;border:solid #1d110d;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+input.ck:checked{background:var(--gold);border-color:var(--gold)}
+input.ck:checked::after{opacity:1}
+.it:has(input:checked) .lt,.it:has(input:checked)>label{color:var(--dim);text-decoration:line-through;text-decoration-color:#7a6650}
+.lt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.lt .nt{font-size:15px;color:var(--dim);flex-basis:100%}
+.part{margin-top:34px}
+.part>h3{font-size:28px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.st{padding:16px 0 18px;border-bottom:1px solid #33201a;max-width:860px}
+.st>header{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:start}
+.st>header label{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.sn{font-weight:700;color:#1d110d;background:var(--gold);border-radius:50%;min-width:26px;height:26px;display:inline-grid;place-content:center;font-size:14px;flex:none;transform:translateY(-2px)}
+.st h4{font-size:23px}
+.st.warn h4{color:var(--red)}
+.st:has(>header input:checked) h4{color:var(--dim);text-decoration:line-through;text-decoration-color:#7a6650}
+.meta{grid-column:2;margin:0;font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 16px}
+.sb{padding-inline-start:38px}
+.sb p{margin:10px 0 0;max-width:72ch}
+.sb b{color:var(--ink)}
+.loot{margin:12px 0 0 38px;background:#221410;border:1px solid #3a241b;border-radius:3px;padding:2px 10px}
+.loot .it:first-child{border-top:0}
+.gearbox{margin-top:40px}
+.gearbox h3{font-size:30px;color:var(--gold)}
+.boss{margin-top:34px}
+.boss h3{font-size:26px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500}
+td:first-child{color:var(--gold);font-weight:700}
+.gear td{line-height:1.9}
+body.hide .st:has(>input:checked),body.hide .it:has(input:checked){display:none}
+
+body[data-w=vc] .loot .it:not([data-o=vc]),body[data-w=ka] .loot .it:not([data-o=ka]),body[data-w=lz] .loot .it:not([data-o=lz]),body[data-w=sh] .loot .it:not([data-o=sh]){display:none}
+body[data-w=vc] .st:not(:has(.it[data-o=vc])),body[data-w=ka] .st:not(:has(.it[data-o=ka])),body[data-w=lz] .st:not(:has(.it[data-o=lz])),body[data-w=sh] .st:not(:has(.it[data-o=sh])){display:none}
+body[data-w=vc] .part:not(:has(.it[data-o=vc])),body[data-w=ka] .part:not(:has(.it[data-o=ka])),body[data-w=lz] .part:not(:has(.it[data-o=lz])),body[data-w=sh] .part:not(:has(.it[data-o=sh])){display:none}
+@media(max-width:600px){.sb{padding-inline-start:0}.loot{margin-inline-start:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim);font-weight:400}.stack td:empty{display:none}}
+</style>
+<style>
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1500px;margin:0 auto}
+#side{position:sticky;top:61px;align-self:start;height:calc(100vh - 61px);overflow:auto;border-inline-end:1px solid var(--line);padding:14px 10px 40px;font-size:14px;background:var(--bg)}
+#side .h{display:block;font:400 21px/1.2 "IM Fell English",serif;color:var(--gold);margin:16px 6px 4px;text-decoration:none}
+#side .pt{color:var(--ink);font-weight:700;margin:10px 6px 2px;font-size:13px}
+#side a.s{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px;color:var(--dim);text-decoration:none;padding:4px 6px;border-radius:3px;line-height:1.3}
+#side a.s:hover{color:var(--ink);background:#241510}
+#side a.s.on{color:var(--ink);background:#2f1c15;box-shadow:inset 3px 0 var(--gold)}
+#side a.s.done{text-decoration:line-through;text-decoration-color:#7a6650;opacity:.65}
+#side a.s.warn span{color:var(--red)}
+#side a.s b{color:var(--gold);font-weight:700}
+.idx{display:none}
+.map{margin:6px 0 10px;background:#170d0a;border:1px solid var(--line);padding:8px;max-width:900px}
+.map svg{width:100%;height:auto;display:block}
+.map a text{cursor:pointer}
+.map a:hover circle,.map a:focus circle{fill:#f0c46a}
+.map figcaption{font-size:13px;color:var(--dim);margin-top:6px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}#side{display:none;position:fixed;inset:0 20% 0 0;top:0;height:100vh;z-index:40;box-shadow:8px 0 30px #000c}body.navopen #side{display:block}.idx{display:inline-block}}
+@media(max-width:600px){.map .lb{font-size:22px}}
+</style>
+<style>
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:14px}
+.doll{background:linear-gradient(#2a1913,#1f120e);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:4px;padding:12px}
+.doll h4{font-size:24px;color:var(--c);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--c);color:#1d110d;display:grid;place-content:center;font:700 16px "Alegreya Sans",sans-serif;flex:none}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.slot{background:#150b08;border:1px solid #3d271d;border-radius:3px;padding:6px 7px;min-height:66px;display:flex;flex-direction:column;gap:3px}
+.slot.empty{opacity:.45}
+.slot .sl{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--dim)}
+.slot .sl svg{width:14px;height:14px;color:#8a6d4a}
+.slot .now{font-size:14px;line-height:1.35}
+.slot .now .tt{font-size:13px}
+.slot .bf{font-size:12px;color:var(--dim);line-height:1.3}
+.slot .bf .tt{font-size:12px;opacity:.8}
+.slot.wide{grid-column:span 2}
+.roster{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0 38px;padding:8px 10px;background:#221410;border:1px dashed #5a3a2a;border-radius:3px;font-size:14px;color:var(--dim)}
+.roster .av{width:30px;height:30px;font-size:13px}
+.roster .out{opacity:.4;text-decoration:line-through}
+@media(max-width:600px){.roster{margin-inline-start:0}}
+</style>
+<style>
+.shot{position:relative;margin:6px 0 10px;max-width:1000px;border:1px solid var(--line);background:#170d0a}
+.shot img{display:block;width:100%;height:auto}
+.shot a.pin{position:absolute;transform:translate(-50%,-100%);display:grid;place-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--gold);border:2px solid #1d110d;text-decoration:none;box-shadow:0 2px 6px #000a}
+.shot a.pin span{rotate:45deg;color:#1d110d;font:700 13px "Alegreya Sans",sans-serif}
+.shot a.pin:hover,.shot a.pin:focus{background:#f0c46a;z-index:2}
+.shot figcaption{font-size:13px;color:var(--dim);padding:6px 8px}
+</style>
+<style>
+.reg{margin:12px 0 6px;max-width:860px;background:#170d0a;border:1px solid var(--line);padding:8px}
+.reg svg{width:100%;height:auto;display:block}
+.reg .pin circle{fill:#d9a94e;stroke:#1d110d;stroke-width:3}
+.reg .pin:hover circle,.reg .pin:focus circle{fill:#f0c46a}
+.reg .pin text{font:700 14px "Alegreya Sans",sans-serif;fill:#1d110d;pointer-events:none}
+.reg .lm{font:italic 15px "IM Fell English",serif;fill:#d8c7a6}
+.reg figcaption{font-size:13px;color:var(--dim);margin-top:6px}
+</style>
+<style>.tt img.ico{display:none;width:22px;height:22px;object-fit:cover;flex:none;border-radius:3px}
+.loot .tt.ti{padding:3px 10px 3px 3px;font-size:16px;font-weight:500}.loot .tt.ti img.ico{width:46px;height:46px;border:1px solid #8a6a3a;box-shadow:0 0 8px #d9a94e44}
+.slot{min-height:84px}.slot .now .tt.ti{display:flex;width:100%;background:none;border:0;padding:0;gap:8px;font-size:13.5px;line-height:1.25}
+.slot .now .tt.ti img.ico{width:56px;height:56px;border:1px solid #8a6a3a;border-radius:4px;box-shadow:0 0 10px #d9a94e33}
+.slot .now .tt.ti svg{width:30px;height:30px}
+.slot .bf .tt.ti img.ico{width:22px;height:22px}
+#tip .big{float:left;width:84px;height:84px;object-fit:cover;border:1px solid #8a6a3a;border-radius:4px;margin:0 10px 6px 0}
+#tip::after{content:"";display:block;clear:both}</style>
+<style>
+</style>
+<style>
+.wrap{max-width:1500px}
+.sec{padding-block:22px}
+.part{margin-top:22px}
+.part>h3{font-size:24px;margin-bottom:8px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.part.nomap .pgrid{grid-template-columns:1fr;max-width:900px}
+.steps{display:grid;gap:6px}
+.st{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:0;border:1px solid #3a241b;border-radius:4px;background:#22140f;max-width:none}
+.st>input.ck{margin:12px 0 0 8px}
+.st details>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 10px 9px 0}
+.st details>summary::-webkit-details-marker{display:none}
+.st .stt{font:400 18px/1.2 "IM Fell English",serif;flex:1 1 180px}
+.st.warn .stt{color:var(--red)}
+.st:has(>input:checked) .stt{color:var(--dim);text-decoration:line-through}
+.lvb{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:0 7px}
+.mini{display:flex;gap:3px}.mi{width:26px;height:26px;border-radius:3px;border:2px solid var(--gold);overflow:hidden;display:grid;place-content:center;background:#150b08;font-style:normal;color:var(--dim);font-size:11px}
+.mi.vc{border-color:var(--vc)}.mi.ka{border-color:var(--ka)}.mi.lz{border-color:var(--lz)}.mi.sh{border-color:var(--sh)}.mi img{width:24px;height:24px;object-fit:cover}
+.st details[open]>summary{border-bottom:1px solid #3a241b}
+.st .sb{padding:4px 12px 12px 0}
+.st .sb p{margin:8px 0 0;font-size:16px}
+.st .loot{margin:10px 0 0}
+.st.flash{outline:2px solid var(--gold)}
+.boss{margin-top:20px}.boss>summary{cursor:pointer;list-style:none}.boss>summary h3{display:inline;font-size:22px}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr}}
+.inv{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.slot{overflow:hidden}.slot .now{overflow-wrap:anywhere;hyphens:auto}
+
+.route path.trail{fill:none;stroke:#f3d189;stroke-linecap:round;opacity:.95;animation:march 1.2s linear infinite}
+.route path.halo{fill:none;stroke:#120a07;stroke-linecap:round;opacity:.7}
+@keyframes march{to{stroke-dashoffset:calc(var(--d) * -1px)}}
+@media (prefers-reduced-motion:reduce){.route path.trail{animation:none}}
+#eqd{position:fixed;inset:0 0 0 auto;width:min(1100px,96vw);max-width:none;max-height:none;height:100vh;margin:0;padding:0;border:0;border-left:2px solid var(--gold);background:var(--bg);color:var(--ink)}
+#eqd::backdrop{background:#000a}
+#eqd .eqh{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);z-index:2}
+#eqd .eqh h3{font-size:26px;color:var(--gold);flex:1}
+#eqd .eqb{padding:14px 18px 30px}
+#eqd .eqb>h3,#eqd .eqb>.goal{display:none}
+#eqd{width:min(1280px,98vw)}#eqd .inv{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:1100px){#eqd .inv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){#eqd .inv{grid-template-columns:1fr}}
+.eqbtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--gold);color:#1d110d;border:0;border-radius:24px;padding:12px 18px;font-weight:700;box-shadow:0 6px 18px #000a}
+</style>
+<style>
+body.hide .part:not(:has(.st>input:not(:checked))){display:none}
+body.navopen{overflow:hidden}
+#side a.s.done small{opacity:1}
+</style>
+<div id="list"></div>
+<style>/* Diário de campanha */
+:root{--bg:#121315;--panel:#202023;--line:#413b33;--ink:#f2e9d9;--dim:#bdb7ae;--gold:#e7bf79;--red:#ff9787;--mint:#88e2ca}
+body{font:16px/1.5 "Segoe UI",sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3,h4,#side .h,.st .stt{font-family:Georgia,serif}
+.hero{background:linear-gradient(90deg,#141212 5%,#201b18dc 36%,#161718ad 58%,#111214f5 90%),url("mapas/Wilderness _ Baldur's Gate 3 Interactive Map _ MapGenie (whole).png") 75% 49%/165% auto;border-color:#695235}
+.hero .wrap{grid-template-columns:92px 1fr minmax(320px,36%);gap:22px;padding:22px 28px}
+.die svg g{stroke:var(--gold);stroke-opacity:.9;stroke-width:2}
+.die .num b{font:700 21px Georgia;text-shadow:0 1px 4px #000,0 0 6px #000}
+.eyebrow{font:600 11px/1.5 "Segoe UI",sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(27px,3.2vw,46px);margin:4px 0}
+#cnt,.sync{font-size:13px;color:var(--dim)}
+.acts{grid-template-columns:repeat(4,1fr);gap:17px}
+.act{grid-template-columns:1fr;gap:6px;font-size:15px;padding:0}
+.act:hover,.tools a:hover,.sources a:hover{color:var(--gold)}
+.act small{text-align:left;font-size:13px}
+.bar{height:5px;background:#51483b;border:0}
+.sync{margin-top:10px}
+.tools{background:#19191bf7;box-shadow:0 4px 14px #0003;z-index:10}
+.tools .wrap{gap:12px;padding:7px 22px;min-height:56px}
+.tools a{color:var(--ink);padding:7px}
+.who button,.btn,.tg,#resume{min-height:36px;font-size:14px}
+.who button{padding:6px 10px;border-radius:5px}
+.who button[aria-pressed=true]{background:#3b3224;color:var(--gold)}
+#resume{order:5;border:1px solid #edce96;background:var(--gold);color:#20180f;border-radius:5px;font-weight:600;padding:6px 15px}
+#resume:hover{background:#ffda97}
+.layout{grid-template-columns:263px minmax(0,1fr)}
+#side{top:56px;height:calc(100dvh - 56px);background:#17181a;padding:0 13px 60px;scrollbar-width:thin;scrollbar-color:#554b3e transparent}
+.finder{position:sticky;top:0;background:#17181a;z-index:3;padding:20px 2px 12px;border-bottom:1px solid var(--line)}
+.finder .eyebrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+#dismiss{background:none;border:none;font-size:24px}
+#query{width:100%;border:1px solid #554b3e;background:#101113;color:var(--ink);border-radius:5px;font:14px "Segoe UI";padding:11px}
+#query::placeholder{color:var(--dim)}
+#hits:not(:empty){margin-top:8px}
+#side .h{font-size:19px;margin:13px 5px 5px}
+#side .pt{margin:17px 6px 5px;font-weight:600;color:#e1d7c5}
+#side a.s{padding:7px 6px;font-size:13px;line-height:1.45}
+#side a.s:hover,#side a.s.on{background:#302b23}
+#side a.s small{display:block;color:var(--gold);font-size:13px}
+main .sec{padding:24px clamp(16px,2.2vw,36px)}
+.sec h2{font-size:36px}
+.sec>header{align-items:center}
+.sec>header a{margin-left:auto;text-underline-offset:4px;font-size:14px}
+.goal{font-size:15px;max-width:none;margin:9px 0 17px}
+.part{margin-top:25px}
+.part>h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:15px}
+.sources{display:flex;gap:14px;font:13px "Segoe UI",sans-serif}
+.sources a{text-decoration:none;color:var(--dim)}
+.pgrid{grid-template-columns:minmax(0,1.13fr) minmax(360px,1fr);gap:20px}
+.steps{gap:9px}
+.st{background:#1d1e21;border:1px solid #39393b;grid-template-columns:34px minmax(0,1fr);border-radius:6px;gap:9px}
+.st:hover,.st:has(details[open]){border-color:#87714e}
+.st.upcoming{border-color:#538d7e;background:linear-gradient(105deg,#1d332f,#1d2223);box-shadow:inset 3px 0 var(--mint)}
+.st>input.ck{margin:18px 0 0 12px;width:20px;height:20px;background-color:#121315;border-color:#928878}
+.st>input.ck:checked{background:var(--gold)}
+.st details>summary{min-height:56px;padding:12px 12px 12px 0;flex-wrap:nowrap}
+.st details>summary:after{content:"";width:7px;height:7px;flex:none;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px}
+.st details[open]>summary:after{transform:rotate(225deg)}
+.st .stt{font:500 16px/1.36 "Segoe UI",sans-serif;flex:1;overflow-wrap:anywhere}
+.sn{transform:none;background:#342f26;color:var(--gold);font-size:13px}
+.upcoming .sn{background:var(--mint);color:#122c25}
+.mini{flex-wrap:wrap;max-width:86px}
+.lvb{white-space:nowrap;flex:none;padding:2px 6px}
+.st .sb{padding:4px 16px 15px 0;line-height:1.6}
+.st .sb .meta{font-size:14px;color:var(--gold)}
+.st details[open]>summary,.pc li,.it{border-color:var(--line)}
+.eqbtn{color:var(--gold);background:#24211c;border:1px solid #957849;border-radius:6px;font-size:14px}
+.eqbtn:before{content:"⚔ ";font-size:18px}
+.notice,.tt,#tip,.doll{background:#242326}
+.tt{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:1160px){.tools .wrap{gap:6px}.tools a{padding:5px}.who button{padding:5px 7px}.layout{grid-template-columns:224px minmax(0,1fr)}.pgrid{gap:12px}.tools a[href^="#ato"]{display:none}}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}#side{position:fixed;display:none;inset:0 auto 0 0;height:100dvh;width:min(360px,90vw);z-index:40;box-shadow:0 0 0 100vw #000a}.idx,body.navopen #side{display:block}.hero .wrap{grid-template-columns:70px 1fr 300px;padding:16px;gap:12px}.tools{position:sticky}.tools .wrap{padding-inline:10px}.tools a{display:none}}
+@media(max-width:850px){.pgrid{grid-template-columns:1fr}.tools .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px}.tools .sp{display:none}.who{grid-column:1/-1;grid-row:2;overflow:auto;flex-wrap:nowrap}.who button{flex:1 0 auto}.tg{justify-content:center}.tools .wrap>*{font-size:13px}html{scroll-padding-top:105px}.hero .wrap{grid-template-columns:68px 1fr}.hero .wrap>div:last-child{grid-column:1/-1}.act{gap:3px}.sync{display:none}.hero h1{font-size:clamp(22px,6vw,30px)}.sec h2{font-size:28px}.sec>header{gap:5px 10px}.sec>header a{font-size:13px}.tally{font-size:13px}.part>h3{font-size:22px}.eqbtn{padding:7px 12px;bottom:10px;right:10px}.st .sb{margin-left:-30px}.st .stt{font-size:15px}.st details>summary{flex-wrap:wrap}.mini{max-width:100%}.st .stt{flex:1 1 120px}.st .mini{margin-left:auto}.st .sb .loot{margin-left:0}}
+@media(max-width:460px){#resume,.idx{padding:5px 7px}.tg{gap:3px}.tg input{margin:0}.who{gap:4px}.who button{font-size:12px}.sec>header a{margin:0}.hero .wrap{padding:12px}.tools .wrap{gap:4px}.st .mini{display:none}.st:has(.mini) .mini{display:flex;flex-basis:100%;padding-left:34px}.st:has(.mini) summary:after{display:none}.tools .tg{font-size:12px}.st .sb{overflow-wrap:anywhere}.sources{gap:10px}}
+</style>
+</main></div>
+
+<style>
+footer{padding:28px 0 56px;color:var(--dim);font-size:14px}
+footer p{max-width:80ch}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:4px;padding:24px;max-width:380px}
+dialog::backdrop{background:#000a}
+dialog p{margin:0 0 18px}
+dialog .row{display:flex;gap:10px;justify-content:flex-end}
+.btn.danger{border-color:var(--red);color:var(--ink)}
+</style>
+<footer class="wrap">
+  <button class="btn" id="reset" type="button">Zerar progresso</button>
+  <p>Fontes: efeitos e locais dos itens na <a href="https://bg3.wiki/">bg3.wiki</a>; build da Lae'zel e descrições de alguns itens da <a href="https://gamestegy.com/bg3/builds/companion">Gamestegy</a>; ordem da rota do guia "First Honor Mode made easy" (r/BaldursGate3); mapas no <a href="https://mapgenie.io/baldurs-gate-3">Map Genie</a>. Nomes de magias em português pela tradução oficial de D&amp;D; o pop-up mostra o nome em inglês para conferir. Nomes de itens ficam em inglês.</p>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<style>
+.map-link{align-items:center;gap:4px 12px}
+.map-link span{color:var(--dim)}
+.map-link button{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 9px;background:#30291d;color:var(--gold);border:1px solid #685537;border-radius:5px}
+.map-link button:hover{background:#443927}
+.map-link svg{flex:none}
+/* Mapas: controles fora do terreno para preservar toda a área de navegação. */
+.vw{position:sticky;top:70px;margin:0;max-width:none;overflow:hidden;background:#111214;border:1px solid #685537;border-radius:8px;color:var(--ink);container-type:inline-size;isolation:isolate}
+.vport{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none;background:black;height:clamp(270px,min(34vw,100dvh - 198px),560px)}
+.vport:focus-visible{outline-offset:-3px}
+.vport.drag{cursor:grabbing}
+.vport canvas,.vin,.vin svg.route{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.vin a.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:grid;place-items:center;text-decoration:none;cursor:pointer;width:31px;height:31px;border-radius:50%;background:#f3cd87;border:2px solid #21180b;box-shadow:0 0 0 1px #ffda9190,0 2px 6px #000d;color:#271a0a}
+.vin a.pin span{font:700 14px/1 "Segoe UI",sans-serif}
+.vin a.pin.aprox{background:#231d15;border:2px dashed var(--gold);color:var(--gold)}
+.vin a.pin.done{background:#252729;border-color:#aaa;color:#ece8df}
+.vin a.pin.upcoming{background:var(--mint);color:#0e201c;z-index:2;box-shadow:0 0 0 2px #102c23,0 0 0 4px var(--mint),0 0 13px #000}
+.vin a.pin.aprox.upcoming{background:#15392f;border-color:var(--mint);color:var(--mint)}
+.vin a.pin:hover,.vin a.pin.on,.vin a.pin:focus-visible{z-index:3;outline:2px solid white;outline-offset:2px}
+.vin .pin.offset:before,.vin .pin.offset:after{pointer-events:none;content:"";position:absolute;left:50%;top:50%}
+.vin .pin.offset:before{height:2px;width:var(--length);transform-origin:left;transform:rotate(var(--angle));background:linear-gradient(90deg,transparent 15px,#ffe0a5 16px)}
+.vin .pin.offset:after{width:6px;height:6px;border-radius:50%;background:#ffebaf;box-shadow:0 0 3px #000;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(var(--length))}
+.vin .pin.offset span{z-index:1}
+.ptip,.map-status{position:absolute;z-index:4;border:1px solid #b4935f;border-radius:5px;background:#171717f5;box-shadow:0 3px 10px #0008;color:var(--ink);padding:8px 12px;pointer-events:none;font-size:14px}
+.ptip{max-width:min(265px,90%);overflow-wrap:anywhere}
+.ptip small{display:block;color:var(--dim)}
+.map-status{top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.vw figcaption,.map-tools,.map-top,.scale-tools,.vw button{display:flex;align-items:center}
+.map-top{display:none}
+.map-tools,.map-top{border-top:1px solid #56432b;background:linear-gradient(#242426,#1c1c1e);padding:6px 9px;gap:5px}
+.vw button{flex:none;justify-content:center;gap:6px;background:none;border:1px solid transparent;font:500 14px/1.2 "Segoe UI",sans-serif;min-width:36px;min-height:36px;border-radius:5px;color:var(--ink);padding:0 7px}
+.vw button svg{flex-shrink:0}
+.vw button:hover:not(:disabled),.vw button:focus-visible{background:#3d362c;border-color:#665138;color:#ffe0a6}
+.vw button:disabled{opacity:.38;cursor:default}
+.scale-tools{border:1px solid #534837;border-radius:6px;background:#121315}
+.scale-tools button[data-view="native"]{min-width:52px;font-variant-numeric:tabular-nums;font-size:13px;padding:0;color:var(--gold)}
+.vw [data-view="expand"],.vw [data-view="close"]{margin-left:auto;color:var(--gold);border-color:#705737}
+.vw [data-view="eye"][aria-pressed=true]{color:var(--gold);background:#3d362c}
+.vw figcaption{padding:7px 14px;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:var(--dim);background:#19191b}
+.lg{display:inline-flex;gap:6px;align-items:center}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}.dot.ap{background:none;border:1.5px dashed var(--gold)}
+#map-dialog{inset:0;margin:0;padding:0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#101112;overflow:hidden}
+body:has(#map-dialog[open]){overflow:hidden}
+#map-dialog .vw{position:relative;top:0;display:flex;flex-direction:column;width:100%;height:100%;border:0;border-radius:0}
+#map-dialog .map-top{display:flex;padding:10px 16px;gap:16px;border:0;border-bottom:1px solid #574a37}
+.map-top strong{font:400 21px Georgia,serif;color:var(--gold);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.map-top select{padding:7px 10px;background:var(--bg);font-size:14px;border:1px solid #5e503e;border-radius:4px;color:var(--ink);width:min(40vw,330px);text-overflow:ellipsis}
+#map-dialog .vport{flex:1;min-height:0}
+#map-dialog [data-view="expand"],#map-dialog figcaption{display:none}
+#map-dialog .map-tools{justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+@media(max-width:850px){.vw{position:static}.vport{height:clamp(250px,43dvh,410px)}.vw button{min-height:40px}.vw figcaption{gap:10px}}
+@container(max-width:500px){.map-tools{gap:3px;justify-content:space-between;padding:6px}.map-tools button{padding:0 6px}.map-tools button:is([data-view="center"],[data-view="map"]) span{display:none}.vw [data-view="expand"]{margin-left:0}.map-top strong{display:none}.map-top select{flex:auto;width:0}}
+@container(max-width:370px){.vw [data-view="expand"] span{display:none}.map-tools{gap:1px;padding:5px 3px}.map-tools button{min-width:32px;padding:0 4px}.scale-tools button[data-view="native"]{min-width:43px}.vw figcaption{gap:8px;font-size:11px;padding:6px 8px}}
+
+</style>
+<style>
+/* Nível e disponibilidade */
+.level-control{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--gold);white-space:nowrap}
+#player-level{font:600 15px "Segoe UI",sans-serif;background:#101114;border:1px solid #716043;color:var(--ink);padding:5px;width:56px;min-height:36px;border-radius:5px;cursor:pointer}
+#resume{line-height:1.2;min-width:144px}
+#resume small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+#resume[data-readiness="below"]{color:#ffd0bd;background:#502b20;border-color:#c0785d}
+#resume[data-readiness="ready"]{background:#94ddc6;border-color:#a8ead3}
+[data-readiness="below"]{--level:#ffab90}
+[data-readiness="caution"]{--level:#ffce79}
+[data-readiness="ready"]{--level:var(--mint)}
+.st[data-readiness]:not([data-readiness=""]) .lvb{color:var(--level);border-color:color-mix(in srgb,var(--level) 44%,transparent)}
+.st .sb .level-note{font-size:14px;color:var(--level);border-left:2px solid var(--level);padding:3px 10px}
+@media(min-width:851px) and (max-width:1310px){.tools a[href^="#ato"]{display:none}.tools .wrap{gap:6px;padding-inline:12px}.who button{padding-inline:7px}}
+@media(min-width:851px) and (max-width:1060px){.tools a{display:none}.tools .sp{display:none}.tools .wrap{justify-content:space-between}.who button{font-size:13px;padding-inline:5px}}
+@media(max-width:850px){.tools .wrap{grid-template-columns:auto auto 1fr auto}.level-control{gap:3px}#player-level{width:46px;padding:3px;font-size:14px}#resume{min-width:0;padding:4px 7px;font-size:12px}#resume small{font-size:11px}.tools .tg{font-size:12px;gap:3px}}
+@media(max-width:430px){.tools .wrap{gap:4px;padding-inline:5px}.tools #idx{font-size:12px;padding:4px}.tools #hide{margin:0}.tools .tg{max-width:66px;line-height:1.05;justify-self:center}.tools .level-control{font-size:12px}#resume{max-width:115px}}
+@media(max-width:355px){.tools .level-control span{font-size:0}.tools .level-control span::before{content:"Nv";font-size:11px}.tools .tg{font-size:11px}#resume{font-size:11px;padding:3px}#resume small{font-size:10px}}
+/* Atalhos para as fichas de itens */
+.wiki-link{display:inline-flex;align-items:center;gap:3px;max-width:100%;color:var(--gold);font-size:13px;text-decoration:none;vertical-align:middle;line-height:1.35;border-radius:4px;padding:3px}
+.wiki-link::after{content:"↗";font-size:14px}
+.wiki-link:hover,.wiki-link:focus-visible{color:#ffe1a4;text-decoration:underline}
+.slot .wiki-link{font-size:12px}
+.item-tools{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:2px 0}
+.item-tools button,.locate-list button{background:none;color:var(--mint);font-size:13px;border:1px solid #425f55;padding:4px 7px;border-radius:5px;min-height:30px}
+.item-tools button:hover,.locate-list button:hover{background:#243e38}
+.locate-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st .sb .locate-list+div{margin-top:6px}
+.vin .poi{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);z-index:2;width:31px;height:31px;min-width:0;min-height:0;padding:0;border:0;display:grid;place-items:center;border-radius:50%;background:none;color:#dcf4ff}
+.vin .poi span{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #94c6ff;background:#132338;font:bold 13px "Segoe UI",sans-serif;box-shadow:0 0 0 2px #0e1219,0 2px 9px #000d}
+.vin .poi.item span{background:#241630;border-radius:7px;border-color:#d0a3ff}
+.poi.item img{width:25px;height:25px;object-fit:contain;border-radius:5px}
+.vin .poi.local span{width:22px;height:22px;color:#91caff;background:#152a41;font-size:11px}
+.vin .poi.friend span{background:#18334f;border-color:#a5d4ff;width:30px;height:30px}
+.vin .poi.friend b{position:absolute;white-space:nowrap;font:600 12px/20px "Segoe UI",sans-serif;border-radius:4px;background:#0c1424f2;border:1px solid #536f91;color:#e3f1ff;padding:0 5px;pointer-events:none}
+.vin .poi[data-count] span:after{content:attr(data-n);position:absolute;right:-8px;top:-8px;background:#e6c7ff;color:#1d1528;border:1px solid #20142d;border-radius:50%;width:15px;height:15px;font:700 11px/15px "Segoe UI"}
+.vin .poi[aria-expanded="true"],.vin .poi:hover,.vin .poi:focus-visible{z-index:5}
+.vin .poi[aria-expanded="true"] span,.vin .poi:hover span,.vin .poi:focus-visible span{outline:2px solid white;outline-offset:2px}
+.vin .poi.offset:before,.vin .poi.offset:after{content:"";position:absolute;left:50%;top:50%;pointer-events:none}
+.vin .poi.offset:before{background:#deedff;width:var(--length);height:1.5px;box-shadow:0 1px 2px #000;transform-origin:left;transform:rotate(var(--angle))}
+.vin .poi.offset:after{width:6px;height:6px;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(var(--length));border-radius:50%;background:#eaf5ff;box-shadow:0 0 0 1px #000}
+.vin a.pin{z-index:3}
+.vin .poi{z-index:1}
+.vin .poi.friend{z-index:4}
+.vin .poi[aria-expanded=true]{z-index:5}
+.vw figcaption .treasure{background:#c798ef;border-radius:2px}
+.vw figcaption .person{background:#94c6ff}
+.poi-card{position:absolute;z-index:8;max-width:calc(100% - 10px);width:280px;max-height:calc(100% - 14px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;background:#17191dfc;border:1px solid #957849;box-shadow:0 6px 22px #000a;color:var(--ink);padding:12px 13px;font-size:14px;border-radius:8px;cursor:default}
+.poi-card strong{display:block;color:#f3ce86;font-size:15px;line-height:1.25;padding-right:22px}
+.poi-card p{margin:7px 0;line-height:1.4}
+.poi-card .dismiss-poi{position:absolute;top:1px;right:1px;font-size:20px;min-height:32px;min-width:32px}
+.poi-card .poi-go{display:block;text-align:left;color:var(--mint);border-top:1px solid #413c33;margin-top:8px;padding:8px 0 0;width:100%;font-size:13px}
+.poi-item{display:flex;gap:8px;align-items:start;margin-top:9px}
+.poi-item img{flex:none;width:34px;height:34px;object-fit:contain;background:#261f22;border-radius:5px}
+.poi-item>div{min-width:0}
+.mini a.mi:hover,.mini a.mi:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){#eqfab{right:8px;bottom:10px;font-size:0;width:42px;height:42px;padding:0;border-radius:50%}#eqfab:before{font-size:22px}}
+.poi-item small{display:block;font-size:13px;line-height:1.38}
+.poi-item a{font-weight:600;padding:0 0 4px;font-size:14px}
+.vw .map-tools button{white-space:nowrap}
+@container(max-width:400px){.vw figcaption{gap:6px 12px}.poi-card{font-size:13px}.vin .poi.friend b{font-size:11px}}
+
+</style>
+<dialog id="map-dialog" aria-label="Mapa ampliado"></dialog>
+<dialog id="eqd" aria-labelledby="eqt"><div class="eqh"><h3 id="eqt"></h3><button type="button" class="btn" id="eqx">Fechar</button></div><div class="eqb" id="eqb"></div></dialog>
+<button type="button" class="eqbtn" id="eqfab">Equipamento</button>
+<dialog id="dlg">
+  <p>Apagar todas as marcações e o nível salvo? Essa ação não pode ser desfeita.</p>
+  <div class="row"><button class="btn" id="no" type="button">Cancelar</button><button class="btn danger" id="yes" type="button">Zerar tudo</button></div>
+</dialog>
+
+<script>
+{
+const P={vc:"Você",ka:"Karlach",lz:"Lae'zel",sh:"Shadowheart"};
+
+/* itens: [nome, tipo, efeito, onde, ícone] */
+const IT={
+everburn:["Everburn Blade","Espada grande, duas mãos, incomum","+1d4 de fogo em cada golpe. Ações: Golpe Amplo (até 3 inimigos com metade do dano), Lacerar (sangramento) e Golpe de Pomo (ação bônus, pode atordoar); recarregam no descanso curto.","Comandante Zhalk, no Nautiloide","sword"],
+lostvoices:["Amulet of Lost Voices","Amuleto, raro","Lança Falar com os Mortos 1x por descanso longo.","Baú pesado na câmara de onde o Withers sai, na Dank Crypt","amulet"],
+safeguard:["Safeguard Shield","Escudo, incomum","+2 de CA e +1 em todos os testes de resistência.","Vendido pelo Dammon, no Hollow da Emerald Grove","shield"],
+whisper:["The Whispering Promise","Anel, incomum","Quem você cura ganha +1d4 em ataques e testes de resistência por 2 turnos.","Volo (Sacred Pool e acampamento) ou Grat, no Acampamento Goblin","ring"],
+spellsparkler:["Spellsparkler","Cajado versátil, raro","Cada magia ou truque que causa dano dá 2 Cargas de Raio por acerto; cada feixe da Rajada Mística conta como um acerto. Também dá a ação Derrubar 1x por descanso curto.","Recompensa da Conselheira Florrick, ao salvá-la do incêndio em Waukeen's Rest","staff"],
+staffbless:["Staff of Arcane Blessing","Cajado versátil, incomum","Lança Bênção 1x por descanso longo e dá a ação Derrubar 1x por descanso curto.","Sala secreta no porão da Arcane Tower","staff"],
+haste:["Haste Helm","Elmo, raro","No início de cada combate ganha Impulso por 3 turnos: +1,5 m de deslocamento por turno restante.","Moss-Covered Chest, na Blighted Village","helm"],
+bracers:["Bracers of Defence","Braçadeiras (espaço de luvas), incomum","+2 de CA sem armadura e sem escudo. Combina com a Defesa sem Armadura do bárbaro.","Baú dourado na biblioteca do laboratório secreto, sob a Apothecary da Blighted Village","gloves"],
+mistystep:["Amulet of Misty Step","Amuleto, incomum","Lança Passo Nebuloso com ação bônus; recarrega no descanso curto. Só existe um no jogo.","Baú dourado ao lado da cama da Gut, no Defiled Temple, ou vendido pelo Omeluum: só dá para pegar um deles","amulet"],
+luminous_armour:["Luminous Armour","Armadura média +1, incomum","CA 15 + Destreza (máx. +2). Ao causar dano radiante, dispara uma Onda de Choque Radiante.","Baú opulento trancado e com armadilha atrás de uma porta escondida no Selûnite Outpost","armor"],
+restoration:["Amulet of Restoration","Amuleto, raro","Lança Palavra Curativa e Palavra Curativa em Massa com ação bônus, 1x cada por descanso longo.","Vendido pela Derryth Bonecloak, na Colônia Miconídea","amulet"],
+caustic:["Caustic Band","Anel","+2 de dano ácido em cada ataque com arma.","Vendido pela Derryth Bonecloak, na Colônia Miconídea","ring"],
+genial:["Boots of Genial Striding","Botas","Terreno difícil não reduz o seu deslocamento (descrição da Gamestegy).","Vendidas pelo Blurg, na Colônia Miconídea","boots"],
+speed:["Boots of Speed","Botas","Ação bônus: dobra o deslocamento no turno.","Presente da Thulla, na Colônia Miconídea, quando é curada","boots"],
+stormy:["Boots of Stormy Clamour","Botas, incomuns","Quando você impõe uma condição a um inimigo, ele também fica Reverberando por 2 turnos.","Vendidas pelo Omeluum depois de Help Omeluum Investigate the Parasite","boots"],
+hellrider:["Hellrider's Pride","Luvas, incomuns","Quem você cura ganha resistência a dano contundente, perfurante e cortante por 2 turnos. +1 em testes de Força.","Recompensa do Zevlor ao concluir Investigate Kagha","gloves"],
+ringprot:["Ring of Protection","Anel, raro","+1 de CA e +1 em todos os testes de resistência.","Recompensa da Mol por Steal the Sacred Idol","ring"],
+justice:["Sword of Justice","Espada grande +1, incomum","Proteção de Tyr: ação bônus, 1x por descanso curto, aumenta a CA. Ações: Golpe Amplo, Lacerar e Golpe de Pomo.","Anders, no posto de pedágio da Risen Road (saque dele se você ficar do lado da Karlach)","sword"],
+underdog:["Gloves of the Growling Underdog","Luvas, incomuns","Vantagem em ataques corpo a corpo quando há 2 ou mais inimigos perto de você. +1 em testes de Força.","Caixas do tesouro do Dror Ragzlin, atrás do portão de ferro do Shattered Sanctum","gloves"],
+crusher:["Crusher's Ring","Anel","+3 m de deslocamento.","Usado pelo Crusher, no Acampamento Goblin","ring"],
+hair:["Auntie Ethel's Hair","Consumível","+1 permanente em um atributo à escolha.","Acordo com a Auntie Ethel quando ela fica abaixo de 20% de vida","misc"],
+nightwalkers:["Disintegrating Night Walkers","Botas, item de história","Imunidade a enredar, teia e escorregar em graxa ou gelo; Passo Nebuloso 1x por descanso curto.","Usadas pelo Nere, em Grymforge","boots"],
+adam_scale:["Adamantine Scale Mail","Armadura média","CA 16 + Destreza (máx. +2). Imune a acertos críticos, reduz em 1 todo dano recebido e deixa atacantes corpo a corpo Abalados. Desvantagem em Furtividade.","Forjada na Forja Adamantina com um minério de mithral","armor"],
+adam_splint:["Adamantine Splint Armour","Armadura pesada","CA 18, imune a acertos críticos, reduz em 2 todo dano recebido e deixa atacantes corpo a corpo Abalados.","Forjada na Forja Adamantina com o outro minério de mithral","armor"],
+grymskull:["Grymskull Helm","Elmo de armadura pesada, muito raro","Imunidade a acertos críticos, resistência a fogo e Marca do Caçador 1x por descanso longo. Exige proficiência em armadura pesada.","Saqueado do Grym, na Forja Adamantina","helm"],
+holylance:["Holy Lance Helm","Elmo (armadura média), incomum","+1 em testes de Constituição (ajuda a manter concentração). Quem erra um ataque contra você faz teste de Destreza CD 14 ou leva 1d4 radiante.","Baú pintado no andar de cima do Rosymorn Monastery","helm"],
+unseen:["Unseen Menace","Pique +1, duas mãos, raro","Arma invisível: vantagem nos ataques e crítico com 19 ou 20. Perde a vantagem por 2 rodadas depois de errar.","Vendido por A'jak'nir Jeera, na Crèche Y'llek","polearm"],
+belligerent:["Gloves of Belligerent Skies","Luvas, incomuns","Dano trovejante, elétrico ou radiante deixa o alvo Reverberando por 2 turnos. No Honra, as Cargas de Raio também ativam.","Baú elegante na parede sul (lado oeste) da sala do Inquisidor, na Crèche","gloves"],
+blood:["Blood of Lathander","Maça +3, lendária","Raio Solar 1x por descanso longo; Bênção de Lathander (ao cair a 0 PV, volta com 2d6 e aliados a 9 m curam 1d6, 1x por descanso longo); luz que cega corruptores e mortos-vivos.","Altar trancado na câmara secreta do Rosymorn (Find the Blood of Lathander)","mace"],
+cloakprot:["Cloak of Protection","Capa","+1 de CA e +1 em todos os testes de resistência.","Vendida pela Quartermaster Talli, na Last Light Inn","cloak"],
+harpers:["Amulet of the Harpers","Amuleto, raro","Escudo Arcano 1x por descanso longo (reação) e vantagem em testes de Sabedoria.","Vendido pela Quartermaster Talli, na Last Light Inn","amulet"],
+evasive:["Evasive Shoes","Botas","+1 de CA.","Vendidas pelo Mattis, na Last Light Inn","boots"],
+coruscation:["Coruscation Ring","Anel, incomum","Se você está iluminado por uma fonte de luz e causa dano com magia, o alvo ganha Orbe Radiante por 2 turnos e passa a brilhar.","Baú pesado com armadilha no porão da Last Light Inn (passagem atrás das Double Oak Doors e de uma parede rachada)","ring"],
+luminous_gloves:["Luminous Gloves","Luvas, incomuns","Dano radiante deixa o alvo com Orbe Radiante por 2 turnos. +1 em testes de Força.","Baú do oleiro, no Ruined Battlefield","gloves"],
+mental:["Ring of Mental Inhibition","Anel, incomum","Quando um inimigo falha num teste contra sua magia ou ação, fica com Fadiga Mental por 2 turnos.","Baú trancado na House in Deep Shadows, a leste do waypoint Ancient Sigil Circle","ring"],
+sentinel:["Sentinel Shield","Escudo, raro","+2 de CA, +3 de iniciativa, vantagem em Percepção e reação que derruba um atacante corpo a corpo (Destreza para evitar).","Vendido pelo Lann Tarv, em Moonrise Towers","shield"],
+fistbreaker:["Fistbreaker Helm","Elmo, raro","+1 na CD das suas magias e +1 de iniciativa.","Vendido pelo Lann Tarv, em Moonrise Towers","helm"],
+thunderskin:["Thunderskin Cloak","Capa, incomum","Se uma criatura Reverberando causar dano em você, ela faz teste de Constituição CD 13 ou fica Atordoada por 2 turnos.","Vendida pela Araj Oblodra, em Moonrise Towers","cloak"],
+halberd:["Halberd of Vigilance","Alabarda +2, muito rara","+1d4 de força por golpe, +1 de iniciativa, vantagem em Percepção e em ataques de reação.","Vendida pelo Lann Tarv, em Moonrise Towers","polearm"],
+flawed_helm:["Flawed Helldusk Helmet","Elmo","Melhora os testes de resistência de Constituição e contra magias (descrição da Gamestegy).","Forjado pelo Dammon na Last Light Inn com Infernal Iron","helm"],
+flawed_gloves:["Flawed Helldusk Gloves","Luvas","+1d4 de dano de fogo nos ataques (descrição da Gamestegy).","Forjadas pelo Dammon na Last Light Inn com Infernal Iron","gloves"],
+potent:["Potent Robe","Robe (roupa), muito raro","+1 de CA, truques causam dano extra igual ao seu Carisma e você ganha PV temporários iguais ao Carisma no início de cada turno.","Alfira, na Last Light Inn, ao concluir Rescue the Tieflings","armor"],
+callous:["Callous Glow Ring","Anel, incomum","+2 de dano radiante nos seus ataques contra alvos iluminados. Com o Coruscation Ring, cada feixe da Rajada ganha +2.","Baú opulento no cofre perto do Balthazar, no Gauntlet of Shar","ring"],
+ketheric:["Ketheric's Shield","Escudo, raro","+2 de CA, vantagem em testes de Destreza, +1 na CD e nos ataques mágicos, e reação Golpe de Escudo que derruba atacantes.","Saqueado de Ketheric após a batalha final na Colônia de Devoradores de Mentes","shield"],
+displacement:["Cloak of Displacement","Capa","Ataques contra você têm desvantagem até você levar dano; o efeito volta no seu turno.","Vendida pelo Entharl Danthelon, em Wyrm's Crossing","cloak"],
+horns:["Horns of the Berserker","Elmo, muito raro","+2 de ataque contra alvos já feridos e +2 necrótico corpo a corpo enquanto você não estiver com vida cheia. Se não causar dano no turno, leva 1d4 necrótico.","Vendido pelo Entharl Danthelon, em Wyrm's Crossing","helm"],
+birthright:["Birthright","Chapéu, muito raro","+2 de Carisma, até o máximo de 22.","Sorcerous Sundries (Rolan ou a projeção do Lorroakan); 810 po no Honra","helm"],
+regen:["Ring of Regeneration","Anel","Recupera 1d4 de vida no início de cada turno.","Sorcerous Sundries","ring"],
+legacy:["Legacy of the Masters","Luvas, muito raras","+2 em ataque e dano com armas e +1 em testes de Força.","Dammon, na Forge of the Nine: 2.100 po no Honra","gloves"],
+persistence:["Boots of Persistence","Botas, muito raras","+1 em testes de Destreza, Liberdade de Movimento e +3 m de deslocamento.","Dammon, na Forge of the Nine (cerca de 1.300 po)","boots"],
+greaterhealth:["Amulet of Greater Health","Amuleto","Constituição vira 23. Dá para fazer respec com Constituição 8 e pôr os pontos em outro atributo.","Pedestal da esquerda no Archive da House of Hope","amulet"],
+helldusk_armour:["Helldusk Armour","Armadura pesada, lendária","CA 21 sem exigir proficiência, resistência a fogo, −3 em todo dano recebido e Voo com ação bônus 1x por descanso longo.","Com o Raphael, na House of Hope","armor"],
+helldusk_gloves:["Helldusk Gloves","Luvas, muito raras","+1d6 de fogo nos ataques com arma, +1 em ataques mágicos e na CD e +1 em testes de Força.","Usadas pela Haarlep, no Boudoir da House of Hope","gloves"],
+silversword:["Silver Sword of the Astral Plane","Espada grande +3, lendária","Ação Soulbreaker (dano psíquico extra, pode atordoar). Num githyanki: +1d6 psíquico, resistência psíquica, vantagem em testes mentais e imunidade a enfeitiçar.","Kith'rak Voss, nos esgotos da Lower City, ao mostrar o Orphic Hammer","sword"],
+helldusk_boots:["Helldusk Boots","Botas, muito raras","Ignora terreno difícil, não pode ser empurrado e tem Evasão Infernal (reação que transforma um teste de resistência falho em sucesso). Teleporte com dano de fogo 1x por descanso curto.","Baú dourado trancado no último andar do Wyrm's Rock","boots"]
+};
+
+/* magias e habilidades: [nome em português, nome em inglês, efeito] */
+const SP={
+escudo:["Escudo Arcano","Shield","Reação ao ser atacado: +5 de CA até o seu próximo turno e imunidade a Mísseis Mágicos."],
+sono:["Sono","Sleep","Põe para dormir criaturas que somem até 5d8 de vida, das mais fracas para as mais fortes. Não afeta mortos-vivos nem quem é imune a enfeitiçar. Dano acorda."],
+forca_tumulo:["Força do Túmulo","Strength of the Grave","Quando você seria reduzido a 0 PV, pode ficar com 1 PV em vez disso, uma vez por descanso longo."],
+olhos_escuridao:["Olhos da Escuridão","Eyes of the Dark","Visão no escuro superior; a partir do nível 3 de Feiticeiro, lança Escuridão gastando pontos de feitiçaria."],
+raio_fogo:["Raio de Fogo","Fire Bolt","Truque: 1d10 de fogo à distância. Acende braseiros e incendeia graxa."],
+luz:["Luz","Light","Truque: faz um objeto ou criatura brilhar. Use em você para ativar o Coruscation Ring."],
+mao_magica:["Mão Mágica","Mage Hand","Mão espectral que pega objetos e puxa alavancas à distância."],
+ilusao_menor:["Ilusão Menor","Minor Illusion","Cria um som ou imagem que atrai inimigos para um ponto sem começar combate."],
+rajada:["Rajada Mística","Eldritch Blast","Truque: 1d10 de força por feixe. Ganha feixes extras nos níveis 5 e 10 de personagem; cada feixe pode mirar um alvo diferente."],
+maldicao:["Maldição do Arma da Danação","Hexblade's Curse","Ação bônus, 1x por descanso curto: contra o alvo você soma a proficiência ao dano, causa crítico com 19 ou 20 e recupera vida se ele morrer."],
+armadura_agathys:["Armadura de Agathys","Armour of Agathys","Dá PV temporários e causa dano de frio a quem acerta você corpo a corpo enquanto eles durarem."],
+agonizante:["Rajada Agonizante","Agonizing Blast","Invocação: soma o seu Carisma ao dano de cada feixe da Rajada Mística."],
+repulsora:["Rajada Repulsora","Repelling Blast","Invocação: cada feixe da Rajada Mística empurra o alvo 4,5 m. Serve para jogar inimigos de beiradas."],
+duplicada:["Magia Duplicada","Twinned Spell","Metamagia: uma magia de alvo único atinge um segundo alvo, por exemplo Imobilizar Pessoa em dois inimigos."],
+cuidadosa:["Magia Cuidadosa","Careful Spell","Metamagia: aliados na área passam automaticamente no teste contra a sua magia, como uma Bola de Fogo perto da Karlach."],
+acelerada:["Magia Acelerada","Quickened Spell","Metamagia (3 pontos): lança a magia com ação bônus. Permite duas Rajadas Místicas no mesmo turno."],
+elevada:["Magia Elevada","Heightened Spell","Metamagia (3 pontos): o alvo tem desvantagem no primeiro teste contra a magia. Use com Imobilizar Monstro em chefes."],
+misseis:["Mísseis Mágicos","Magic Missile","Três dardos de força que nunca erram (1d4+1 cada). Bons para quebrar concentração."],
+imobilizar:["Imobilizar Pessoa","Hold Person","Paralisa um humanoide (teste de Sabedoria a cada turno para escapar). Ataques corpo a corpo contra ele são críticos automáticos."],
+escuridao:["Escuridão","Darkness","Área de escuridão mágica (concentração): quem está dentro não enxerga para fora e não pode ser visto de fora."],
+reflexos:["Reflexos","Mirror Image","Três cópias ilusórias suas fazem os ataques errarem mais; cada ataque que erra desfaz uma."],
+padrao:["Padrão Hipnótico","Hypnotic Pattern","Área: quem falhar no teste de Sabedoria fica incapacitado até levar dano ou a magia acabar (concentração)."],
+bola_fogo:["Bola de Fogo","Fireball","8d6 de fogo numa explosão de 4 m de raio; teste de Destreza para metade."],
+cao:["Cão da Profecia","Hound of Ill Omen","3 pontos de feitiçaria, ação bônus: um cão das sombras surge junto ao alvo; enquanto estiver ao lado dele, o alvo tem desvantagem nos testes contra as suas magias."],
+contramagica:["Contramágica","Counterspell","Reação: anula uma magia sendo lançada. Até o nível 3 anula sempre; acima disso, exige teste."],
+banimento:["Banimento","Banishment","Teste de Carisma: o alvo some do combate enquanto você mantiver a concentração."],
+conjurador:["Conjurador de Guerra","War Caster","Talento: vantagem nos testes de Constituição para manter concentração."],
+porta:["Porta Dimensional","Dimension Door","Teleporta você e um aliado adjacente até 18 m. Fuga de emergência."],
+imob_monstro:["Imobilizar Monstro","Hold Monster","Como Imobilizar Pessoa, mas em qualquer criatura. Paralisado não usa Ação Lendária."],
+cone_frio:["Cone de Frio","Cone of Cold","8d8 de frio em cone; teste de Constituição para metade."],
+armadura_arcana:["Armadura Arcana","Mage Armour","Sem armadura, a CA vira 13 + Destreza até o descanso longo. Combina com a Potent Robe."],
+furia:["Fúria","Rage","Ação bônus: resistência a dano contundente, perfurante e cortante, dano extra corpo a corpo e vantagem em testes de Força. Em fúria não se lança magia nem se concentra."],
+defesa_sem_armadura:["Defesa sem Armadura","Unarmoured Defence","Sem armadura, CA = 10 + Destreza + Constituição."],
+ataque_descuidado:["Ataque Descuidado","Reckless Attack","Vantagem nos ataques corpo a corpo no turno; em troca, os inimigos têm vantagem contra você até o seu próximo turno."],
+frenesi:["Frenesi","Frenzy","Berserker: em fúria, pode atacar de novo com ação bônus."],
+ataque_extra1:["Ataque Extra","Extra Attack","Dois ataques por ação."],
+furia_insensata:["Fúria Insensata","Mindless Rage","Em fúria, não pode ser enfeitiçado nem amedrontado."],
+instinto_selvagem:["Instinto Selvagem","Feral Instinct","Vantagem na iniciativa."],
+furia_implacavel:["Fúria Implacável","Relentless Rage","Em fúria, ao cair a 0 PV faz um teste de Constituição para ficar com 1 PV."],
+defesa:["Defesa","Defence","Estilo de luta: +1 de CA usando armadura."],
+retomar:["Retomar o Fôlego","Second Wind","Ação bônus: cura 1d10 + nível de Guerreiro, 1x por descanso curto."],
+surto:["Surto de Ação","Action Surge","Uma ação extra no turno; recarrega no descanso curto."],
+precisao:["Ataque de Precisão","Precision Attack","Gasta um dado de superioridade e soma ao ataque. Compensa o −5 do Mestre de Armas Grandes."],
+desarmar:["Ataque Desarmante","Disarming Attack","Ataque + dado de superioridade; teste de Força ou o alvo larga a arma."],
+derrubar:["Ataque de Derrubada","Trip Attack","Ataque + dado de superioridade; teste de Força ou o alvo cai, e ataques corpo a corpo contra ele têm vantagem."],
+gwm:["Mestre de Armas Grandes","Great Weapon Master","Talento: com arma pesada, pode trocar −5 no ataque por +10 de dano; ao critar ou matar, ganha um ataque extra com ação bônus."],
+empurrar:["Ataque de Empurrão","Pushing Attack","Ataque + dado de superioridade; empurra o alvo 4,5 m. Ótimo perto de beiradas."],
+riposte:["Contra-Ataque","Riposte","Reação quando um inimigo erra você: ataca de volta somando o dado de superioridade."],
+alerta:["Alerta","Alert","Talento: +5 de iniciativa e não pode ser surpreendido. No Honra, agir primeiro decide lutas."],
+indomavel:["Indomável","Indomitable","Repete um teste de resistência que falhou, 1x por descanso longo."],
+reunir:["Reunir","Rally","Ação bônus: dá PV temporários a um aliado."],
+provocar:["Ataque Provocante","Goading Attack","Ataque + dado de superioridade; teste de Sabedoria ou o alvo tem desvantagem para atacar quem não for a Lae'zel."],
+ataque_extra:["Ataque Extra Aprimorado","Improved Extra Attack","Três ataques por ação."],
+sacerdote:["Sacerdote da Guerra","War Priest","Clérigo da Guerra: ataque extra com ação bônus algumas vezes por descanso."],
+orientacao:["Orientação","Guidance","Truque: +1d4 no próximo teste de perícia de um aliado. Use antes de toda conversa difícil."],
+prot_bem_mal:["Proteção contra o Bem e o Mal","Protection from Evil and Good","Aberrações, celestiais, elementais, fadas, corruptores e mortos-vivos têm desvantagem para atacar o alvo e não podem enfeitiçá-lo nem amedrontá-lo."],
+escudo_fe:["Escudo da Fé","Shield of Faith","+2 de CA em um aliado (concentração)."],
+chama_sagrada:["Chama Sagrada","Sacred Flame","Truque: 1d8 radiante, teste de Destreza; ignora cobertura."],
+raio_guiador:["Raio Guiador","Guiding Bolt","4d6 radiante; o próximo ataque contra o alvo tem vantagem."],
+comando:["Comando","Command","Uma palavra (Parar, Aproximar, Fugir, Largar, Rastejar): se falhar em Sabedoria, o alvo obedece no próximo turno dele."],
+pal_cur:["Palavra Curativa","Healing Word","Ação bônus, à distância: cura um aliado, inclusive caído, sem gastar a ação."],
+bencao:["Bênção","Bless","Até 3 aliados somam 1d4 em ataques e testes de resistência (concentração)."],
+duplicidade:["Invocar Duplicidade","Invoke Duplicity","Canalizar Divindade: cria uma cópia ilusória; você e aliados têm vantagem contra inimigos perto dela."],
+passos:["Passos sem Pegadas","Pass without Trace","+10 em Furtividade para o grupo todo. Abre combates com surpresa."],
+silencio:["Silêncio","Silence","Esfera onde ninguém lança magias com componente verbal. Corta conjuradores e o canto das harpias."],
+guardioes:["Guardiões Espirituais","Spirit Guardians","Aura em volta da clériga (concentração): inimigos que entram ou começam o turno nela levam 3d8 radiante (Sabedoria para metade) e ficam lentos."],
+pal_cur_massa:["Palavra Curativa em Massa","Mass Healing Word","Ação bônus: cura até 6 aliados à distância de uma vez."],
+revivificar:["Revivificar","Revivify","Traz de volta um aliado morto há pouco. Também existe em pergaminho."],
+protecao_morte:["Proteção contra a Morte","Death Ward","Na primeira vez que o alvo cairia a 0 PV, fica com 1 PV."],
+banquete:["Banquete de Heróis","Heroes' Feast","Ritual antes dos chefes: imunidade a veneno e a medo, vantagem em testes de Sabedoria e vida máxima extra até o próximo descanso longo."],
+calmaria:["Acalmar Emoções","Calm Emotions","Protege quem está na área contra enfeitiçar e amedrontar."],
+queda_suave:["Queda Suave","Feather Fall","Você e aliados próximos não levam dano de queda."],
+falar_mortos:["Falar com os Mortos","Speak with Dead","Um cadáver responde a perguntas."],
+criar_agua:["Criar Água","Create Water","Apaga fogo e molha a área."],
+raio_gelo:["Raio de Gelo","Ray of Frost","Truque: 1d8 de frio e reduz o deslocamento do alvo."],
+graxa:["Graxa","Grease","Superfície escorregadia: quem passa pode cair. Pega fogo."],
+velocidade:["Velocidade","Haste","Ação extra (limitada), +2 de CA e deslocamento dobrado. Quando acaba, o alvo perde um turno. No Honra, a ação extra não dá Ataque Extra."],
+invisibilidade_maior:["Invisibilidade Maior","Greater Invisibility","Fica invisível mesmo atacando (concentração)."],
+remover_maldicao:["Remover Maldição","Remove Curse","Tira maldições de um aliado."]
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wikiPages={
+ "lostvoices": "2786/the-amulet-of-lost-voices",
+ "safeguard": "2724/safeguard-shield",
+ "whisper": "2854/the-whispering-promise",
+ "spellsparkler": "1637/the-spellsparkler",
+ "staffbless": "1611/staff-of-arcane-blessing",
+ "haste": "2873/haste-helm",
+ "bracers": "2650/bracers-of-defence",
+ "mistystep": "2815/amulet-of-misty-step",
+ "luminous_armour": "2465/luminous-armour",
+ "restoration": "2672/amulet-of-restoration",
+ "caustic": "2488/caustic-band",
+ "genial": "2510/boots-of-genial-striding",
+ "speed": "2126/boots-of-speed",
+ "stormy": "2484/boots-of-stormy-clamour",
+ "hellrider": "2800/hellriders-pride",
+ "ringprot": "2567/ring-of-protection",
+ "justice": "1604/sword-of-justice",
+ "underdog": "2470/gloves-of-the-growling-underdog",
+ "crusher": "3036/crushers-ring",
+ "nightwalkers": "2830/disintegrating-night-walkers",
+ "adam_scale": "2880/adamantine-scale-mail",
+ "adam_splint": "2882/adamantine-splint-armour",
+ "grymskull": "2883/grymskull-helm",
+ "holylance": "2464/holy-lance-helm",
+ "unseen": "1918/unseen-menace",
+ "belligerent": "2482/gloves-of-belligerent-skies",
+ "blood": "1845/blood-of-lathander",
+ "cloakprot": "2517/cloak-of-protection",
+ "harpers": "2534/amulet-of-the-harpers",
+ "evasive": "2684/evasive-shoes",
+ "coruscation": "2466/coruscation-ring",
+ "luminous_gloves": "2467/luminous-gloves",
+ "mental": "2525/ring-of-mental-inhibition",
+ "sentinel": "2566/sentinel-shield",
+ "fistbreaker": "2717/fistbreaker-helm",
+ "thunderskin": "2480/thunderskin-cloak",
+ "halberd": "1964/halberd-of-vigilance",
+ "flawed_helm": "2940/flawed-helldusk-helmet",
+ "flawed_gloves": "2942/flawed-helldusk-gloves",
+ "potent": "2741/potent-robe",
+ "callous": "2463/callous-glow-ring",
+ "ketheric": "2764/ketherics-shield",
+ "displacement": "2518/cloak-of-displacement",
+ "horns": "2777/horns-of-the-berserker",
+ "birthright": "2670/birthright",
+ "regen": "2661/ring-of-regeneration",
+ "legacy": "2677/legacy-of-the-masters",
+ "greaterhealth": "2640/amulet-of-greater-health",
+ "helldusk_armour": "2556/helldusk-armour",
+ "helldusk_gloves": "2558/helldusk-gloves",
+ "silversword": "1937/silver-sword-of-the-astral-plan",
+ "helldusk_boots": "2559/helldusk-boots",
+ "everburn": "1627/everburn-blade",
+ "hair": "6201/auntie-ethels-hair",
+ "persistence": "2681/boots-of-persistence"
+};
+const wikiLink=(k,text="Gamestegy")=>`<a class="wiki-link" data-wiki="${k}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" title="Abrir ${esc(IT[k][0])} na Gamestegy" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+function detailTitle(d){return [d.label,...d.items.map(k=>IT[k][0])].join(" · ")}
+
+function chip(t,k,withLink=true){const d=(t==="i"?IT:SP)[k];if(!d)return esc(k);
+ return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg><img class="ico" alt="" src="${t==="i"?"itens":"magias"}/${k}.png" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>chip(t,k));
+
+const PARTY=[
+ {k:"vc",cls:"Feiticeiro 10 (Magia das Trevas) / Bruxo 2 (Arma da Danação)",role:"Controle e dano à distância, rosto do grupo e fechaduras. Meio-Orc, Charlatão. FOR 8 DES 14 CON 16 INT 8 SAB 10 CAR 17.",
+  note:"Quando pegar a Potent Robe (Ato 2), troque {s:misseis} por {s:armadura_arcana}.",
+  lv:[[1,"Feiticeiro 1, Magia das Trevas","Truques {s:raio_fogo}, {s:luz}, {s:mao_magica} e {s:ilusao_menor}; magias {s:escudo} e {s:sono}; {s:forca_tumulo} e {s:olhos_escuridao}"],
+  [2,"Bruxo 1, Arma da Danação","Armadura média e escudo; {s:maldicao}; truque {s:rajada}; magia {s:armadura_agathys}"],
+  [3,"Bruxo 2","Invocações {s:agonizante} e {s:repulsora}"],
+  [4,"Feiticeiro 2","Metamagia {s:duplicada} e {s:cuidadosa}; magia {s:misseis}"],
+  [5,"Feiticeiro 3","Metamagia {s:acelerada}; magia {s:imobilizar}; {s:escuridao} com pontos de feitiçaria"],
+  [6,"Feiticeiro 4","Talento: +2 Carisma; magia {s:reflexos}"],
+  [7,"Feiticeiro 5","Magia {s:padrao}; troque {s:sono} por {s:bola_fogo}"],
+  [8,"Feiticeiro 6","{s:cao}; magia {s:contramagica}"],
+  [9,"Feiticeiro 7","Magia {s:banimento}"],
+  [10,"Feiticeiro 8","Talento {s:conjurador}; magia {s:porta}"],
+  [11,"Feiticeiro 9","Magia {s:imob_monstro}"],
+  [12,"Feiticeiro 10","Metamagia {s:elevada}; magia {s:cone_frio}"]]},
+ {k:"ka",cls:"Bárbaro 12 (Berserker)",role:"Linha de frente principal: aguenta o dano e bate forte. Respec no Withers: FOR 17 DES 14 CON 16 INT 8 SAB 10 CAR 8.",
+  lv:[[1,"Bárbaro 1","{s:furia} e {s:defesa_sem_armadura}"],
+  [2,"Bárbaro 2","{s:ataque_descuidado} e Sentido de Perigo"],
+  [3,"Bárbaro 3, Berserker","{s:frenesi}"],
+  [4,"Bárbaro 4","Talento {s:gwm}"],
+  [5,"Bárbaro 5","{s:ataque_extra1} e Movimento Rápido"],
+  [6,"Bárbaro 6","{s:furia_insensata}"],
+  [7,"Bárbaro 7","{s:instinto_selvagem}"],
+  [8,"Bárbaro 8","Talento: +2 Força"],
+  [9,"Bárbaro 9","Crítico Brutal"],
+  [10,"Bárbaro 10","Presença Intimidadora"],
+  [11,"Bárbaro 11","{s:furia_implacavel}"],
+  [12,"Bárbaro 12","Talento {s:alerta}"]]},
+ {k:"lz",cls:"Guerreiro 11 (Mestre de Batalha) / Clérigo 1 (Domínio da Guerra)",role:"Segunda linha de frente, com controle pelas manobras. Respec no Withers: FOR 17 DES 16 CON 14 INT 8 SAB 10 CAR 8.",
+  lv:[[1,"Guerreiro 1","Estilo de luta {s:defesa}; {s:retomar}"],
+  [2,"Guerreiro 2","{s:surto}"],
+  [3,"Guerreiro 3, Mestre de Batalha","Manobras {s:precisao}, {s:desarmar} e {s:derrubar}"],
+  [4,"Guerreiro 4","Talento {s:gwm}"],
+  [5,"Guerreiro 5","{s:ataque_extra1}"],
+  [6,"Guerreiro 6","Talento: +2 Força"],
+  [7,"Guerreiro 7","Manobras {s:empurrar} e {s:riposte}"],
+  [8,"Guerreiro 8","Talento {s:alerta}"],
+  [9,"Guerreiro 9","{s:indomavel}"],
+  [10,"Guerreiro 10","Manobras {s:reunir} e {s:provocar}"],
+  [11,"Guerreiro 11","{s:ataque_extra}"],
+  [12,"Clérigo 1, Domínio da Guerra","Divindade Vlaakith; {s:sacerdote}; truques {s:orientacao} e Taumaturgia; prepare {s:escudo_fe} e {s:prot_bem_mal}"]]},
+ {k:"sh",cls:"Clérigo 12 (Domínio da Trapaça)",role:"Cura, Guardiões Espirituais e controle, logo atrás das duas linhas de frente. Respec no Withers: FOR 8 DES 15 CON 16 INT 8 SAB 17 CAR 8.",
+  lv:[[1,"Clérigo 1, Domínio da Trapaça","Truques {s:orientacao}, {s:chama_sagrada} e Taumaturgia; prepare {s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}"],
+  [2,"Clérigo 2","{s:duplicidade}"],
+  [3,"Clérigo 3","Prepare {s:silencio} e {s:imobilizar}; {s:passos} vem do domínio"],
+  [4,"Clérigo 4","Talento {s:conjurador}"],
+  [5,"Clérigo 5","Prepare {s:guardioes}, {s:pal_cur_massa} e {s:revivificar}"],
+  [6,"Clérigo 6","Manto de Sombras (Canalizar Divindade: fica invisível)"],
+  [7,"Clérigo 7","Prepare {s:protecao_morte} e {s:banimento}"],
+  [8,"Clérigo 8","Talento: +2 Sabedoria"],
+  [9,"Clérigo 9","Prepare Restauração Maior"],
+  [10,"Clérigo 10","Intervenção Divina"],
+  [11,"Clérigo 11","Prepare {s:banquete}"],
+  [12,"Clérigo 12","Talento: +2 Sabedoria"]]}
+];
+const PARTYWHY=[
+ "**Agora (praia, nível 2):** você, Lae'zel, Shadowheart e Gale. O Gale tem {s:raio_fogo}, que acende os braseiros da cripta. Recrute também o Astarion e deixe no acampamento como reserva para fechaduras difíceis.",
+ "**Quando a Karlach entrar** (Risen Road, por volta do nível 3), ela fica com o lugar do Gale. A partir daí o grupo é fixo até o fim.",
+ "**Por que Karlach e não o Wyll:** os dois lutam corpo a corpo, mas o Wyll é bruxo, com dado de vida d8. A Karlach tem d12, resistência a dano físico em fúria e, no nível 6, imunidade a enfeitiçar e amedrontar.",
+ "**Por que não o Gale no grupo fixo:** ele usa quase os mesmos itens que você (Spellsparkler, anéis de dano radiante, Sentinel Shield), e o grupo ficaria com três conjuradores e uma só linha de frente. Ele é a melhor troca para lutas cheias de conjuradores inimigos, porque traz uma segunda {s:contramagica}.",
+ "**Shadowheart liberta a Nightsong.** A build da Gamestegy para ela é Dark Justiciar, que exige matar a Nightsong. No Honra vale mais ter a Nightsong lutando do seu lado contra o Ketheric.",
+ "**Reservas que aparecem depois:** Halsin (fim do Ato 1), Jaheira (Ato 2) e Minsc (Ato 3). Nenhum supera esse grupo; deixe no acampamento."
+];
+
+const RULES={id:"regras",t:"Regras de ouro",goal:"Valem a run inteira. Um TPK vem de um erro numa luta, não de falta de dano.",g:[
+ ["Antes da luta",[["g1","Evitar toda luta difícil até o nível 5"],["g2","Deixar Auntie Ethel, a Phase Spider e a Crèche para o nível 6"],["g10","Começar todo combate com surpresa; se a luta é certa, não abrir diálogo"],["g6","Mandar todo barril explosivo para o acampamento"],["g11","Alerta cedo em pelo menos um personagem"],["r1","Mandar um personagem sozinho desarmar armadilhas (Shift+G desagrupa)"]]],
+ ["Durante a luta",[["r2","Controle vale mais que dano: chefe incapacitado não usa Ação Lendária"],["r3","Levantar caídos no mesmo turno, com Palavra Curativa à distância"],["g8","Jogar poções nos caídos em vez de andar até eles"],["r4","Ficar longe de beiradas; ter Queda Suave antes de áreas com abismo"]]],
+ ["Quando a luta vira",[["r5","A run só acaba se os 4 caírem: tirar 1 personagem com Fugir e ressuscitar os outros com o Withers"],["r6","Um Pergaminho de Revivificar em cada personagem"]]],
+ ["Logística",[["g3","Guardar Poções de Velocidade, Força e Sede de Sangue para os chefes"],["g12","Elixir de Força na Karlach ou na Lae'zel antes de lutas grandes"],["g4","Orientação em todo teste de perícia"],["g5","Inspiração só para diálogos importantes"],["g7","Respec e subir de nível reabastecem vendedores"],["g9","Vender o que não usa até o fim do Ato 2"],["r7","Backup do save fora do jogo só contra save corrompido"]]]]};
+
+const ACTS=[
+{id:"ato-1",t:"Ato 1",goal:"Nível 5 antes dos líderes goblins e nível 6 antes da Auntie Ethel, da Phase Spider e da Crèche. A Forja Adamantina só faz 2 peças.",
+ parts:[
+ {t:"Nautiloide",steps:[
+  {id:"s1-1",t:"Libertar a Shadowheart da cápsula",lv:"1",map:"n",find:"Shadowheart",p:["A cápsula fica numa sala lateral do caminho para o leme. Feiticeiros, bruxos e magos abrem com Arcanismo CD 7; bárbaros, com Força CD 10. A Eldritch Rune, no cadáver da câmara de ceremorfose, também abre."]},
+  {id:"a1-1",t:"Barrar os reforços com os 3 baús",lv:"1",map:"n",p:["Antes da porta do leme há três baús. Empilhe-os na passagem estreita para atrasar os dois cambions que vêm atrás de você."]},
+  {id:"a1-2",t:"Comando no Zhalk e a Everburn Blade",lv:"1",map:"n",find:"Commander Zhalk",p:["No leme, o Comandante Zhalk luta ao lado do devorador de mentes. Lance {s:comando} (opção Largar) nele: se falhar no teste, a espada cai no chão e você a pega. Ele costuma passar, então não gaste mais que dois turnos nisso; o objetivo é sobreviver até a cena acabar."],items:[["i1-1","everburn","lz","Equipe na Lae'zel."]]},
+  {id:"a1-3",t:"Acionar o transponder e sair do Nautiloide",lv:"1",map:"n",p:["Use o console do leme, no extremo oeste, para encerrar o prólogo. Dá para escapar no nível 1. Priorize o console e confira a subida de nível ao chegar à praia."]}]},
+ {t:"Praia da queda",steps:[
+  {id:"a1-4",t:"Reunir o grupo nos destroços",lv:"2",map:"w",find:"Roadside Cliffs",p:["Na praia, procure Shadowheart perto dos destroços. O portal de Roadside Cliffs fica mais ao norte. Selecione o nome de um companheiro para ver o ponto no mapa.",
+   "**Shadowheart:** se você a libertou da cápsula, procure-a desacordada na areia. Se não a libertou, procure-a na porta das Overgrown Ruins.",
+   "**Gale:** preso num selo de portal brilhante, com uma mão saindo do círculo. Escolha puxá-lo.",
+   "**Lae'zel:** numa gaiola pendurada, cercada pelos tieflings Damays e Nymessa. Converse com eles (Persuasão ou Intimidação), deixe-os ir e quebre a gaiola. Não ataque: eles são da Grove.",
+   "**Astarion:** na trilha a oeste dos destroços. Ele finge pedir ajuda e te prende com uma faca; responda com calma e recrute. Ele fica no acampamento.",
+   "Grupo até a Karlach: você, Lae'zel, Shadowheart e Gale."],roster:{in:["vc","lz","sh","ga"]}}]},
+ {t:"Ruínas, Dank Crypt e Withers",steps:[
+  {id:"a1-5",t:"Entrar na cripta sem enfrentar os saqueadores",lv:"2",map:"w",find:"Dank Crypt",p:["Saindo dos destroços, a estrada passa pelas ruínas de uma capela (Overgrown Ruins). Na frente da porta principal, três bandidos dizem que estão explorando. Dentro, no refeitório, mais seis saqueadores tentam abrir a porta da cripta. No nível 2, não entre por ali.",
+   "**Como entrar:** contorne a capela até a escada que desce por fora, junto do waypoint Chapel Entrance. A porta no fim da escada está trancada, mas a fechadura é fácil (Prestidigitação CD 7) e leva direto à Dank Crypt.",
+   "**Não abra a porta entre a cripta e o refeitório:** os seis saqueadores estão do outro lado. Se quiser enfrentá-los no nível 3 ou mais, há um bloco de mármore pendurado por uma corda sobre eles: corte a corda com um ataque à distância para abrir o combate com dano, e aproveite o barril de óleo da antessala."]},
+  {id:"a1-6",t:"O sarcófago com armadilha",lv:"2",map:"w",p:["A primeira sala grande da cripta tem um sarcófago no centro. Abrir dispara a armadilha: respiros soltam graxa e gárgulas cospem {s:raio_fogo}, que incendeia a graxa.",
+   "Se quiser abrir, deixe o grupo fora da sala (Shift+G desagrupa) e mande um personagem só. Se a armadilha disparar, aperte o botão no pilar da sala para desligá-la."]},
+  {id:"a1-7",t:"Santuário de Jergal: o botão e os esqueletos",lv:"2",map:"w",find:"Withers",p:["No fundo da cripta fica o santuário com a estátua de Jergal. Atrás dela há um botão que abre a câmara escondida do Withers, mas apertar acorda os esqueletos dos sarcófagos da sala, quatro escribas e um guerreiro. Mexer nos sarcófagos também acorda.",
+   "**Preparação:** acenda os braseiros da sala com {s:raio_fogo} (o Gale tem). Com a sala iluminada, a Lae'zel e o Gale, que não enxergam no escuro, atacam normalmente. Depois desagrupe e ponha três personagens ao lado de três sarcófagos, para baterem nos esqueletos assim que levantarem; o quarto aperta o botão.",
+   "Esqueletos levam dano extra de arma contundente, então a maça da Shadowheart rende mais que espada. {s:sono} não funciona em mortos-vivos; use {s:rajada}."]},
+  {id:"a1-8",t:"Withers e o Amulet of Lost Voices",lv:"2",map:"w",p:["Com os esqueletos mortos, entre na câmara aberta e abra o sarcófago do Withers. Se tentar antes de a luta acabar, ele manda cuidar dos mortos primeiro. Converse e ele vai para o seu acampamento.",
+   "No baú pesado da mesma câmara está o Amulet of Lost Voices."],items:[["i1-2","lostvoices","sh","Deixe na mochila e equipe quando precisar falar com um morto."]]},
+  {id:"a1-9",t:"Respec no Withers",lv:"2",p:["No acampamento, o Withers refaz um personagem por 100 po: atributos, classe e talentos. Faça a Lae'zel e a Shadowheart como na seção Grupo; a Karlach, quando ela entrar. A partir do nível 3 ele também contrata mercenários, e ressuscita mortos por 200 po.",
+   "Ele só ajuda fora do combate. Dentro da luta, a defesa é um Pergaminho de Revivificar em cada personagem."]}]},
+ {t:"Emerald Grove",steps:[
+  {id:"a1-10",t:"Portão da Grove: a luta contra os goblins",lv:"2",map:"w",find:"Emerald Grove",p:["Seguindo a estrada você chega ao portão da Emerald Grove durante um ataque goblin. Wyll, Zevlor e os tieflings já estão lutando. Entre pelos lados e derrube primeiro os arqueiros goblins nas pedras.",
+   "Perto do guincho do portão há uma corneta de guerra: tocá-la chama mais defensores. O líder goblin, Za'krug, carrega as Gloves of Power, que só funcionam em quem tem a marca do Absoluto; pode deixar.",
+   "O Wyll pode entrar no grupo depois da luta. Recrute e deixe no acampamento."]},
+  {id:"a1-11",t:"Compras e missões dentro da Grove",lv:"2",map:"w",find:"Dammon",p:["Venda o saque dos goblins. No Hollow, o ferreiro Dammon vende o Safeguard Shield. O Volo, na Grove (Sacred Pool) e depois no acampamento, vende The Whispering Promise; se faltar dinheiro, o Grat do Acampamento Goblin também vende.",
+   "Fale com todos para abrir as missões: Zevlor, Kagha, Nettie, Arabella e os tieflings. A Auntie Ethel também está no Hollow, disfarçada de velhinha; não mexa com ela agora."],items:[["i1-3","safeguard","sh","Equipe com a maça dela."],["i1-4","whisper","sh","Toda cura dela vira +1d4 para o aliado."]]},
+  {id:"a1-12",t:"Harpias na Secluded Cove",lv:"2–3",map:"w",find:"Secluded Cove",p:["A missão Investigate the Beach começa sozinha quando você chega à Secluded Cove, a praia no nordeste da Grove: harpias atraem o menino Mirkon com um canto.",
+   "O canto faz personagens perderem turnos (teste de Sabedoria). {s:calmaria} protege quem está na área, {s:silencio} corta o canto e {s:bencao} ajuda nos testes. Empurre ou arremesse o Mirkon para longe da água e derrube com ataques à distância a harpia que está cantando: quando ela perde a concentração, outra precisa assumir.",
+   "**Não faça descanso longo** depois de acionar a missão, ou o Mirkon morre. Salvo, ele manda você falar com a Doni, que abre a entrada do esconderijo das crianças (Dragon's Lair), onde está a Mol."]},
+  {id:"a1-13",t:"Salvar a Arabella",lv:"2",map:"w",find:"Arabella",p:["No Inner Sanctum, a Kagha está prestes a punir a menina Arabella com uma cobra. Intervenha: Persuasão CD 12 convence a Kagha a soltá-la. Use {s:orientacao} antes do teste."]},
+  {id:"a1-14",t:"Mol: aceitar Steal the Sacred Idol",lv:"2",map:"w",find:"Mol",p:["No Dragon's Lair, fale com a Mol e aceite roubar o ídolo de Silvanus do Inner Sanctum. Aceite agora, antes de decidir o destino da Grove; depois ela não oferece mais.",
+   "**Não roube o ídolo ainda.** Com o ritual dos druidas em andamento, eles atacam. Você vai roubá-lo depois de expor a Kagha, mais adiante. A recompensa é o Ring of Protection."]},
+  {id:"a1-15",t:"Investigate Kagha: o bilhete no baú",lv:"2–3",map:"w",find:"Kagha",p:["Na área dos druidas há um baú com um bilhete rasgado que liga a Kagha aos Druidas das Sombras. Abra escondido ou no modo turno para ninguém ver (Prestidigitação CD 10). O bilhete aponta para o resto da carta, no Putrid Bog."]}]},
+ {t:"Risen Road e Waukeen's Rest",steps:[
+  {id:"a1-16",t:"Anders, Karlach e a troca no grupo",lv:"3",map:"w",find:"Karlach",p:["No posto de pedágio da Risen Road, o Anders e os Paladinos de Tyr pedem que você cace a tiefling Karlach (Hunt the Devil). Ouça e vá embora sem lutar.",
+   "A Karlach está do outro lado do riacho, a leste do posto. Converse, ouça a versão dela e diga que vai ajudar: ela entra no grupo. Troque o Gale por ela e faça o respec no Withers.",
+   "A luta contra os paladinos fica para o nível 4 ou 5 (passo mais adiante)."],roster:{in:["vc","ka","lz","sh"],out:["ga"],note:"grupo fixo até o fim"}},
+  {id:"a1-17",t:"Waukeen's Rest: o incêndio",lv:"3",map:"w",find:"Waukeen's Rest",p:["Na estalagem Waukeen's Rest o prédio está pegando fogo, com gente presa, e a missão tem tempo. Abra a porta emperrada com Força CD 10, tire o Benryn de baixo dos escombros (Força CD 10) e chegue até a Conselheira Florrick antes que o fogo a mate. Apague o fogo no caminho com {s:criar_agua} ou barris de água.",
+   "Salva, a Florrick oferece uma recompensa: escolha o Spellsparkler."],items:[["i1-5","spellsparkler","vc","Equipe na mão principal, com escudo na outra."]]}]},
+ {t:"Blighted Village e pântanos",steps:[
+  {id:"a1-18",t:"Entrar na vila pelo norte",lv:"3",map:"w",find:"Blighted Village",p:["A vila fica a oeste da Grove. No portão sul os goblins cobram 50 po (Persuasão CD 20 ou Intimidação CD 15 para passar sem pagar) e no leste os testes são CD 15. A entrada norte não tem guarda: use essa."]},
+  {id:"a1-19",t:"Salvar o Barcus no moinho",lv:"3",map:"w",find:"Barcus",p:["Os goblins do Fezzerk amarraram o gnomo Barcus na pá do moinho. Não solte o freio, ou ele é arremessado. Mate os goblins começando escondido e de cima, depois solte o Barcus."]},
+  {id:"a1-20",t:"Lump e os ogros: a Bonehorn",lv:"3",map:"w",find:"Lump",p:["O Lump e dois ogros estão num dos prédios da vila. Converse e contrate-os; quando aparecer a opção de Enganação, use. Você recebe a Bonehorn, que chama os ogros para lutar do seu lado no Ato 1. Ela serve contra os Minotauros do Subterrâneo."]},
+  {id:"a1-21",t:"A chave do Booyahg e o Haste Helm",lv:"3",map:"w",find:"Moss-Covered Chest",p:["O goblin Booyahg fica no telhado da Apothecary com a chave do Moss-Covered Chest. Suba (escada ou pulo) e pegue a chave, matando ou roubando.",
+   "O baú fica do outro lado do waypoint, perto de uma carroça."],items:[["i1-6","haste","ka","Equipe na Karlach: o deslocamento extra leva ela até os conjuradores inimigos no primeiro turno."]]},
+  {id:"a1-22",t:"Porão da Apothecary: Bracers of Defence",lv:"3",map:"w",find:"Apothecary",p:["Atrás do balcão da Apothecary há um alçapão para o porão. Lá embaixo, uma alavanca escondida atrás de caixas (Percepção passiva 15) abre uma estante secreta.",
+   "Na antessala dos caixões há guardiões, e um espelho ornamentado faz perguntas: convença-o (Persuasão), senão ele causa 2d6 de fogo (Destreza CD 12). Na pequena biblioteca do laboratório, o baú dourado tem as Bracers of Defence.",
+   "Atrás do portão enferrujado está o livro Necromancy of Thay, que exige a Ametista Escura da toca da aranha. Fica para depois."],items:[["i1-7","bracers","ka","Equipe na Karlach enquanto ela lutar sem armadura: +2 de CA."]]},
+  {id:"a1-23",t:"Putrid Bog: o resto da carta da Kagha",lv:"3–4",map:"w",find:"Putrid Bog",p:["Ao sul da vila ficam os pântanos. Numa ilha do Putrid Bog, uma árvore guarda o resto da carta da Kagha (Percepção CD 5). Dois wood woads, fracos contra fogo, e quatro mud mephits protegem o lugar.",
+   "No caminho, logo ao sul da vila, os irmãos Johl e Demir confrontam a Auntie Ethel. Só dá para salvá-los ficando do lado dela e nocauteando os dois com ataques não letais. Não entre na casa de chá dela ainda."]}]},
+ {t:"Acampamento Goblin, sem os líderes",steps:[
+  {id:"a1-24",t:"Entrar no acampamento como True Soul",lv:"3–4",map:"w",find:"Goblin Camp",p:["Siga a estrada a oeste da vila até o portão do acampamento. A Sentinela Olak pede uma prova: diga que é True Soul (você tem o girino). Os testes de diálogo são baixos.",
+   "Lá dentro, não ataque ninguém. Os líderes (Dror Ragzlin, Priestess Gut e Minthara) ficam para o nível 5."]},
+  {id:"a1-25",t:"Volo, Abdirak e Crusher",lv:"3–4",map:"w",p:["O Volo está preso numa jaula a leste. Liberte-o; mais tarde, no acampamento, ele oferece tirar o girino pelo olho. Aceite e você ganha o Volo's Ersatz Eye, que deixa ver criaturas invisíveis.",
+   "O Abdirak oferece um ritual de dor de Loviatar; passando nos testes, o personagem ganha uma bênção.",
+   "O Crusher, chefe dos guardas, usa o Crusher's Ring. Você o pega na luta do acampamento."]},
+  {id:"a1-26",t:"Defiled Temple: Amulet of Misty Step",lv:"3–4",map:"w",find:"Defiled Temple",p:["A porta da capela da Gut leva ao Defiled Temple (Prestidigitação CD 10 ou a chave da Priestess). Os aposentos da Gut ficam ali, com a ogra Polma de guarda.",
+   "Use a escada de mão lateral para passar pela Polma escondido e abra o baú dourado ao lado da cama."],items:[["i1-8","mistystep","ka","Equipe na Karlach: é o jeito de ela chegar em arqueiros no alto."]]},
+  {id:"a1-27",t:"Descer para o Subterrâneo pelo piso da lua",lv:"4",map:"w",p:["No templo há um piso de ladrilhos com fases da lua (Investigação CD 15 revela o enigma). A ordem que abre a passagem é norte, norte, leste, oeste, sul, sul, leste. Também há uma alavanca escondida (Percepção CD 15 e Prestidigitação CD 15).",
+   "Tenha {s:queda_suave} preparada ou em pergaminho: o Subterrâneo tem abismos."]}]},
+ {t:"Subterrâneo",steps:[
+  {id:"a1-28",t:"Selûnite Outpost e a Luminous Armour",lv:"4",map:"u",find:"Selûnite Outpost",p:["Você chega ao posto selûnita, que tem waypoint. Um Minotauro tenta entrar pela porta do forte: lute no gargalo da entrada, com a Karlach bloqueando.",
+   "Um teste de Percepção revela uma porta escondida. Atrás dela, um baú opulento trancado e com armadilha guarda a Luminous Armour; desarme antes de abrir."],items:[["i1-9","luminous_armour","sh","Equipe no lugar da armadura inicial."]]},
+  {id:"a1-29",t:"Minotauros: deixe a Bulette lutar por você",lv:"4",map:"u",p:["Dois Minotauros patrulham ao norte do posto. Deixe o grupo escondido e use um personagem rápido, com bom salto, para atraí-los ao campo aberto ao norte: ali uma Bulette sai do chão por alguns turnos, ataca os Minotauros e volta para baixo da terra.",
+   "Com eles feridos, o grupo ataca escondido, com vantagem. Se der errado, a Bonehorn chama os ogros."]},
+  {id:"a1-30",t:"Colônia Miconídea: compras, Glut e Thulla",lv:"4",map:"u",find:"Myconid Colony",p:["Na Colônia Miconídea (Ebonlake Grotto) estão os vendedores mais importantes do Ato 1: a Derryth Bonecloak vende o Amulet of Restoration e a Caustic Band, e o Blurg vende as Boots of Genial Striding. Compre tudo antes de mexer com o Glut.",
+   "O miconídeo Glut quer derrubar o Soberano Spaw. Se seguir o plano dele, ganha Esporos Animadores, que levantam um cadáver como aliado: use num Minotauro morto para ter ajuda contra Spectator, Bulette e Duergar.",
+   "A gnoma Thulla está envenenada. Cure-a (antídoto ou magia de restauração) e ela dá as Boots of Speed. Ela morre depois de três descansos longos, então faça isso logo.",
+   "O Omeluum pede ajuda para investigar o parasita. Conclua e ele passa a vender as Boots of Stormy Clamour."],items:[["i1-10","restoration","sh",""],["i1-11","caustic","lz",""],["i1-12","genial","lz",""],["i1-13","speed","ka",""],["i1-14","stormy","vc","Suas magias de controle impõem condições, e cada uma também faz o alvo Reverberar."]]},
+  {id:"a1-31",t:"Arcane Tower",lv:"4–5",map:"u",find:"Arcane Tower",p:["A torre fica no canto sudoeste do Subterrâneo; chega-se pela Torchstalk Gulch, a leste dela. A porta abre com Prestidigitação CD 15. Ou ache um buraco na parede (Percepção CD 5) e passe {s:mao_magica} por ele para puxar a alavanca de dentro.",
+   "Ponha uma flor de Sussur, do jardim de fora, no gerador: as torretas desligam e o elevador funciona. No 3º andar, leia o livro The Roads to Darkness; no 4º, quando o Bernard falar, responda “Or art thou friend, a rescue from my lonely wake?” e ele não ataca.",
+   "No porão, numa sala secreta (alavanca embaixo da escada), está o Staff of Arcane Blessing. No 4º andar, quebre o Stool of Hill Giant Strength, atrás de uma das armaduras animadas, para pegar o Club of Hill Giant Strength."],items:[["i1-15","staffbless","vc","Segunda arma: troque pelo Spellsparkler quando quiser Bênção grátis antes de um chefe."]]},
+  {id:"a1-32",t:"Spectator, Bulette e Duergar (opcional)",lv:"5",map:"u",p:["Com o Minotauro reanimado, dá para enfrentar o Spectator no campo de batalha petrificado a oeste do posto, a Bulette perto do penhasco do Ebonlake e o grupo Duergar. Rendem bastante XP, mas não são obrigatórios. No Honra, a Bulette contra-ataca se apanhar com as escamas de diamante ativas: pare de bater nesses turnos."]},
+  {id:"a1-33",t:"Voltar à superfície sem pegar o barco para Grymforge",warn:true,lv:"5",p:["O barco para Grymforge fica para depois dos líderes goblins. Volte pelo Defiled Temple."]}]},
+ {t:"Superfície, nível 5",steps:[
+  {id:"a1-34",t:"Expor a Kagha e roubar o ídolo para a Mol",lv:"4–5",map:"w",find:"Kagha",p:["Com as duas partes da carta, confronte a Kagha. Ela pode ser convencida a mudar de lado; em seguida os Druidas das Sombras atacam e os druidas da Grove lutam com você. O Zevlor dá as Hellrider's Pride.",
+   "Com o ritual interrompido, roube o ídolo de Silvanus do Inner Sanctum sem ninguém olhando e entregue à Mol.",
+   "**Não fale com o Halsin**, o urso preso no Acampamento Goblin, antes de terminar esta parte."],items:[["i1-16","hellrider","sh","Quem ela cura fica resistente a dano físico por 2 turnos."],["i1-17","ringprot","sh",""]]},
+  {id:"a1-35",t:"Hunt the Devil: enfrentar os paladinos",lv:"4–5",map:"w",find:"Risen Road",p:["Com a Karlach no grupo, volte ao posto de pedágio. Se quiser confirmar a história, equipe o Amulet of Lost Voices e use {s:falar_mortos} num corpo da área.",
+   "O Anders e os paladinos são humanoides: {s:imobilizar} no Anders deixa ele paralisado e os golpes viram críticos. Comece com surpresa e derrube primeiro quem cura. Saqueie a Sword of Justice dele."],items:[["i1-18","justice","ka","Arma da Karlach até o Ato 2."]]},
+  {id:"a1-36",t:"Líderes goblins: Gut, Minthara e Dror Ragzlin",lv:"5",map:"w",find:"Shattered Sanctum",p:["Fale com o Dror Ragzlin no salão do trono: ele manda você tratar com a Minthara, e isso dá tempo para preparar a luta.",
+   "**Gut:** enfrente-a nos aposentos dela, longe do resto do acampamento.",
+   "**Minthara:** é a mais perigosa. Abra com surpresa e {s:imobilizar}. Se ela cair, a missão Defeat the Goblins já conta como concluída.",
+   "**Ragzlin:** os barris de pólvora (Smokepowder e Firewine) ficam na sala trancada perto do Roah Moonglow. Empilhe-os em volta dele enquanto ele tenta falar com o devorador morto e acenda com {s:raio_fogo}. Atacá-lo deixa o Sanctum inteiro hostil: mate primeiro os aliados dele, que têm pouca vida.",
+   "Tesouro do Ragzlin, atrás do portão de ferro (Prestidigitação CD 18 ou a chave dele): Gloves of the Growling Underdog, Springstep Boots, Infernal Iron e dois barris de pólvora. Guarde todo Infernal Iron: o Dammon usa no motor da Karlach e para forjar peças no Ato 2."],items:[["i1-19","underdog","lz","Compensa o −5 do Mestre de Armas Grandes."],["i1-20","crusher","ka","Do Crusher, na limpeza do acampamento."]]},
+  {id:"a1-37",t:"Auntie Ethel",lv:"5–6",map:"w",find:"Riverside Teahouse",p:["A casa de chá dela fica no sudoeste dos pântanos (waypoint Riverside Teahouse). Perto da lareira, um teste de Investigação revela a passagem ilusória para o Overgrown Tunnel. A porta de vinhas abre com Persuasão ou Intimidação CD 10, ou você atravessa se o Arcanismo mostrar que é ilusão. Lá dentro há quatro servos da bruxa; as Whispering Masks da mesa tampam os respiros de gás, e {s:prot_bem_mal} bloqueia o efeito.",
+   "Na luta final ela cria cópias que somem com qualquer dano e pode trocar de lugar com a Mayrina; a Mayrina verdadeira tem a barriga visível. Fogo destrói a jaula da Mayrina: se pegar fogo, apague com {s:criar_agua}.",
+   "Abaixo de 20% de vida ela propõe um acordo. Aceitar deixa a Mayrina com ela e dá o Auntie Ethel's Hair (+1 em um atributo). Recusar salva a Mayrina e você fica sem o cabelo. Existe um jeito de ter os dois (um personagem escondido mata a Ethel com o diálogo aberto), mas é instável."],items:[["i1-21","hair","vc","Se aceitar: +1 Carisma (17 vira 18)."]]},
+  {id:"a1-38",t:"Phase Spider Matriarch",lv:"5–6",map:"w",find:"Whispering Depths",p:["O poço da vila (Investigação CD 10) desce às Whispering Depths. A Matriarca protege três ninhos de ovos: destrua os três no mesmo turno, ou ataque escondido antes de ela reagir.",
+   "No covil está a Ametista Escura que abre o Necromancy of Thay. O buraco no chão desce ao Subterrâneo: só pule com {s:queda_suave}."]},
+  {id:"a1-39",t:"Conferir antes de Grymforge",lv:"6",p:["Nível 6, líderes goblins resolvidos, Ethel e aranha feitas. Venda o que não usa e compre Pergaminhos de Revivificar e poções. Daqui em diante o Ato 1 é Grymforge e Mountain Pass."]}]},
+ {t:"Grymforge",steps:[
+  {id:"a1-40",t:"Barco para Grymforge e as missões",lv:"6",map:"g",find:"Grymforge",p:["No Subterrâneo, o barco da praia da Decrepit Village leva a Grymforge. Lá estão o motim do Brithvar (destrua o Olho Vidente), a Philomeen e a pólvora rúnica, os gnomos escravizados e o Nere preso sob um desabamento.",
+   "Fale com os Duergar antes de libertar o Nere: assim eles lutam do seu lado quando ele aparecer. Lute longe da lava. Depois, decida se mata ou convence os Duergar.",
+   "O Nere usa as Disintegrating Night Walkers."],items:[["i1-22","nightwalkers","vc","Passe as Boots of Stormy Clamour para a Shadowheart."]]},
+  {id:"a1-41",t:"Forja Adamantina: dois minérios e o Grym",lv:"6–7",map:"g",find:"Adamantine Forge",p:["O caminho para a forja usa uma plataforma com duas alavancas: uma sobe e desce, a outra move para a frente. Só há dois minérios de mithral, um no caminho e outro na biblioteca. Faça a Adamantine Scale Mail para a Karlach e a Adamantine Splint Armour para a Lae'zel.",
+   "Contra o Grym, {s:comando} (Parar) segura ele um turno. A tática do guia do Reddit: três personagens na beira da plataforma de cima; um atira na válvula para o martelo da forja cair, e o Grym é atraído para o centro com {s:ilusao_menor}. Cada martelada quebra a armadura dele."],items:[["i1-23","adam_scale","ka","Tire as Bracers of Defence: com armadura elas não funcionam."],["i1-24","adam_splint","lz",""],["i1-25","grymskull","lz",""]]},
+  {id:"a1-42",t:"Não descer o elevador de Grymforge",warn:true,lv:"7",map:"g",p:["O elevador antigo leva ao Ato 2 e não tem volta. Antes, faça a Mountain Pass e a Crèche."]}]},
+ {t:"Mountain Pass, Rosymorn e Crèche",steps:[
+  {id:"a1-43",t:"Rosymorn: as três armas e o Holy Lance Helm",lv:"6–7",map:"w",find:"Rosymorn Monastery",p:["Do waypoint Mountain Pass, siga a Rosymorn Monastery Trail. Para subir até o mosteiro, gire a roda do teleférico (Força CD 15) ou entre pela janela quebrada.",
+   "Dentro, junte as três armas que formam o Dawnmaster's Crest: o martelo no ninho da águia (Adestrar Animais CD 18 com a águia), a maça com o kobold e o machado atrás de uma porta encantada (Prestidigitação CD 15, com um Guardião da Fé). A Crest é o que tira a Blood of Lathander sem disparar a armadilha.",
+   "No telhado, suba pelas raízes até o baú pintado."],items:[["i1-26","holylance","sh","+1 em Constituição ajuda a manter Guardiões Espirituais."]]},
+  {id:"a1-44",t:"Crèche Y'llek: entrar e recusar o Zaith'isk",lv:"7",map:"w",find:"Crèche Y'llek",p:["A Crèche fica abaixo do mosteiro. Com a Lae'zel no grupo, os githyanki deixam vocês entrarem.",
+   "**Zaith'isk:** não use. São três testes (Inteligência CD 12, Sabedoria CD 15 e um de classe CD 18) e cada falha tira 2 pontos de atributo; com este personagem, a chance de passar nos três é baixa. Se a Lae'zel insistir em ir primeiro, responda “Stand back. I'm going first.” para ela ceder, e então não entre.",
+   "No posto de troca, compre com o A'jak'nir Jeera o Unseen Menace."],items:[["i1-27","unseen","lz","Vantagem constante compensa o −5 do Mestre de Armas Grandes."]]},
+  {id:"a1-45",t:"Inquisidor W'wargaz e a sala dele",lv:"7",map:"w",p:["Na sala do Inquisidor, no salão oeste, estão os melhores itens da Crèche. Entre com tudo carregado: no Honra, ele e os aliados ganham ataques psíquicos extras quando apanham. Derrube o Inquisidor primeiro; {s:imobilizar} funciona nele.",
+   "Depois da luta, as Gloves of Belligerent Skies estão num baú elegante da parede sul. Os outros itens da sala (Diadem of Arcane Synergy, Strange Conduit Ring e, com o Gish Far'aag, o Ring of Arcane Synergy) não servem para este grupo: venda."],items:[["i1-28","belligerent","vc","No Honra, as Cargas de Raio do Spellsparkler deixam o alvo Reverberando."]]},
+  {id:"a1-46",t:"Blood of Lathander, na câmara secreta",lv:"7",map:"w",p:["Na câmara secreta (Find the Blood of Lathander) há duas estátuas para girar: a do sul, no lado oeste, com Atletismo passivo 25 ou empurrada com {s:graxa} e ataques; e a do norte, no lado leste. As fontes de energia disparam pulsos (Prestidigitação CD 14 para desativar).",
+   "Coloque o Dawnmaster's Crest no altar antes de pegar a maça. Sem a Crest, a armadilha dispara: você tem quatro turnos para sair e o mosteiro desaba."],items:[["i1-29","blood","sh","Arma dela até o fim do jogo."]]},
+  {id:"a1-47",t:"Conferir antes do Ato 2",lv:"7",p:["Nível 7, Infernal Iron guardado e Pergaminhos de Revivificar em todos. Saia pelo elevador de Grymforge ou pela estrada da Mountain Pass. Confira abaixo o que cada um deve estar usando."]}]}],
+ gear:[
+  ["arma simples + escudo → {i:spellsparkler} + escudo","arma inicial → {i:justice}","{i:everburn} → {i:unseen}","maça + {i:safeguard} → {i:blood} + {i:safeguard}"],
+  ["—","{i:haste}","— → {i:grymskull}","— → {i:holylance}"],
+  ["—","—","—","—"],
+  ["armadura média comprada","sem armadura → {i:adam_scale}","Githyanki Half Plate (inicial) → {i:adam_splint}","inicial → {i:luminous_armour}"],
+  ["— → {i:belligerent}","{i:bracers} → —","— → {i:underdog}","— → {i:hellrider}"],
+  ["{i:stormy} → {i:nightwalkers}","{i:speed}","{i:genial}","— → {i:stormy}"],
+  ["—","{i:mistystep}","—","{i:lostvoices} → {i:restoration}"],
+  ["—","{i:crusher}","{i:caustic}","{i:whisper} + {i:ringprot}"]],
+ gearNote:["**Só existe um Amulet of Misty Step** (baú da Gut ou Omeluum, o que vier primeiro). Ele vai para a Karlach, que não tem outro jeito de alcançar inimigos no alto.",
+  "**Grymskull Helm e Adamantine Splint exigem armadura pesada:** só a Lae'zel usa sem penalidade. A Adamantine Scale Mail vai para a Karlach, que é quem mais apanha.",
+  "**Spellsparkler com as Gloves of Belligerent Skies:** cada feixe da Rajada Mística gera Cargas de Raio e, no Honra, isso deixa o alvo Reverberando.",
+  "**Você fica com pouco item no Ato 1** de propósito: o que protege o grupo neste ato é a armadura das duas linhas de frente."],
+ boss:[["Auntie Ethel","Cria cópias ilusórias que somem com qualquer dano","Bata com armas; magias de área estouram as cópias"],["Dror Ragzlin","Mirar um aliado dele dá ação extra aos Absolutistas","Barris, com ele isolado"],["Grym","Ao apanhar, dobra o movimento e ganha 10 PV temporários","Comando: Parar; martelo da forja"],["Phase Spider Matriarch","Atacar os filhotes dispara a Tumba de Teia","Foque nela"],["Bulette","Contra-ataca se apanhar com as escamas de diamante ativas","Pare de bater nesses turnos"],["Spectator","Pesadelo Ocular depois de 5 Sonhos Paranoicos","Mate rápido"],["Inquisidor W'wargaz","Até 2 garras psíquicas por rodada quando ele ou aliados apanham","Foque nele"]]},
+{id:"ato-2",t:"Ato 2",note:"Este ato ainda está na versão compacta. Os passos ganham o mesmo nível de detalhe do Ato 1 na próxima atualização.",goal:"Ketheric no nível 9, com a Pixie Blessing, a Nightsong libertada e os Thorm resolvidos na conversa.",
+ parts:[
+ {t:"Last Light Inn",steps:[
+  {id:"a2-1",t:"Chegar à Last Light Inn e fazer as compras",lv:"7",map:"s",find:"Last Light Inn",p:["A estalagem é protegida da maldição pelos Harpers. Compre com a Quartermaster Talli e com o Mattis. Leve o Infernal Iron ao Dammon: ele forja peças Flawed Helldusk e trabalha no motor da Karlach."],items:[["i2-1","cloakprot","vc",""],["i2-2","harpers","lz","Vantagem em Sabedoria protege contra Imobilizar Pessoa."],["i2-3","evasive","lz",""],["i2-11","flawed_helm","ka",""],["i2-12","flawed_gloves","ka",""]]},
+  {id:"a2-2",t:"Porão: Coruscation Ring",lv:"7",map:"s",p:["No porão, passe pelas portas duplas de carvalho (Double Oak Doors) e por uma parede rachada até um baú pesado com armadilha."],items:[["i2-4","coruscation","vc",""]]},
+  {id:"a2-3",t:"Ataque à estalagem: proteger a Isobel",lv:"7",map:"s",p:["Quando o Marcus atacar, espalhe o grupo e mate-o em até dois turnos. Se a Isobel for levada, a proteção da estalagem cai."]}]},
+ {t:"Ruined Battlefield",steps:[
+  {id:"a2-4",t:"Luminous Gloves no baú do oleiro",lv:"7",map:"s",find:"Ruined Battlefield",p:["O baú do oleiro fica no Ruined Battlefield."],items:[["i2-5","luminous_gloves","sh",""]]},
+  {id:"a2-5",t:"Emboscada do Kar'niss e a fada",lv:"7–8",map:"s",p:["Prepare a emboscada com os Harpers e liberte a fada presa na lanterna: ela dá a Pixie Blessing, que protege da maldição fora da estalagem. No Honra, um fanático morto pode silenciar quem o matou: mate-os com a Karlach ou a Lae'zel."]},
+  {id:"a2-6",t:"Ring of Mental Inhibition",lv:"7",map:"s",find:"House in Deep Shadows",p:["Baú trancado na House in Deep Shadows, a leste do waypoint Ancient Sigil Circle."],items:[["i2-6","mental","sh",""]]}]},
+ {t:"Moonrise Towers, primeira visita",steps:[
+  {id:"a2-7",t:"Compras em Moonrise",lv:"8",map:"s",find:"Moonrise Towers",p:["Com a Pixie Blessing e o girino, você entra como True Soul. No salão principal, o Lann Tarv e a Araj Oblodra vendem o que falta."],items:[["i2-7","sentinel","vc","+3 de iniciativa: no Honra, agir primeiro decide lutas."],["i2-8","fistbreaker","vc",""],["i2-9","thunderskin","sh",""],["i2-10","halberd","ka",""]]},
+  {id:"a2-8",t:"Não resgatar os tieflings antes do nível 8",warn:true,lv:"8",map:"s",p:["O resgate da prisão de Moonrise abre uma luta longa. Espere o nível 8."]}]},
+ {t:"Reithwin: os Thorm na conversa",steps:[
+  {id:"a2-9",t:"Thisobald, Gerringothe e Malus Thorm",lv:"8",map:"s",find:"Reithwin",p:["Tenha os pontos de Inspiração cheios. Os três Thorm podem ser resolvidos no diálogo. Com o Malus, entre por cima e fale antes que as enfermeiras ajam. Sem Inspiração, recarregue com missões da estalagem."]}]},
+ {t:"Resto do mapa",steps:[
+  {id:"a2-10",t:"Missões da estalagem e o portal do Halsin",lv:"8",map:"s",p:["Termine as missões da estalagem e daquele lado do mapa. O portal do Halsin fica por último; {s:guardioes} perto do portal ajuda."]},
+  {id:"a2-11",t:"Resgatar os tieflings",lv:"8–9",map:"s",p:["Prepare-se para a emboscada de nível 9 no meio do mapa e então resgate os tieflings da prisão de Moonrise. A Alfira entrega a Potent Robe na estalagem."],items:[["i2-13","potent","vc","Troque {s:misseis} por {s:armadura_arcana} para usar sem armadura."]]}]},
+ {t:"Gauntlet of Shar",steps:[
+  {id:"a2-12",t:"Balthazar e o cofre",lv:"9",map:"s",find:"Gauntlet of Shar",p:["Fale com o Balthazar e explodi-lo com barris. No cofre perto dele, o baú opulento tem o Callous Glow Ring."],items:[["i2-14","callous","vc","Com o Coruscation Ring e {s:luz} em você, cada feixe da Rajada ganha +2 radiante."]]},
+  {id:"a2-13",t:"Yurgir",lv:"9",map:"s",p:["Convença o Yurgir a se matar (Persuasão CD 21)."]},
+  {id:"s2-1",t:"Shadowheart liberta a Nightsong",lv:"9",map:"s",p:["Na Nightsong, a Shadowheart poupa a prisioneira. A Nightsong luta do seu lado contra o Ketheric."]}]},
+ {t:"Ataque a Moonrise e Colônia",steps:[
+  {id:"a2-14",t:"Ataque pela frente com a Jaheira",lv:"9",map:"s",p:["Junte-se à Jaheira no ataque pela entrada principal."]},
+  {id:"a2-15",t:"Ketheric no topo de Moonrise",lv:"9",map:"s",p:["Use {s:padrao} nos lacaios dele: no Honra, ele revida quando um lacaio sob suas ordens ataca. Faça descanso longo depois."],items:[["i2-15","ketheric","sh","Marque ao saquear na Colônia, depois da batalha final."]]},
+  {id:"a2-16",t:"Colônia: Zevlor e a luta final",lv:"9–10",map:"s",p:["Mate os Intellect Devourers antes de libertar o Zevlor. Na luta final, um personagem invisível liberta a Dame Aylin e pula a primeira fase; use {s:guardioes} contra os necromitas e {s:desarmar} na segunda fase."]}]}],
+ gear:[
+  ["{i:spellsparkler} + {i:sentinel}","{i:justice} → {i:halberd}","{i:unseen}","{i:blood} + {i:safeguard} → {i:ketheric}"],
+  ["{i:fistbreaker}","{i:haste} → {i:flawed_helm}","{i:grymskull}","{i:holylance}"],
+  ["{i:cloakprot}","—","—","{i:thunderskin}"],
+  ["armadura média → {i:potent} com {s:armadura_arcana}","{i:adam_scale}","{i:adam_splint}","{i:luminous_armour}"],
+  ["{i:belligerent}","{i:flawed_gloves}","{i:underdog}","{i:hellrider} → {i:luminous_gloves}"],
+  ["{i:nightwalkers}","{i:speed}","{i:genial} → {i:evasive}","{i:stormy}"],
+  ["—","{i:mistystep}","{i:harpers}","{i:restoration}"],
+  ["{i:coruscation} + {i:callous}","{i:crusher}","{i:caustic}","{i:ringprot} + {i:mental}"]],
+ gearNote:["**Coruscation + Callous Glow:** fique iluminado ({s:luz} em você). Cada magia de dano faz o alvo brilhar, e daí em diante cada feixe da Rajada causa +2 radiante.",
+  "**Potent Robe não é armadura:** você troca a armadura média por ela e por {s:armadura_arcana}. Perde cerca de 1 de CA e ganha o seu Carisma no dano de cada truque e PV temporários a cada turno.",
+  "**Risky Ring fica de fora:** dá vantagem no ataque, mas desvantagem nos testes de resistência, e no Honra um teste perdido pode encerrar a run."],
+ boss:[["Kar'niss","Fanático morto pode silenciar quem o matou","Mate os fanáticos com a Karlach ou a Lae'zel"],["Malus Thorm","Ao apanhar, as assistentes gritam em área","Conversa; ou assistentes primeiro"],["Gerringothe","Ao perder armadura, transforma inimigos em ouro","Conversa; ou incapacite antes"],["Yurgir","Emboscada em quem está Caçado","Persuasão"],["Balthazar","Mortes criam névoa que cura mortos-vivos","Barris; saia da névoa"],["Ketheric","Revida quando um lacaio sob ordens dele ataca","Padrão Hipnótico nos lacaios"],["Apóstolo de Myrkul","Amedronta quem ataca","Proteção contra o Bem e o Mal"]]},
+{id:"ato-3",t:"Ato 3",note:"Este ato ainda está na versão compacta. Os passos ganham o mesmo nível de detalhe do Ato 1 numa próxima atualização.",goal:"Nível 12 logo cedo, depois os chefes. Banquete de Heróis antes de cada um.",
+ parts:[
+ {t:"Rivington e Wyrm's Crossing",steps:[
+  {id:"a3-1",t:"Missões de Rivington",lv:"10",map:"b",find:"Rivington",p:["Pegue o martelo do Ferg indo sem a Shadowheart, ganhe o jogo do djinn e o tridente, e resolva Wulbren, o gato do Gale, as cartas, os fogos, o circo e o caso de assassinato."]},
+  {id:"a3-2",t:"Entharl Danthelon, em Wyrm's Crossing",lv:"10",map:"b",find:"Wyrm's Crossing",p:["O Entharl vende duas peças da Karlach."],items:[["i3-1","displacement","ka",""],["i3-2","horns","ka","Feitos para bárbaro: +2 necrótico enquanto ela não estiver com vida cheia."]]}]},
+ {t:"Lower City",steps:[
+  {id:"a3-3",t:"Parasitas, Nine Fingers e missões",lv:"10–11",map:"b",p:["Pegue os seis parasitas do outro lado do mapa, mate os pais do Gortash, faça as missões da Nine Fingers e do banco e recrute o Minsc para a reserva. Na House of Grief, leve {s:remover_maldicao}."]},
+  {id:"a3-4",t:"Sorcerous Sundries",lv:"11",map:"b",find:"Sorcerous Sundries",p:["O Rolan ou a projeção do Lorroakan vendem o Birthright e o Ring of Regeneration."],items:[["i3-3","birthright","vc",""],["i3-4","regen","ka",""]]},
+  {id:"a3-5",t:"Forge of the Nine (Dammon)",lv:"11",map:"b",find:"Forge of the Nine",p:["O Dammon vende as duas peças mais caras do grupo. Junte ouro desde o fim do Ato 2."],items:[["i3-5","legacy","lz","2.100 po no Honra."],["i3-6","persistence","sh",""]]}]},
+ {t:"House of Hope",steps:[
+  {id:"a3-6",t:"Archive: Amulet of Greater Health",lv:"12",map:"b",find:"House of Hope",p:["No Archive, o amuleto fica no pedestal da esquerda. Pegue com Prestidigitação CD 20 ou troque por um item de mesmo peso."],items:[["i3-7","greaterhealth","vc","No respec, ponha Constituição 8 e use os pontos em Carisma e Destreza."]]},
+  {id:"a3-7",t:"Raphael",lv:"12",map:"b",p:["Ligue os quatro pilares com barris e pegue o Raphael e o Yurgir na mesma explosão."],items:[["i3-8","helldusk_armour","ka","CA 21 na Karlach sem exigir proficiência."]]},
+  {id:"a3-8",t:"Haarlep, no Boudoir",lv:"12",map:"b",p:["A Haarlep usa as Helldusk Gloves."],items:[["i3-9","helldusk_gloves","ka",""]]}]},
+ {t:"Chefes no nível 12",steps:[
+  {id:"a3-9",t:"Cazador",lv:"12",map:"b",p:["Mantenha o Astarion longe até a luta. Barris perto, sem chegar perto demais; {s:guardioes} e {s:bola_fogo} contra o enxame."]},
+  {id:"a3-10",t:"Esgotos: o Duque, o Omeluum e a Silver Sword",lv:"12",map:"b",p:["Liberte o Duque e salve o Omeluum. Mostre o Orphic Hammer ao Kith'rak Voss nos esgotos."],items:[["i3-10","silversword","lz","Na Lae'zel, os bônus githyanki funcionam."]]},
+  {id:"a3-11",t:"Titã da Steel Watch",lv:"12",map:"b",p:["Ele é fraco contra dano elétrico. Derrube os guardas primeiro."]},
+  {id:"a3-12",t:"Wyrm's Rock e Gortash",lv:"12",map:"b",find:"Wyrm's Rock",p:["No último andar, um baú dourado trancado tem as Helldusk Boots. Desligue a Steel Watch antes de enfrentar o Gortash."],items:[["i3-11","helldusk_boots","ka","Evasão Infernal transforma um teste falho em sucesso."]]},
+  {id:"a3-13",t:"Não lutar com o Ansur",warn:true,lv:"12",map:"b",p:["O Helm of Balduran fica ao lado dele. Não compensa o risco."]},
+  {id:"a3-14",t:"Orin",lv:"12",map:"b",p:["Na primeira rodada: {s:invisibilidade_maior}, {s:imob_monstro} com {s:elevada} e {s:misseis}."]}]},
+ {t:"Final",steps:[
+  {id:"a3-15",t:"Subir ao cérebro",lv:"12",map:"b",p:["O mapa mostra o cais de acesso ao Morphic Pool. A arena do cérebro não aparece na captura. Prepare poções e invocações antes de subir."]},
+  {id:"a3-16",t:"Mizora e o dragão",lv:"12",map:"b",p:["{s:contramagica}, {s:velocidade} e {s:imob_monstro} no dragão. Não ataque o dragão com o grupo principal."]},
+  {id:"a3-17",t:"Os apoios e o portal",lv:"12",map:"b",p:["Derrube os apoios no meio do campo indo pelas laterais e entre no portal assim que todos passarem pela porta."]}]}],
+ gear:[
+  ["{i:spellsparkler} + {i:sentinel}","{i:halberd}","{i:unseen} → {i:silversword}","{i:blood} + {i:ketheric}"],
+  ["{i:fistbreaker} → {i:birthright}","{i:flawed_helm} → {i:horns}","{i:grymskull}","{i:holylance} → {i:fistbreaker}"],
+  ["{i:cloakprot}","{i:displacement}","—","{i:thunderskin}"],
+  ["{i:potent}","{i:adam_scale} → {i:helldusk_armour}","{i:adam_splint}","{i:luminous_armour}"],
+  ["{i:belligerent}","{i:flawed_gloves} → {i:helldusk_gloves}","{i:underdog} → {i:legacy}","{i:luminous_gloves}"],
+  ["{i:nightwalkers}","{i:speed} → {i:helldusk_boots}","{i:evasive}","{i:stormy} → {i:persistence}"],
+  ["{i:greaterhealth}","{i:mistystep}","{i:harpers}","{i:restoration}"],
+  ["{i:coruscation} + {i:callous}","{i:crusher} + {i:regen}","{i:caustic}","{i:ringprot} + {i:mental}"]],
+ gearNote:["**Legacy of the Masters custa 2.100 po no Honra.** Comece a juntar ouro no fim do Ato 2.",
+  "**A Helldusk Armour não exige proficiência:** na Karlach vira CA 21, resistência a fogo e −3 em todo dano recebido.",
+  "**Quando você pegar o Birthright,** o Fistbreaker Helm passa para a Shadowheart."],
+ boss:[["Raphael","Encanta quem ataca","Barris nos 4 pilares"],["Cazador","Enxame vampírico toda rodada","Guardiões Espirituais e Bola de Fogo"],["Orin","Revida em quem ataca","Imobilizar Monstro com Magia Elevada"],["Gortash","Marca quem bate nele","Steel Watch desligada antes"],["Coroa de Karsus","Energia salta para 3 alvos a menos de 8 m","Fiquem espalhados"]]}
+];
+
+const SLOTS=["Arma","Cabeça","Capa","Armadura","Luvas","Botas","Amuleto","Anéis"];
+const OWN=["vc","ka","lz","sh"];
+
+document.getElementById("party").innerHTML=PARTY.map(p=>`<article class="pc" style="--c:var(--${p.k})"><h3>${esc(P[p.k])}</h3><p class="cls">${esc(p.cls)}</p><p class="role">${esc(p.role)}</p><ol>${p.lv.map(l=>`<li><b>Nv ${l[0]}</b><span class="cl">${esc(l[1])}</span><span>${fmt(l[2])}</span></li>`).join("")}</ol>${p.note?`<p class="nt">${fmt(p.note)}</p>`:""}</article>`).join("");
+document.getElementById("partywhy").innerHTML=PARTYWHY.map(x=>`<li>${fmt(x)}</li>`).join("");
+
+const ck=(id)=>`<input type="checkbox" class="ck" id="c-${id}" data-k="${id}">`;
+const ruleItem=([id,t])=>`<li class="it">${ck(id)}<label for="c-${id}">${esc(t)}</label></li>`;
+const loot=([id,k,o,note],place)=>`<li class="it" data-o="${o}">${ck(id)}<span class="lt"><label for="c-${id}"><span class="chip ${o}">${esc(P[o])}</span></label>${chip("i",k,false)}<span class="item-tools">${wikiLink(k)}${place?`<button type="button" data-place="${place.id}">Ver no mapa</button>`:""}</span>${note?`<label for="c-${id}" class="nt">${fmt(note)}</label>`:""}</span></li>`;
+function stepHtml(s,n,point,locations=[]){
+ const its=s.items||[];
+ const links=locations.filter(p=>p.step===s.id&&!p.items.length);
+ const locateList=links.length?`<div class="locate-list">${links.map(d=>`<button type="button" data-place="${d.id}">${esc(d.label)}</button>`).join("")}</div>`:"";
+ return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}Ver no mapa</button>${point[3]||s.find?`<span>${esc(point[3]||s.find)}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(s.find)}</p>`:""}${locateList}${s.p.map(x=>`<p>${fmt(x)}</p>`).join("")}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
+function openStep(id){const art=document.getElementById("p-"+id);if(!art)return;if(document.body.dataset.w)document.querySelector("#who button").click();if(art.querySelector(":scope>input").checked && hideBox.checked)hideBox.click();const d=art.querySelector("details");d.open=true;const box=art.getBoundingClientRect();if(box.top<110||box.bottom>innerHeight-60)art.scrollIntoView({block:"start"});art.classList.add("flash");setTimeout(()=>art.classList.remove("flash"),1200)}
+const gearHtml=g=>`<table class="stack gear"><thead><tr><th>Espaço</th>${OWN.map(k=>`<th>${esc(P[k])}</th>`).join("")}</tr></thead><tbody>${g.map((r,i)=>`<tr><td>${SLOTS[i]}</td>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+function actHtml(a){let n=0;const num={};{let k=0;a.parts.forEach(pt=>pt.steps.forEach(s=>num[s.id]=++k))}
+ return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${esc(a.t)}</h2><span class="tally" data-t="${a.id}"></span><a href="#${a.id}-eq">Equipamento do ${esc(a.t)}</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><h3>Equipamento do ${esc(a.t)}</h3><p class="goal">O que cada um veste no fim do ato; em “antes”, o que usa até lá.</p>${invHtml(a)}<ul class="why">${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div><details class="boss"><summary><h3>Chefes do ${esc(a.t)} no Honra</h3></summary><table class="stack"><thead><tr><th>Chefe</th><th>Ação Lendária</th><th>Como neutralizar</th></tr></thead><tbody>${a.boss.map(b=>`<tr>${b.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></details></section>`}
+
+const SLOTICON=["sword","helm","cloak","armor","gloves","boots","amulet","ring"];
+const AVC={vc:"var(--vc)",ka:"var(--ka)",lz:"var(--lz)",sh:"var(--sh)",ga:"#7fa7d9"};
+const NAMES={...P,ga:"Gale"};
+const av=k=>`<span class="av" style="background:${AVC[k]}">${NAMES[k][0]}</span>`;
+function invHtml(a){return `<div class="inv">${OWN.map((k,ci)=>`<article class="doll" style="--c:var(--${k})"><h4>${av(k)}${esc(P[k])}</h4><div class="slots">${a.gear.map((r,si)=>{const parts=r[ci].split(" → ");const now=parts[parts.length-1],bf=parts.slice(0,-1).filter(x=>x.trim()!=="—");const empty=now.trim()==="—";
+ return `<div class="slot${empty?" empty":""}${si===0||si===7?" wide":""}"><span class="sl"><svg aria-hidden="true"><use href="#ic-${SLOTICON[si]}"/></svg>${SLOTS[si]}</span><span class="now">${empty?"vazio":fmt(now)}</span>${bf.length?`<span class="bf">antes: ${bf.map(fmt).join(", depois ")}</span>`:""}</div>`}).join("")}</div></article>`).join("")}</div>`}
+const rosterHtml=r=>`<div class="roster"><span>No grupo agora:</span>${r.in.map(k=>`${av(k)}<span>${esc(NAMES[k])}</span>`).join("")}${r.out?r.out.map(k=>`${av(k)}<span class="out">${esc(NAMES[k])}</span>`).join(""):""}${r.note?`<span>${esc(r.note)}</span>`:""}</div>`;
+
+const W="wilderness";
+function mapLinks(act,i){
+ const area=act==="ato-1"?(i===0?0:i===10?2:1):act==="ato-2"?3:i===0?4:5;
+ const game=["0-nautiloid","1-wilderness","1-rosymorn","2-shadowcursed-lands","3-rivington","3-city"][area];
+ const slug=["nautiloid","wilderness","shadow-cursed-lands","shadow-cursed-lands","baldurs-gate","baldurs-gate"][area];
+ return '<span class="sources">'+[["Map Genie","https://mapgenie.io/baldurs-gate-3/maps/"+slug],["Wand","https://wand.com/pt/maps/baldurs-gate-3/"+slug],["Gamestegy","https://gamestegy.com/bg3/maps/act-"+game]].map(([name,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a>').join("")+'</span>';
+}
+// Referências Wand (longitude, latitude) e pontas dos waypoints nos prints do Map Genie.
+// Ajuste linear independente para cada eixo após projetar a latitude em Mercator.
+function projection(refs,[left,top,width,height]){
+ const merc=y=>Math.asinh(Math.tan(y*Math.PI/180))*180/Math.PI;
+ function fit(axis){
+  const pairs=refs.map(r=>[axis?merc(r[1]):r[0],r[axis+2]]);
+  const avg=f=>pairs.reduce((sum,p)=>sum+f(...p),0)/pairs.length;
+  const x0=avg(x=>x),y0=avg((x,y)=>y);
+  const slope=avg((x,y)=>(x-x0)*(y-y0))/avg(x=>(x-x0)**2);
+  return x=>y0+slope*(x-x0);
+ }
+ const X=fit(0),Y=fit(1);
+ const pct=(v,start,size)=>+(100*(v-start)/size).toFixed(2);
+ return (x,y,label,verified=0)=>[pct(X(x),left,width),pct(Y(merc(y)),top,height),verified,label];
+}
+// Fontes dos pontos adicionais: Wand (mapas em pt-BR), Gamestegy e bg3.wiki.
+// As coordenadas da Wand são geográficas; usam a mesma projeção dos passos
+// da região. Os pontos auxiliares não mudam a rota nem os IDs do checklist.
+function populateDetails(wild,shadow,city){
+ // Calibração local a partir da cápsula e do transponder no PNG do Nautiloide.
+ const ship=projection([[21.436,61.608,55.89,15.78],[-116.895,3.479,12.47,48.37]],[0,0,100,100]);
+ const owner=new Map();
+ ACTS.forEach((a,i)=>a.parts.forEach((part,j)=>part.steps.forEach(st=>owner.set(st.id,PARTSHOT[a.id+":"+j]))));
+ const add=(step,x,y,label,info="",items=[],type="local")=>{
+  const map=owner.get(step);
+  const project=map.f==="nautiloide"?ship:map.f===W?wild:map.f==="shadow-cursed"?shadow:city;
+  const [u,v]=x===null?map.p[step]:project(x,y);
+  (map.extras??=[]).push({id:step+"-d"+map.extras.length,step,u,v,label,info,items,type});
+ };
+ const loot=(step,x,y,label,...items)=>add(step,x,y,label,"",items,"item");
+ const at=(step,label,...items)=>loot(step,null,null,label,...items);
+ const friend=(step,x,y,label,desc)=>add(step,x,y,label,desc,[],"friend");
+ friend("s1-1",23.438,-61.504,"Us","Na sala de Myrnath, suba pela plataforma e examine o corpo para libertar Us.");
+ friend("s1-1",-48.095,-55.426,"Lae'zel","Na passagem externa, antes de chegar à sala de Shadowheart.");
+ add("s1-1",123.05,51.792,"Eldritch Rune","Procure no cadáver a leste da cápsula. Volte ao console para libertar Shadowheart.");
+ at("a1-2","Comandante Zhalk","everburn");
+ friend("a1-4",77.97,-38.45,"Shadowheart","Na areia, perto dos destroços, se você a libertou da cápsula. Fale com ela para reuni-la ao grupo.");
+ friend("a1-4",70.27,-24.79,"Gale","Examine o portal instável de Roadside Cliffs e ajude Gale a sair.");
+ friend("a1-4",73.12,-17.95,"Lae'zel","Ao norte do portal, na gaiola suspensa. Converse com os tieflings antes de soltá-la.");
+ add("a1-4",80.005,-27.524,"Porta das ruínas","Se Shadowheart não saiu da cápsula no Nautiloide, procure-a aqui.");
+ friend("a1-4",61.81,-30.06,"Astarion","A oeste dos destroços, junto à trilha da praia. Converse com ele para recrutá-lo.");
+ add("a1-5",78.58,-28.48,"Overgrown Ruins","Referência da praia, ao sul da entrada da capela.");
+ add("a1-6",102.93,-27.54,"Botão do sarcófago","Na sala das armadilhas, ao lado do sarcófago.");
+ add("a1-8",101.98,-12.82,"Withers","Sarcófago ornamentado na câmara secreta da cripta.");
+ at("a1-8","Baú pesado","lostvoices");
+ loot("a1-11",62.952,11.651,"Dammon · Hollow","safeguard");
+ loot("a1-11",76.41,3.81,"Volo · Sacred Pool","whisper");
+ friend("a1-11",67.39,9.82,"Wyll","Encontre Wyll na área de treinamento do Hollow.");
+ add("a1-11",67.685,-1.06,"Zevlor","Perto do portão após a primeira luta. Depois, procure-o na câmara isolada.");
+ add("a1-11",67.337,4.499,"Arron","Comerciante do Hollow.");
+ add("a1-11",65.31,8.88,"Auntie Ethel","Na Grove, antes da visita aos pântanos.");
+ add("a1-12",86.54,9.67,"Mirkon","Criança na enseada das harpias.");
+ add("a1-13",128.57,11.65,"Nettie","Na área interna da Grove.");
+ add("a1-13",76.232,8.728,"Pais de Arabella","Fale com os pais perto da entrada do bosque dos druidas antes de procurar Kagha.");
+ add("a1-16",51.96,11.31,"Anders","Fale com ele no posto antes de ir até Karlach. Deixe a luta para a volta.");
+ friend("a1-16",52.48,2.22,"Karlach","Do outro lado do riacho. Ouça a versão dela antes de decidir o que fazer com Anders.");
+ loot("a1-17",26.97,20.17,"Conselheira Florrick","spellsparkler");
+ add("a1-19",33.681,-9.076,"Freio do moinho","Use o freio para parar o moinho e salvar Barcus.");
+ at("a1-21","Moss-Covered Chest","haste");
+ at("a1-22","Baú da biblioteca","bracers");
+ loot("a1-25",19.598,-9.998,"Grat · alternativa ao Volo","whisper");
+ add("a1-25",18.723,-9.038,"Volo · pátio","Primeiro encontro no pátio. Depois procure Volo na cela do Shattered Sanctum.");
+ add("a1-25",-20.26,8.78,"Abdirak","No Shattered Sanctum, perto da sala de Volo.");
+ loot("a1-25",23.637,-7.229,"Crusher · pátio","crusher");
+ at("a1-26","Baú de Gut","mistystep");
+ at("a1-28","Baú do posto selûnita","luminous_armour");
+ loot("a1-30",-64.843,19.604,"Derryth Bonecloak","restoration","caustic");
+ loot("a1-30",-55.634,20.038,"Blurg","genial");
+ loot("a1-30",-55.662,20.491,"Omeluum","stormy");
+ loot("a1-30",-59.973,18.952,"Thulla","speed");
+ add("a1-30",-63.772,17.19,"Glut","Procure o soberano perto da entrada da Colônia Miconídea.");
+ add("a1-30",-60.427,18.264,"Spaw","Soberano da Colônia Miconídea.");
+ loot("a1-31",-47.488,-18.936,"Porão da Arcane Tower","staffbless");
+ add("a1-32",-60.268,-.545,"Bulette","Área de encontro. A criatura pode se deslocar.");
+ add("a1-32",-69.85,1.74,"Praia do Subterrâneo","Referência para encontrar os duergar.");
+ add("a1-34",122.51,11.4,"Kagha","Inner Sanctum. Confronte Kagha antes de pegar o ídolo.");
+ loot("a1-34",86.246,27.654,"Zevlor · câmara isolada","hellrider");
+ loot("a1-34",107.6,27.73,"Mol · esconderijo","ringprot");
+ at("a1-35","Anders","justice");
+ add("a1-36",-26.58,10.39,"Gut","Posição inicial da sacerdotisa no santuário.");
+ add("a1-36",-20.6,18.95,"Minthara","Na área nordeste do Shattered Sanctum.");
+ add("a1-36",-30.227,7.883,"Roah Moonglow","A sala com os barris de pólvora fica perto da comerciante.");
+ add("a1-36",-10.093,9.474,"Halsin","Na prisão dos worgs, em forma de urso. Termine a missão da Kagha antes de libertá-lo.");
+ loot("a1-36",-26.491,22.646,"Tesouro de Dror Ragzlin","underdog");
+ loot("a1-36",23.637,-7.229,"Crusher · pátio","crusher");
+ loot("a1-37",-7.766,-40.367,"Covil de Auntie Ethel","hair");
+ add("a1-38",38.31,-13.64,"Poço da vila","Acesso às Whispering Depths.");
+ add("a1-40",-115.42,3.239,"Brithvar","Ancião duergar em Grymforge.");
+ add("a1-40",-99.17,20.694,"Philomeen","Local da pólvora rúnica em Grymforge.");
+ loot("a1-40",-116.546,-3.272,"Nere","nightwalkers");
+ add("a1-41",-117.966,-11.98,"Mithral · veio oeste","Minério usado na Forja Adamantina.");
+ add("a1-41",-104.141,-8.27,"Mithral · veio leste","Segundo veio de minério da região.");
+ add("a1-41",-110.11,-3.2,"Molde de tala","Para fabricar a Adamantine Splint Armour.");
+ add("a1-41",-113.55,-10.27,"Molde de escamas","Para fabricar a Adamantine Scale Mail.");
+ at("a1-41","Forja Adamantina · Grym","adam_scale","adam_splint","grymskull");
+ add("a1-43",70.097,3.616,"Martelo cerimonial","No ninho da águia, no telhado.");
+ add("a1-43",65.503,2.508,"Maça cerimonial","Com um dos kobolds.");
+ add("a1-43",74.966,4.934,"Machado cerimonial","No segundo andar, atrás da porta encantada.");
+ loot("a1-43",78.54,3.638,"Baú pintado","holylance");
+ loot("a1-44",76.049,38.483,"A'jak'nir Jeera","unseen");
+ add("a1-44",56.48,41.59,"Enfermaria","Referência para a sala do Zaith’isk.");
+ loot("a1-45",68.066,56.189,"Baú do Inquisidor","belligerent");
+ at("a1-46","Altar secreto","blood");
+ loot("a2-1",-22.262,8.164,"Intendente Talli","cloakprot","harpers");
+ add("a2-1",-29.051,9.277,"Jaheira","No salão da Last Light Inn.");
+ loot("a2-1",-26.893,9.837,"Mattis","evasive");
+ loot("a2-1",-22.469,14.426,"Dammon · Last Light Inn","flawed_helm","flawed_gloves");
+ at("a2-2","Porão da estalagem","coruscation");
+ at("a2-4","Baú do oleiro","luminous_gloves");
+ at("a2-6","Baú perto de Oliver","mental");
+ at("a2-7","Lann Tarv","sentinel","fistbreaker","halberd");
+ loot("a2-7",-40.119,-57.05,"Araj Oblodra","thunderskin");
+ add("a2-9",-58.472,-28.296,"Thisobald Thorm","Na taverna The Waning Moon.");
+ add("a2-9",-36.901,-30.975,"Gerringothe Thorm","No posto de pedágio de Reithwin.");
+ add("a2-9",-53.782,-6.598,"Malus Thorm","Na House of Healing.");
+ add("a2-10",-29.48,14.78,"Art Cullagh","Na estalagem, no início da missão de Halsin.");
+ loot("a2-11",-29.083,10.559,"Alfira · recompensa","potent");
+ loot("a2-12",-71.145,63.271,"Baú opulento","callous");
+ PARTSHOT["ato-2:5"].p["s2-1"]=shadow(41.828,76.349,"Nightsong · Shadowfell");
+ loot("a2-15",3.265,-70.941,"Ketheric · coleta na Colônia","ketheric");
+ add("a2-16",-31.779,-66.594,"Mizora","Na cápsula da Colônia. Confira a escolha no console antes de agir.");
+ add("a3-1",73.68,-51.29,"Ferg Drogher","Mercador de Rivington.");
+ add("a3-1",53.78,-48.52,"Akabi","Djinn do circo.");
+ add("a3-1",59.51,-40.44,"Tara","Procure a tressym no alto do templo.");
+ at("a3-2","Entharl Danthelon","displacement","horns");
+ add("a3-3",-3.78,-17.44,"Banco","Passagem do banco na Lower City.");
+ add("a3-3",108.233,-27.478,"House of Grief","Câmara de Viconia no subterrâneo. Prepare Remover Maldição.");
+ at("a3-4","Rolan · Sorcerous Sundries","birthright","regen");
+ at("a3-5","Dammon · Forge of the Nine","legacy","persistence");
+ at("a3-6","Pedestal do Archive","greaterhealth");
+ at("a3-7","Raphael","helldusk_armour");
+ at("a3-8","Haarlep","helldusk_gloves");
+ add("a3-9",-41.49,14.75,"Palácio de Szarr","Entrada do palácio na Lower City.");
+ add("a3-10",-110.147,-11.488,"Duque Ravengard","Cela do duque no Trono de Ferro.");
+ loot("a3-10",-24.911,-69.368,"Kith'rak Voss · esgotos","silversword");
+ add("a3-12",38.134,-7.021,"Gortash","Sala de audiências em Wyrm’s Rock.");
+ // O ponto da Wand fica na margem escura do PNG. Usar a sala oeste visível nesse andar.
+ add("a3-12",35.173,6.527,"Baú no andar superior","Posição aproximada na sala oeste.",["helldusk_boots"],"item");
+ Object.assign(PARTSHOT["ato-3:3"].extras.at(-1),{u:4735/7488*100,v:3225/6912*100});
+ PARTSHOT["ato-3:3"].p["a3-13"]=city(81.389,30.915,"Ansur · evitar a luta");
+
+ add("a3-13",81.7,35.5,"Helm of Balduran","Próximo de Ansur. O guia recomenda evitar a luta.");
+ PARTSHOT["ato-3:4"]={f:"baldurs-gate",t:"Acesso ao final",p:{"a3-15":city(-25.658,-37.65,"Cais do Morphic Pool · acesso à sequência final")}};
+}
+
+
+function configureMaps(){
+ const wild=projection([[78.58,-28.48,766,358],[70.42,-24.55,737,344],[74.02,-10.05,746,292],[23.18,12.83,573,213],[47.94,17.22,662,196],[23.67,-6.5,577,279],[40.39,-14.82,634,305],[33.39,-35.08,611,385],[-69.85,1.74,255,249],[-57.09,18.46,300,191],[-80.88,12.77,218,212],[-44.65,-2.25,341,263]],[46.25,60,901.5,395.27]);
+ const shadow=projection([[46.05,-27.66,465,501],[60.26,.83,503,418],[74.68,42.04,544,290],[-19.81,9.1,281,394],[-7.96,-12.36,314,455],[-32.04,-24.08,247,489],[-48.59,-1.60,202,424],[-46.39,-32.34,207,515],[-60.18,59.26,169,215]],[41.75,57.75,589.5,721.97]);
+ const city=projection([[64.86,-53.33,721,640],[68.93,-29.39,734,538],[22.61,-7.02,589,465],[-3.82,6.90,506,421],[-36.18,3.56,405,431],[-61.62,9,326,415],[-64.99,-13.42,315,484],[-37.09,-61.04,402,689],[-22.87,-55.07,446,650]],[115.5,76,811,748.62]);
+ // Um passo pode representar uma área ou reunir vários objetivos. O rótulo identifica o alvo.
+ function part(act,i,rows){
+  const key="ato-"+act+":"+i,project=act===3?city:act===2||i===10?shadow:wild;
+  const shot=PARTSHOT[key]??={f:act===3?"baldurs-gate":act===1&&i<10?W:"shadow-cursed",t:ACTS[act-1].parts[i].t,p:{}};
+  rows.forEach(([n,...args])=>shot.p["a"+act+"-"+n]=project(...args));
+ }
+ Object.assign(PARTSHOT["ato-1:0"].p,{"s1-1":[55.89,15.78,1,"Cápsula da Shadowheart"],"a1-1":[45.5,48.4,0,"Passagem para o leme"],"a1-2":[30.9,49.8,0,"Commander Zhalk"],"a1-3":[12.47,48.37,1,"Transponder"]});
+ part(1,1,[[4,70.42,-24.55,"Roadside Cliffs",1]]);
+ part(1,2,[[5,79.97,-22.18,"Chapel Entrance",1],[6,102,-27.54,"Sarcófago com armadilha",1],[7,102.02,-15.16,"Estátua de Jergal",1],[8,102.45,-13.89,"Amulet of Lost Voices",1]]);
+ // Acampamento e checklist não têm ponto fixo na região.
+ part(1,3,[[13,122.51,11.4,"Inner Sanctum · Kagha"],[14,107.6,27.73,"Mol",1],[15,120.43,11.34,"Baú de Kagha",1]]);
+ part(1,4,[[16,52.48,2.22,"Karlach",1],[17,23.18,12.83,"Waypoint de Waukeen’s Rest",1]]);
+ part(1,5,[[22,1.56,-27.33,"Bracers of Defence · porão",1],[19,34.93,-10.08,"Barcus no moinho",1],[20,36.68,-18.24,"Lump · War Horn",1],[21,39.72,-12.69,"Haste Helm",1],[23,48.39,-39.41,"Carta para Kagha",1]]);
+ part(1,6,[[24,23.67,-6.50,"Waypoint do Acampamento Goblin",1],[25,-20.66,11.05,"Volo · Shattered Sanctum",1],[26,-12.63,13.52,"Amulet of Misty Step",1],[27,-4.59,20.38,"Discos da lua",1]]);
+ part(1,7,[[28,-45.07,-3.99,"Luminous Armour",1],[32,-53.97,-4.05,"Spectator · The Spectator’s Eyes"],[33,-74.66,1.98,"Barco duergar · não embarcar",1]]);
+ part(1,8,[[38,-30.08,-18.06,"Phase Spider Matriarch",1],[34,73.45,3.12,"Ídolo de Silvanus",1],[35,51.96,11.31,"Anders · posto de pedágio",1],[36,-26.56,18.2,"Dror Ragzlin",1],[37,33.39,-35.08,"Waypoint Riverside Teahouse",1]]);
+ part(1,9,[[40,-116.82,12.23,"Desembarque em Grymforge",1],[42,-110.41,8.08,"Elevador de Grymforge",1],[41,-102.46,-14.01,"Grym",1]]);
+ part(1,10,[[43,60.26,.83,"Mosteiro de Rosymorn"],[44,74.68,42.04,"Crèche Y’llek"],[45,69.97,57.88,"W’wargaz"],[46,32.23,58.2,"Blood of Lathander"]]);
+ part(2,0,[[1,-19.81,9.1,"Last Light Inn"],[2,-30.82,35.05,"Coruscation Ring"],[3,-28.51,15.58,"Isobel"]]);
+ part(2,1,[[4,-26.25,-13,"Luminous Gloves"],[5,-25.63,-28.39,"Moonlantern"],[6,-2.11,-7.56,"Ring of Mental Inhibition"]]);
+ part(2,2,[[7,-47.21,-54.5,"Lann Tarv"],[8,-70.4,-51.88,"Prisão · Wulbren"]]);
+ part(2,3,[[9,-32.04,-24.08,"Reithwin Town"]]);
+ part(2,4,[[10,-19.81,9.1,"Last Light Inn"],[11,-70.4,-51.88,"Prisão · Wulbren"]]);
+ part(2,5,[[12,-77.33,60.11,"Balthazar"],[13,-40.75,63,"Yurgir"]]);
+ part(2,6,[[14,-46.39,-32.34,"Moonrise Towers"],[15,-44.99,-45.92,"Escada de Moonrise"],[16,-27.77,-68.5,"Zevlor"]]);
+ part(3,0,[[1,64.86,-53.33,"Waypoint de Rivington",1],[2,55.38,-18.42,"Entharl Danthelon"]]);
+ part(3,1,[[3,-19.06,-72.19,"Nine-Fingers Keene"],[4,-27.75,-.45,"Rolan · Sorcerous Sundries"],[5,-27.21,12.28,"Dammon"]]);
+ part(3,2,[[6,-44.08,47.96,"Amulet of Greater Health"],[7,-32.43,46.09,"Raphael"],[8,-32.37,57.6,"Haarlep"]]);
+ part(3,3,[[9,-37.05,66.44,"Masmorra de Cazador"],[10,-124.4,-17.8,"Omeluum"],[11,-94.98,-12.25,"Titã"],[12,22.61,-7.02,"Wyrm’s Rock"],[14,-2.75,-55.02,"Orin"]]);
+ populateDetails(wild,shadow,city);
+}
+
+const PARTSHOT={
+ "ato-1:0":{f:"nautiloide",t:"Nautiloide",p:{}},
+ "ato-1:3":{f:W,t:"Emerald Grove",p:{"a1-10":[77.94,58.85,1],"a1-11":[73.91,39.82,1],"a1-12":[82.66,41.6,1]}},
+ "ato-1:5":{f:W,t:"Blighted Village e pântanos",p:{"a1-18":[65.5,57.5,0,"Entrada norte da vila"]}},
+ "ato-1:7":{f:W,t:"Subterrâneo",p:{"a1-29":[29.23,43.49,1],"a1-30":[28.15,33.48,1],"a1-31":[19.59,59.05,1]}}
+};
+configureMaps();
+
+// Originais locais. Cada região compartilha a mesma imagem em todas as partes.
+const atlas={
+ "nautiloide":{file:"Nautiloid _ Baldur's Gate 3 Interactive Map _ MapGenie (whole).png",width:3840,height:2816},
+ "wilderness":{file:"Wilderness _ Baldur's Gate 3 Interactive Map _ MapGenie (whole).png",width:4160,height:1824},
+ "baldurs-gate":{file:"Baldur's Gate _ Baldur's Gate 3 Interactive Map _ MapGenie (whole) (1).png",width:7488,height:6912},
+ "shadow-cursed":{file:"Shadow-Cursed Lands _ Baldur's Gate 3 Interactive Map _ MapGenie (whole).png",width:5696,height:6976}
+};
+const mapSymbols={
+ expand:"M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6",
+ close:"M5 5l14 14M5 19L19 5",
+ plus:"M5 12h14M12 5v14",minus:"M5 12h14",
+ center:"M12 2v4m0 12v4M2 12h4m12 0h4M12 5a7 7 0 1 1 0 14 7 7 0 0 1 0-14M12 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4",
+ map:"M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15",
+ eye:"M2 12Q12 -3 22 12Q12 27 2 12ZM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6",
+ off:"M3 3l18 18M10 5q6-1 12 7l-3 4M6 7l-4 5q5 8 13 7"
+};
+const mapIcon=k=>`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${mapSymbols[k]}"/></svg>`;
+function partShot(a,pi,num){
+ const key=a.id+":"+pi,s=PARTSHOT[key];
+ if(!s)return "";
+ const steps=a.parts[pi].steps.filter(st=>s.p[st.id]);
+ const title=esc(s.t),extras=s.extras||[];
+ const btn=(cmd,label,text="")=>`<button type="button" data-view="${cmd}" aria-label="${label}" title="${label}">${mapIcon(cmd)}${text?`<span>${text}</span>`:""}</button>`;
+ return `<figure class="vw" data-key="${key}" aria-label="Mapa de ${title}">
+  <div class="map-top"><strong>${esc(a.t)} · ${title}</strong>
+   <select aria-label="Localizar um passo no mapa">
+   <option value="">Ver rota</option>
+   ${steps.map(st=>`<option value="${st.id}">${num[st.id]}. ${esc(s.p[st.id][3]||st.t)}</option>`).join("")}
+   ${extras.length?`<optgroup label="Pessoas, itens e locais">${extras.map(d=>`<option value="${d.id}">${esc(detailTitle(d))}</option>`).join("")}</optgroup>`:""}
+   </select>${btn("close","Voltar ao guia","Fechar")}</div>
+  <div class="vport" tabindex="0" role="group" aria-label="Mapa interativo de ${title}. Use mais e menos para o zoom e as setas para mover.">
+   <canvas aria-hidden="true"></canvas>
+   <div class="vin">
+    <svg class="route" aria-hidden="true"></svg>
+    ${steps.map(st=>{
+      const [,,precise,name]=s.p[st.id],label=esc(name||st.t);
+      return `<a class="pin${precise?"":" aprox"}" href="#p-${st.id}" data-id="${st.id}" data-t="${label}" aria-label="${num[st.id]}. ${label}${precise?"":" (aproximado)"}"><span>${num[st.id]}</span></a>`;
+    }).join("")}
+   </div>
+   <div class="ptip" hidden></div><div class="poi-card" role="group" aria-label="Detalhes do marcador" hidden></div>
+   <div class="map-status" role="status">Carregando mapa…</div>
+  </div>
+  <div class="map-tools">
+   <div class="scale-tools">${btn("minus","Afastar")}<button type="button" data-view="native" title="Ver em tamanho original" aria-label="Ver em tamanho original">100%</button>${btn("plus","Aproximar")}</div>
+   ${btn("center","Enquadrar a rota","Rota")}${btn("map","Ver mapa inteiro","Mapa")}${btn("eye","Ocultar pinos e trilha")}
+   ${btn("expand","Expandir mapa","Expandir")}
+  </div>
+  <figcaption><span class="lg"><i class="dot" style="background:var(--mint)"></i>Próximo</span><span class="lg"><i class="dot"></i>Calculado</span><span class="lg"><i class="dot ap"></i>Aproximado</span>${extras.some(d=>d.items.length)?'<span class="lg"><i class="dot treasure"></i>Itens</span>':""}${extras.some(d=>!d.items.length)?'<span class="lg"><i class="dot person"></i>Pessoas e locais</span>':""}</figcaption>
+ </figure>`;
+}
+
+const rulesHtml=`<section class="sec wrap" id="regras"><header><h2>${RULES.t}</h2><span class="tally" data-t="regras"></span></header><p class="goal">${esc(RULES.goal)}</p><div class="groups">${RULES.g.map(g=>`<div class="grp"><h3>${esc(g[0])}</h3><ul class="cl">${g[1].map(ruleItem).join("")}</ul></div>`).join("")}</div></section>`;
+
+document.getElementById("list").innerHTML=ACTS.map(actHtml).join("")+rulesHtml;document.querySelector("main").append(document.getElementById("grupo"));
+for(const c of document.querySelectorAll(".stack td")){let i=0,p=c;while(p=p.previousElementSibling)i++;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}
+
+const SECS=[{id:"regras",t:"Regras",ids:RULES.g.flatMap(g=>g[1].map(i=>i[0]))},...ACTS.map(a=>({id:a.id,t:a.t,ids:a.parts.flatMap(p=>p.steps.flatMap(s=>[s.id,...(s.items||[]).map(i=>i[0])]))}))];
+const all=SECS.flatMap(s=>s.ids);
+document.getElementById("acts").innerHTML=SECS.map(s=>`<a class="act" href="#${s.id}"><span>${esc(s.t)}</span><span class="bar"><i data-b="${s.id}"></i></span><small data-n="${s.id}"></small></a>`).join("");
+
+const side=document.getElementById("side");
+side.innerHTML=`<a class="h" href="#grupo">Grupo e builds</a><a class="h" href="#regras">Regras de ouro</a>`+ACTS.map(a=>{let n=0;return `<a class="h" href="#${a.id}">${esc(a.t)}</a>`+a.parts.map(pt=>`<div class="pt">${esc(pt.t)}</div>`+pt.steps.map(s=>`<a class="s${s.warn?" warn":""}" href="#p-${s.id}" data-s="${s.id}"><b>${++n}</b><span>${esc(s.t)}</span></a>`).join("")).join("")+`<a class="s" href="#${a.id}-eq"><b>⚔</b><span>Equipamento do ${esc(a.t)}</span></a>`}).join("");
+const idxBtn=document.getElementById("idx");
+idxBtn.addEventListener("click",()=>{const o=document.body.classList.toggle("navopen");idxBtn.setAttribute("aria-expanded",String(o))});
+side.addEventListener("click",e=>{if(e.target.closest("a")&&document.body.classList.contains("navopen")){document.body.classList.remove("navopen");idxBtn.setAttribute("aria-expanded","false")}});
+const resume=document.getElementById("resume");
+const entries=[...side.querySelectorAll("[data-s]")];
+const normalize=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g,"");
+const searchIndex=new Map();
+for(const a of ACTS)for(const [i,part] of a.parts.entries())for(const step of part.steps){
+ const keys=new Set((step.items||[]).map(item=>item[1]));
+ for(const match of step.p.join(" ").matchAll(/\{i:([^}]+)\}/g))keys.add(match[1]);
+ const names=[...keys].map(k=>IT[k]?.[0]).filter(Boolean);
+ const partMap=PARTSHOT[a.id+":"+i],place=partMap?.p[step.id]?.[3];
+ const nearbyNames=(partMap?.extras||[]).filter(d=>d.step===step.id).map(detailTitle);
+ names.push(...nearbyNames);
+ searchIndex.set(step.id,{names,text:normalize([step.t,step.find,a.t,part.t,place,...names].join(" "))});
+}
+side.insertAdjacentHTML("afterbegin",'<div class="finder"><div class="eyebrow">Índice da campanha<button id="dismiss" class="idx" aria-label="Fechar índice">×</button></div><input type="search" id="query" placeholder="Buscar passo ou item…" aria-label="Buscar passo ou item"><div role="status" id="hits"></div></div>');
+const query=document.getElementById("query");
+function filterIndex(){
+ const q=normalize(query.value.trim());
+ let count=0;
+ for(const link of side.children){
+  if(link.matches(".finder"))continue;
+  const entry=searchIndex.get(link.dataset.s);
+  link.hidden=!!q&&!entry?.text.includes(q);
+  if(entry){
+   link.querySelector("small")?.remove();
+   if(!link.hidden&&q){
+    count++;
+    const match=entry.names.find(n=>normalize(n).includes(q));
+    if(match){const label=document.createElement("small");label.textContent=match;link.lastElementChild.append(label)}
+   }
+  }
+ }
+ document.getElementById("hits").textContent=q?(count?count+(count===1?" resultado":" resultados"):"Nenhum passo encontrado"):"";
+ side.scrollTop=0;
+}
+query.addEventListener("input",filterIndex);
+query.addEventListener("keydown",e=>{if(e.key==="Enter")entries.find(l=>!l.hidden)?.click()});
+function closeIndex(){document.body.classList.remove("navopen");idxBtn.setAttribute("aria-expanded","false")}
+document.getElementById("dismiss").onclick=closeIndex;
+idxBtn.addEventListener("click",()=>{if(document.body.classList.contains("navopen"))query.focus()});
+document.addEventListener("keydown",e=>{
+ if(document.querySelector("dialog[open]"))return;
+ if(e.key==="Escape"){if(query.value){query.value="";filterIndex()}else{closeIndex();query.blur()}}
+ if(e.key==="/"&&e.target!==query){e.preventDefault();if(!side.offsetWidth)idxBtn.click();query.focus();query.select()}
+});
+side.addEventListener("click",e=>{
+ const a=e.target.closest("[data-s]");if(!a)return;
+ e.preventDefault();openStep(a.dataset.s);query.blur();
+});
+// A referência é a faixa do guia. Ela não mede equipamento, missões ou o estado da luta.
+const lvSelect=document.getElementById("player-level"),levelKey="bg3-honra-level";
+for(let i=1;i<=12;i++)lvSelect.add(new Option(i,i));
+try{
+ const saved=Number(localStorage.getItem(levelKey));
+ if(Number.isInteger(saved)&&saved>=1&&saved<=12)lvSelect.value=String(saved);
+}catch{}
+const allSteps=ACTS.flatMap(a=>a.parts.flatMap(p=>p.steps));
+const byStep=new Map(allSteps.map(s=>[s.id,s]));
+function levelCheck(s){
+ const level=Number(lvSelect.value),[low,high=low]=s.lv.split(/[–-]/).map(Number);
+ if(!level)return ["","", ""];
+ const caution={
+  "a1-33":"Volte à superfície sem embarcar.",
+  "a1-42":"Não use o elevador antes de concluir as pendências do Ato 1.",
+  "a2-8":"O resgate em Moonrise pode iniciar uma luta longa. Prepare o grupo antes de abrir as celas.",
+  "a3-13":"O guia recomenda evitar a luta contra Ansur.",
+  "a1-39":"Confira líderes, Ethel e a aranha antes de prosseguir.",
+  "a1-47":"Confira os preparativos para o Ato 2.",
+  "s2-1":"Revise as missões pendentes antes de entrar no Shadowfell."
+ }[s.id];
+ if(level<low)return ["below","Aguarde o nível "+low,"Você está no nível "+level+". O guia recomenda pelo menos o nível "+low+"."+(caution?" "+caution:"")];
+ if(caution)return ["caution","Confira o aviso","Nível suficiente. "+caution];
+ if(level<high)return ["caution","Na faixa · prefira "+high,"Você já está na faixa do guia. Para ter mais margem no Honra, prefira o nível "+high+"."];
+ return ["ready","Pode seguir","Seu nível atende à recomendação deste passo."];
+}
+function updateLevels(){
+ const lvl=lvSelect.value;
+ for(const s of allSteps){
+  const row=document.getElementById("p-"+s.id);
+  const [state,short,desc]=levelCheck(s);
+  row.dataset.readiness=state;
+  const note=row.querySelector(".level-note"),badge=row.querySelector(".lvb");
+  note.hidden=!lvl;note.textContent=desc;
+  badge.title=desc||"Nível recomendado pelo guia";
+  badge.textContent=(state==="ready"?"✓ ":state?"! ":"")+"Nv "+s.lv;
+ }
+ updateNextLevel();
+}
+function updateNextLevel(){
+ const step=byStep.get(resume.dataset.id);
+ const [state,short,desc]=step?levelCheck(step):["","",""];
+ resume.dataset.readiness=state;
+ if(!step)return;
+ resume.textContent="Próximo passo →";
+ if(short){
+  const feedback=document.createElement("small");
+  feedback.textContent=short;resume.append(feedback);
+ }
+ resume.title=step.t+(desc?" · "+desc:"");
+}
+lvSelect.addEventListener("change",()=>{
+ try{if(lvSelect.value)localStorage.setItem(levelKey,lvSelect.value);else localStorage.removeItem(levelKey)}catch{}
+ updateLevels();
+});
+updateLevels();
+
+
+resume.onclick=()=>openStep(resume.dataset.id);
+function refreshRoute(){
+ const next=entries.find(a=>!ticks[a.dataset.s]);
+ resume.disabled=!next;
+ resume.dataset.id=next?.dataset.s||"";
+ resume.textContent=next?"Próximo passo →":"Rota concluída";
+ resume.title=next?document.querySelector("#p-"+next.dataset.s+" .stt").textContent:"";
+ updateNextLevel();
+ for(const part of document.querySelectorAll(".part")){
+  const upcoming=[...part.querySelectorAll(".st:has(>input:not(:checked))")].find(st=>!document.body.dataset.w||st.querySelector('.it[data-o="'+document.body.dataset.w+'"]'));
+  part.querySelectorAll(".upcoming").forEach(e=>e.classList.remove("upcoming"));
+  upcoming?.classList.add("upcoming");
+  for(const pin of part.querySelectorAll(".pin")){
+   pin.classList.toggle("upcoming",upcoming?.id==="p-"+pin.dataset.id);
+   pin.classList.toggle("done",!!ticks[pin.dataset.id]);
+  }
+ }
+}
+const track=new IntersectionObserver(changes=>{
+ for(const change of changes)if(change.isIntersecting){
+  const link=entries.find(a=>a.dataset.s===change.target.id.slice(2));
+  if(!link)continue;
+  side.querySelector(".on")?.classList.remove("on");link.classList.add("on");
+  if(!query.value&&!side.matches(":hover,:focus-within")&&side.offsetWidth&&!document.body.classList.contains("navopen")){
+   const y=link.offsetTop-side.scrollTop;
+   if(y<105||y>side.clientHeight-50)side.scrollTop=link.offsetTop-side.clientHeight*.4;
+  }
+ }
+},{rootMargin:"-12% 0px -66% 0px"});
+document.querySelectorAll(".st").forEach(el=>track.observe(el));
+document.addEventListener("click",e=>{if(document.body.classList.contains("navopen")&&!side.contains(e.target)&&!idxBtn.contains(e.target))closeIndex()});
+
+/* O canvas só cobre a janela visível. O PNG permanece no tamanho original e
+   é compartilhado entre as partes próximas, sem montar uma tela gigante. */
+const mapDialog=document.getElementById("map-dialog");
+const mapObservers=new Map();
+let lastPageScroll=-Infinity;
+window.addEventListener("scroll",()=>lastPageScroll=performance.now(),{passive:true});
+const nearby=new IntersectionObserver(changes=>{
+ for(const item of changes)mapObservers.get(item.target)?.(item.isIntersecting);
+},{rootMargin:"650px 0px"});
+function getMap(source){
+ if(!source.request){
+  const img=new Image();
+  img.decoding="async";
+  img.src="mapas/"+source.file;
+  source.request=img.decode().then(()=>img);
+ }
+ return source.request;
+}
+function setupViewer(fig){
+ const key=fig.dataset.key,entry=PARTSHOT[key],source=atlas[entry.f];
+ const {width:iw,height:ih}=source;
+ const port=fig.querySelector(".vport"),canvas=port.querySelector("canvas");
+ const ctx=canvas.getContext("2d",{alpha:false});
+ const layer=port.querySelector(".vin"),svg=layer.querySelector("svg.route");
+ const tip=port.querySelector(".ptip"),status=port.querySelector(".map-status");
+ const select=fig.querySelector("select"),btn=name=>fig.querySelector('[data-view="'+name+'"]');
+ const points=[...layer.querySelectorAll(".pin")].map(pin=>{
+  const [u,v]=entry.p[pin.dataset.id];
+  return {pin,x:u*iw/100,y:v*ih/100};
+ });
+// Os pontos auxiliares usam a mesma câmera da rota, mas ficam fora da trilha numerada.
+ const extra=entry.extras||[];
+ const routeCount=points.length;
+ for(const data of extra){
+  const pin=document.createElement("button");
+  pin.type="button";pin.className="poi "+data.type;
+  pin.dataset.poi=data.id;pin.setAttribute("aria-expanded","false");
+  pin.setAttribute("aria-label",detailTitle(data));
+  const face=document.createElement("span");
+  if(data.items.length){
+   const icon=document.createElement("img");
+   icon.src="itens/"+data.items[0]+".png";icon.alt="";icon.draggable=false;
+   face.append(icon);
+   if(data.items.length>1)face.dataset.n=pin.dataset.count=data.items.length;
+  }else if(data.type==="friend"){
+   face.textContent=data.label==="Shadowheart"?"SH":data.label[0];
+   const name=document.createElement("b");name.textContent=data.label;pin.append(name);
+  }else face.textContent="◆";
+  pin.append(face);layer.append(pin);
+  points.push({pin,x:data.u*iw/100,y:data.v*ih/100,data});
+ }
+ const card=port.querySelector(".poi-card");
+ let chosen=null,locked=false,dismissTimer;
+ function closeCard(){
+  clearTimeout(dismissTimer);
+  chosen?.pin.setAttribute("aria-expanded","false");chosen=null;locked=false;
+  card.hidden=true;
+ }
+ function delayClose(){
+  clearTimeout(dismissTimer);
+  if(!locked)dismissTimer=setTimeout(closeCard,250);
+ }
+ function showCard(point,hold=false){
+  if(!point?.data)return;
+  if(locked&&!hold)return;
+  clearTimeout(dismissTimer);
+  if(chosen===point&&!card.hidden){locked=hold||locked;return}
+  closeCard();tip.hidden=true;
+  chosen=point;locked=hold;
+  const {data:d,pin}=point;
+  pin.setAttribute("aria-expanded","true");
+  const step=byStep.get(d.step);
+  card.innerHTML=`<button type="button" class="dismiss-poi" aria-label="Fechar detalhes">×</button>
+   <strong>${esc(d.label)}</strong>
+   ${d.info?`<p>${esc(d.info)}</p>`:""}
+   ${d.items.map(k=>`<div class="poi-item"><img src="itens/${k}.png" alt=""><div>${wikiLink(k,IT[k][0])}<small>${esc(IT[k][2])}</small></div></div>`).join("")}
+   <button type="button" class="poi-go">Ver passo · ${esc(step.t)}</button>`;
+  card.hidden=false;card.scrollTop=0;
+  const r=port.getBoundingClientRect(),p=pin.getBoundingClientRect();
+  const x=p.left-r.left+p.width/2,y=p.top-r.top+p.height/2;
+  const cw=card.offsetWidth,ch=card.offsetHeight;
+  const side=x+cw+28<=w?1:x-cw-28>=0?-1:0;
+  card.style.left=clamp(side===1?x+21:side===-1?x-21-cw:x-cw/2,5,w-cw-5)+"px";
+  card.style.top=clamp(side?y-32:y>h/2?y-ch-23:y+23,5,h-ch-5)+"px";
+ }
+ card.addEventListener("pointerenter",()=>clearTimeout(dismissTimer));
+ card.addEventListener("pointerleave",delayClose);
+ card.addEventListener("focusin",()=>{locked=true;clearTimeout(dismissTimer)});
+ card.addEventListener("click",e=>{
+  const id=chosen?.data.step;
+  if(e.target.closest(".dismiss-poi"))closeCard();
+  if(id&&e.target.closest(".poi-go")){closeCard();collapse();openStep(id)}
+ });
+ for(const p of points.slice(routeCount)){
+  p.pin.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")showCard(p)});
+  p.pin.addEventListener("pointerleave",delayClose);
+  p.pin.addEventListener("focus",()=>{if(p.pin.matches(":focus-visible"))showCard(p)});
+  p.pin.addEventListener("blur",delayClose);
+  p.pin.addEventListener("click",e=>{
+   e.preventDefault();
+   if(locked&&chosen===p)closeCard();
+   else{
+    showCard(p,true);
+    if(e.detail===0)card.querySelector("a, .poi-go")?.focus({preventScroll:true});
+   }
+  });
+ }
+ port.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&chosen){e.preventDefault();closeCard();port.focus({preventScroll:true})}
+ });
+ fig.addEventListener("focusout",e=>{if(!fig.contains(e.relatedTarget))closeCard()});
+
+
+ const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x));
+ const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
+ const clamp=(a,b,c)=>Math.min(c,Math.max(a,b));
+ const arrow="heading-"+key.replace(":","-");
+ svg.innerHTML=`<defs><marker id="${arrow}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+ <path d="M0 0L10 5L0 10L3 5Z" fill="#ffdc94" stroke="#291805" stroke-width=".9"/></marker></defs>
+ <path class="halo" stroke-width="5"/><path class="trail" stroke-width="2.25" stroke-dasharray="8 6" style="--d:14" marker-mid="url(#${arrow})"/>`;
+ const trail=svg.querySelector(".trail"),halo=svg.querySelector(".halo");
+ let w=0,h=0,dpr=1,z=1,cx=0,cy=0,mode="route",frame=0,active=false,image=null;
+ const minimum=()=>Math.min(w/iw,h/ih);
+ const maximum=()=>Math.max(3,minimum());
+ const isExpanded=()=>fig.parentNode===mapDialog;
+ function setCamera(x,y,zoom,kind="free"){
+  closeCard();mode=kind;
+  z=clamp(zoom,minimum(),maximum());
+  // Deixa as bordas acessíveis sem perder o mapa ao arrastar.
+  const padX=Math.min(iw/2,Math.max(0,w/2-55)/z);
+  const padY=Math.min(ih/2,Math.max(0,h/2-55)/z);
+  cx=clamp(x,padX,iw-padX);
+  cy=clamp(y,padY,ih-padY);
+  if(kind==="route"||kind==="pin"){cx=x;cy=y}
+  tip.hidden=true;
+  if(!frame)frame=requestAnimationFrame(renderView);
+ }
+ function fit(){
+  select.value="";
+  points.forEach(p=>p.pin.classList.remove("on"));
+  const spanX=maxX-minX,spanY=maxY-minY;
+  const margin=Math.min(74,w*.12,h*.15);
+  const limit=key==="ato-1:1"?1.25:Math.max(.96,Math.min(w,h)/580);
+  const zoom=Math.min((w-margin*2)/Math.max(1,spanX),(h-margin*2)/Math.max(1,spanY),limit);
+  setCamera((minX+maxX)/2,(minY+maxY)/2,zoom,"route");
+ }
+ function overview(){
+  select.value="";points.forEach(p=>p.pin.classList.remove("on"));
+  setCamera(iw/2,ih/2,minimum(),"all");
+ }
+ function zoomAt(target,x=w/2,y=h/2){
+  const nz=clamp(target,minimum(),maximum());
+  setCamera(cx+(x-w/2)*(1/z-1/nz),cy+(y-h/2)*(1/z-1/nz),nz);
+ }
+ function resize(){
+  if(!port.clientWidth||!port.clientHeight)return;
+  w=port.clientWidth;h=port.clientHeight;dpr=window.devicePixelRatio||1;
+  if(mode==="route")fit();
+  else if(mode==="all")overview();
+  else setCamera(cx,cy,z,mode);
+ }
+ // Não mistura os números com o bitmap. Uma haste indica o local original
+ // quando duas posições ficam próximas demais para tocar em cada uma.
+ // Preserve as coordenadas dos companheiros mesmo junto a um número da rota.
+ const pinOrder=points.map((_,i)=>i).sort((a,b)=>
+  Number(points[b].data?.type==="friend")-Number(points[a].data?.type==="friend"));
+ function layoutMarkers(coords){
+  const placed=[];
+  pinOrder.forEach(index=>{
+   const [px,py]=coords[index];
+   const {pin}=points[index];
+   pin.hidden=px<0||px>w||py<0||py>h;
+   if(pin.hidden)return;
+   let dx=0,dy=0;
+   search:for(let radius=0;radius<=144;radius+=9){
+    for(let i=0;i<16;i++){
+     const u=radius*Math.cos(i*Math.PI/8),v=radius*Math.sin(i*Math.PI/8);
+     const a=px+u,b=py+v;
+     if(a<22||a>w-22||b<22||b>h-22)continue;
+     if(placed.every(([x,y])=>Math.hypot(a-x,b-y)>=43)){
+      dx=u;dy=v;break search;
+     }
+    }
+   }
+   placed.push([px+dx,py+dy]);
+   pin.style.left=Math.round(px+dx)+"px";pin.style.top=Math.round(py+dy)+"px";
+   pin.style.setProperty("--length",Math.hypot(dx,dy)+"px");
+   pin.style.setProperty("--angle",Math.atan2(-dy,-dx)+"rad");
+   pin.classList.toggle("offset",!!(dx||dy));
+  });
+  // Mantém os nomes dos companheiros legíveis sem cobrir pinos ou outros nomes.
+  const blocks=placed.map(([x,y])=>[x-20,y-20,x+20,y+20]);
+  for(const {pin} of points){
+   const name=pin.querySelector("b");
+   if(pin.hidden||!name)continue;
+   const x=parseFloat(pin.style.left),y=parseFloat(pin.style.top);
+   name.hidden=false;
+   const a=name.offsetWidth,b=name.offsetHeight;
+   const candidates=[[21,-b/2],[-a-21,-b/2],[-a/2,-b-21],[-a/2,21],[17,17],[-a-17,17],[17,-b-17],[-a-17,-b-17]];
+   name.hidden=true;
+   for(const [dx,dy] of candidates){
+    const left=x+dx,top=y+dy;
+    if(left<3||top<3||left+a>w-3||top+b>h-3)continue;
+    if(blocks.some(([l,t,r,bottom])=>l<left+a&&r>left&&t<top+b&&bottom>top))continue;
+    blocks.push([left,top,left+a,top+b]);
+    name.style.left=(15+dx)+"px";name.style.top=(15+dy)+"px";name.hidden=false;break;
+   }
+  }
+
+ }
+ function renderView(){
+  frame=0;
+  if(!w||!h)return;
+  const x=Math.round((w/2-cx*z)*dpr)/dpr,y=Math.round((h/2-cy*z)*dpr)/dpr;
+  if(active&&image){
+   const cw=Math.round(w*dpr),ch=Math.round(h*dpr);
+   if(canvas.width!==cw)canvas.width=cw;
+   if(canvas.height!==ch)canvas.height=ch;
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   ctx.fillStyle="black";ctx.fillRect(0,0,w,h);
+   ctx.imageSmoothingEnabled=true;
+   ctx.imageSmoothingQuality="high";
+   const sx=Math.max(0,-x/z),sy=Math.max(0,-y/z);
+   const sw=Math.min(iw,(w-x)/z)-sx,sh=Math.min(ih,(h-y)/z)-sy;
+   if(sw>0&&sh>0)ctx.drawImage(image,sx,sy,sw,sh,x+sx*z,y+sy*z,sw*z,sh*z);
+   status.hidden=true;
+  }
+  const coords=points.map(p=>[x+p.x*z,y+p.y*z]);
+  layoutMarkers(coords);
+  let path="";
+  for(let i=1;i<routeCount;i++){
+   const [a,b]=coords[i-1],[c,d]=coords[i],len=Math.hypot(c-a,d-b);
+   if(len<42)continue;
+   const bend=Math.min(.12,60/len);
+   const mx=(a+c)/2-(d-b)*bend,my=(b+d)/2+(c-a)*bend;
+   path+=`M${a},${b} Q${(a+mx)/2},${(b+my)/2} ${(a+2*mx+c)/4},${(b+2*my+d)/4} T${c},${d}`;
+  }
+  halo.setAttribute("d",path);trail.setAttribute("d",path);
+  btn("native").textContent=Math.round(z*100)+"%";
+  canvas.dataset.zoom=z.toFixed(4);
+  btn("minus").disabled=z<=minimum()+.0001;
+  btn("plus").disabled=z>=maximum()-.0001;
+ }
+ function markers(visible){
+  closeCard();layer.hidden=!visible;tip.hidden=true;
+  const action=btn("eye");
+  action.innerHTML=mapIcon(visible?"eye":"off");
+  action.setAttribute("aria-pressed",String(!visible));
+  action.title=visible?"Ocultar pinos e trilha":"Mostrar pinos e trilha";
+  action.setAttribute("aria-label",action.title);
+ }
+ function focusStep(id){
+  const p=points.find(p=>(p.data?.id||p.pin.dataset.id)===id);
+  if(!p)return fit();
+  select.value=id;
+  markers(true);
+  points.forEach(q=>q.pin.classList.toggle("on",p===q));
+  if(id==="a1-4")fit();
+  else setCamera(p.x,p.y,1,"pin");
+  if(p.data)requestAnimationFrame(()=>{if(isExpanded()&&select.value===id)showCard(p,true)});
+ }
+ select.addEventListener("change",()=>focusStep(select.value));
+ let slot,opener,prior;
+ for(const link of fig.closest(".part").querySelectorAll("[data-locate],[data-place]")){
+  link.addEventListener("click",()=>{
+   expand(link);focusStep(link.dataset.place||link.dataset.locate);
+  });
+ }
+ function expand(trigger=btn("expand")){
+  opener=trigger;
+  prior={cx,cy,z,mode,selected:select.value,visible:!layer.hidden,chosen:points.find(p=>p.pin.classList.contains("on"))};
+  slot=document.createElement("div");
+  slot.style.height=fig.offsetHeight+"px";
+  fig.replaceWith(slot);
+  mapDialog.append(fig);
+  mapDialog.setAttribute("aria-label",entry.t);
+  mapDialog.showModal();
+  port.focus({preventScroll:true});resize();
+ }
+ function collapse(){
+  if(!isExpanded())return;
+  mapDialog.close();
+  slot.replaceWith(fig);
+  opener.focus({preventScroll:true});
+  ({cx,cy,z,mode}=prior);
+  select.value=prior.selected;
+  points.forEach(p=>p.pin.classList.toggle("on",p===prior.chosen));
+  markers(prior.visible);
+  resize();
+ }
+ markers(true);
+ fig.addEventListener("click",e=>{
+  const action=e.target.closest("[data-view]")?.dataset.view;
+  if(action==="expand")expand();
+  if(action==="close")collapse();
+  if(action==="center"){markers(true);fit()}
+  if(action==="map")overview();
+  if(action==="native")zoomAt(1);
+  if(action==="eye")markers(layer.hidden);
+  if(action==="plus")zoomAt(z*1.45);
+  if(action==="minus")zoomAt(z/1.45);
+  const pin=e.target.closest(".pin");
+  if(pin){
+   e.preventDefault();collapse();tip.hidden=true;
+   points.forEach(p=>p.pin.classList.toggle("on",p.pin===pin));
+   openStep(pin.dataset.id);
+  }
+ });
+ const relative=e=>{const r=port.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ port.addEventListener("wheel",e=>{
+  // Quando a página já está rolando, deixe o cursor passar sobre os mapas.
+  if(!isExpanded()&&(e.ctrlKey||(!e.shiftKey&&performance.now()-lastPageScroll<180)))return;
+  if(e.target.closest(".poi-card"))return;
+  const delta=e.deltaY||e.deltaX;
+  if(!delta)return;
+  if(!isExpanded()&&((delta>0&&btn("minus").disabled)||(delta<0&&btn("plus").disabled)))return;
+  e.preventDefault();
+  zoomAt(z*Math.exp(-clamp(delta*(e.deltaMode?15:1),-160,160)*.0025),...relative(e));
+ },{passive:false});
+ port.addEventListener("dblclick",e=>{
+  if(!e.target.closest(".pin,.poi,.poi-card"))zoomAt(z*2,...relative(e));
+ });
+ const touches=new Map();
+ function gesture(){
+  const [a,b]=touches.values();
+  if(!b)return [...a,0];
+  return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])];
+ }
+ port.addEventListener("pointerdown",e=>{
+  if(e.target.closest(".pin,.poi,.poi-card")||e.button!==0||touches.size>=2)return;
+  closeCard();touches.set(e.pointerId,relative(e));
+  port.setPointerCapture(e.pointerId);port.classList.add("drag");tip.hidden=true;
+ });
+ port.addEventListener("pointermove",e=>{
+  if(touches.has(e.pointerId)){
+   const [a,b,dist]=gesture();
+   touches.set(e.pointerId,relative(e));
+   const [u,v,next]=gesture(),nz=dist?clamp(z*next/dist,minimum(),maximum()):z;
+   setCamera(cx+(a-w/2)/z-(u-w/2)/nz,cy+(b-h/2)/z-(v-h/2)/nz,nz);
+   return;
+  }
+  const pin=e.target.closest(".pin");
+  if(!pin||chosen||e.pointerType!=="mouse"){tip.hidden=true;return}
+  const [x,y]=relative(e);
+  tip.innerHTML=`<b>${esc(pin.dataset.t)}</b><small>${pin.classList.contains("aprox")?"Aproximado · ":""}Abrir passo ${pin.textContent}</small>`;
+  tip.hidden=false;
+  tip.style.left=clamp(x+14,6,w-tip.offsetWidth-6)+"px";
+  tip.style.top=(y+tip.offsetHeight+18<h?y+14:y-tip.offsetHeight-14)+"px";
+ });
+ const end=e=>{touches.delete(e.pointerId);if(!touches.size)port.classList.remove("drag")};
+ for(const type of ["pointerup","pointercancel","lostpointercapture"])port.addEventListener(type,end);
+ port.addEventListener("pointerleave",()=>tip.hidden=true);
+ port.addEventListener("keydown",e=>{
+  if(e.target.closest(".poi-card"))return;
+  const moves={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+  const move=moves[e.key];
+  if(move)setCamera(cx+move[0]*80/z,cy+move[1]*80/z,z);
+  else if(["+","="].includes(e.key))zoomAt(z*1.45);
+  else if(e.key==="-")zoomAt(z/1.45);
+  else if(e.key==="0")fit();
+  else return;
+  e.preventDefault();
+ });
+ // Não mantém 22 grandes superfícies pintadas em memória fora da área de leitura.
+ mapObservers.set(fig,async visible=>{
+  active=visible||isExpanded();
+  if(!active){
+   closeCard();
+   if(image){image=null;source.users--;if(!source.users)source.request=null}
+   canvas.width=canvas.height=1;status.hidden=false;return;
+  }
+  try{
+   const loaded=await getMap(source);
+   if(!active||image)return;
+   image=loaded;source.users=(source.users||0)+1;
+   if(!frame)frame=requestAnimationFrame(renderView);
+  }catch{
+   status.textContent="Mapa indisponível na pasta mapas";
+   source.request=null;
+  }
+ });
+ nearby.observe(fig);
+ new ResizeObserver(()=>{if(port.clientWidth!==w||port.clientHeight!==h||devicePixelRatio!==dpr)resize()}).observe(port);
+ resize();
+}
+mapDialog.addEventListener("cancel",e=>{
+ e.preventDefault();mapDialog.querySelector('[data-view="close"]')?.click();
+});
+document.querySelectorAll(".vw").forEach(setupViewer);
+
+
+/* equipamento em gaveta: abre por cima, sem sair do lugar */
+const eqd=document.getElementById("eqd");
+function openEq(id){const box=document.getElementById(id);if(!box)return;document.getElementById("eqt").textContent=box.querySelector("h3").textContent;const b=document.getElementById("eqb");b.innerHTML=box.innerHTML;eqd.showModal()}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href$="-eq"]');if(a){e.preventDefault();openEq(a.getAttribute("href").slice(1));if(document.body.classList.contains("navopen"))document.body.classList.remove("navopen")}});
+document.getElementById("eqx").addEventListener("click",()=>eqd.close());
+eqd.addEventListener("click",e=>{if(e.target===eqd)eqd.close()});
+document.getElementById("eqfab").addEventListener("click",()=>{const acts=[...document.querySelectorAll("section.actsec")];let cur=acts[0];for(const s of acts){if(s.getBoundingClientRect().top<innerHeight/2)cur=s}openEq(cur.id+"-eq")});
+/* pop-ups */
+const tip=document.getElementById("tip");let cur=null,shownAt=0;
+function show(b){const t=b.dataset.t,d=(t==="i"?IT:SP)[b.dataset.tip];if(!d)return;
+ (eqd.open?eqd:document.body).append(tip);tip.innerHTML=t==="i"?`${window.ICOK?.has(b.dataset.tip)?`<img class="big" src="itens/${b.dataset.tip}.png" alt="">`:""}<b>${esc(d[0])}</b><small>${esc(d[1])}</small><p>${esc(d[2])}</p><p class="w"><span>Onde:</span> ${esc(d[3])}</p>`:`<b>${esc(d[0])}</b><small>Em inglês: ${esc(d[1])}</small><p>${esc(d[2])}</p>`;
+ if(cur&&cur!==b)cur.setAttribute("aria-expanded","false");
+ tip.hidden=false;const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ const x=Math.min(Math.max(8,r.left),innerWidth-w-8);let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+ tip.style.left=x+"px";tip.style.top=y+"px";cur=b;shownAt=performance.now();b.setAttribute("aria-expanded","true");b.setAttribute("aria-describedby","tip")}
+function hide(){tip.hidden=true;if(cur){cur.setAttribute("aria-expanded","false");cur.removeAttribute("aria-describedby")}cur=null}
+document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest?.(".tt");if(b)show(b)});
+document.addEventListener("pointerout",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest?.(".tt");if(b&&!b.contains(e.relatedTarget))hide()});
+document.addEventListener("focusin",e=>{const b=e.target.closest?.(".tt");if(b)show(b)});
+document.addEventListener("focusout",e=>{if(e.target.closest?.(".tt"))hide()});
+document.addEventListener("click",e=>{const b=e.target.closest(".tt");
+ if(b){e.preventDefault();if(cur===b&&performance.now()-shownAt>350)hide();else show(b);return}
+ if(!tip.contains(e.target))hide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+addEventListener("scroll",()=>{if(cur)hide()},{passive:true});
+
+/* progresso */
+let ticks={};const KEY="bg3-honra-checklist";
+try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const fill=document.getElementById("fill");
+function render(){
+ refreshRoute();
+ document.querySelectorAll("input[data-k]").forEach(c=>{c.checked=!!ticks[c.dataset.k]});
+ side.querySelectorAll("[data-s]").forEach(l=>l.classList.toggle("done",!!ticks[l.dataset.s]));
+ let done=0;
+ SECS.forEach(s=>{const d=s.ids.filter(i=>ticks[i]).length;done+=d;
+  document.querySelector(`[data-b="${s.id}"]`).style.width=(d/s.ids.length*100)+"%";
+  document.querySelector(`[data-n="${s.id}"]`).textContent=`${d}/${s.ids.length}`;
+  document.querySelector(`[data-t="${s.id}"]`).textContent=`${d} de ${s.ids.length} feitos`});
+ const p=done/all.length;
+ document.getElementById("pct").textContent=Math.round(p*100)+"%";
+ document.getElementById("cnt").textContent=`${done} de ${all.length} marcações`;
+ fill.setAttribute("y",String(220-220*p))}
+
+const sync=document.getElementById("sync");
+let doc=null,ready=false,pend=false,busy=false;
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}}
+async function save(){saveLocal();if(!doc||!ready)return;if(busy){pend=true;return}
+ busy=true;try{await doc.set({ticks});sync.textContent="Progresso salvo na sua conta."}catch(e){sync.textContent="Não consegui salvar na conta agora; ficou salvo neste navegador."}
+ busy=false;if(pend){pend=false;save()}}
+
+document.getElementById("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
+ if(e.target.checked)ticks[k]=true;else delete ticks[k];render();save()});
+const hideBox=document.getElementById("hide");
+hideBox.addEventListener("change",()=>document.body.classList.toggle("hide",hideBox.checked));
+document.getElementById("who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#who button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ if(b.dataset.w)document.body.dataset.w=b.dataset.w;else delete document.body.dataset.w;
+ document.querySelectorAll(".mi").forEach(el=>el.hidden=!!b.dataset.w&&!el.classList.contains(b.dataset.w));
+ refreshRoute()});
+const dlg=document.getElementById("dlg");
+document.getElementById("reset").addEventListener("click",()=>dlg.showModal());
+document.getElementById("no").addEventListener("click",()=>dlg.close());
+document.getElementById("yes").addEventListener("click",()=>{ticks={};lvSelect.value="";lvSelect.dispatchEvent(new Event("change"));render();save();dlg.close()});
+const plain=s=>s.replace(/\*\*/g,"").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>((t==="i"?IT:SP)[k]||[k])[0]);
+addEventListener("claude:export",e=>e.detail.setRows("#list",[
+ ...RULES.g.flatMap(g=>g[1].map(i=>({"Seção":"Regras","Parte":g[0],"Passo":i[1],"Item":"","Para":"","Feito":ticks[i[0]]?"sim":"não"}))),
+ ...ACTS.flatMap(a=>a.parts.flatMap(pt=>pt.steps.flatMap(s=>[{"Seção":a.t,"Parte":pt.t,"Passo":s.t,"Item":"","Para":"","Feito":ticks[s.id]?"sim":"não"},...(s.items||[]).map(i=>({"Seção":a.t,"Parte":pt.t,"Passo":s.t,"Item":IT[i[1]][0],"Para":P[i[2]],"Feito":ticks[i[0]]?"sim":"não"}))])))]));
+render();
+
+(async()=>{
+ const timer=setTimeout(()=>{if(!ready)sync.textContent="Usando o progresso salvo neste navegador."},10000);
+ try{
+  const [db,user]=await Promise.all([window.claude?.use("db"),window.claude?.use("user")]);
+  if(!db||!user){clearTimeout(timer);sync.textContent="Progresso salvo neste navegador.";return}
+  const id=await user.id();
+  doc=db.doc("data/users/"+id+"/progress");
+  doc.onSnapshot(snap=>{
+   if(snap.metadata?.fromCache&&!snap.exists)return;
+   clearTimeout(timer);
+   if(snap.exists){ticks={...(snap.data().ticks||{})}}
+   const first=!ready;ready=true;render();saveLocal();
+   if(first&&!snap.exists&&Object.keys(ticks).length)save();
+   sync.textContent="Progresso salvo na sua conta: abre igual em qualquer aparelho.";
+  },()=>{clearTimeout(timer);sync.textContent="Progresso salvo neste navegador."});
+ }catch(e){clearTimeout(timer);sync.textContent="Progresso salvo neste navegador."}
+})();
+}
+</script>
+</body>
+</html>
