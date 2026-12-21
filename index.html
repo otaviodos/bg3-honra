@@ -670,8 +670,31 @@ body.hide .st:has(>input:checked) .stt:after{content:" · item pendente";color:v
 .prep-book kbd{display:inline-block;vertical-align:middle;border-radius:4px;border:1px solid #649b8f;padding:0 5px;font:600 12px/18px "Segoe UI",sans-serif}
 .prep-content{padding:0 13px 4px}
 .prep-content p{margin:0 0 10px}
-.prep-row{display:grid;grid-template-columns:42px 1fr;gap:6px;border-top:1px solid #324642;padding:8px 0}
-.prep-row b{color:var(--mint)}
+.prep-row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;border-top:1px solid #324642;padding:8px 0}
+.prep-row b{color:var(--mint);font-size:13px;padding-top:4px}
+.prep-content label{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.prep-content select{color:var(--ink);background:#12201f;border:1px solid #599387;padding:6px;border-radius:4px;font:inherit}
+.prep-change{margin:9px 0}
+.prep-change>b{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px}
+.prep-change>b span{color:var(--mint);font-variant-numeric:tabular-nums;background:#152825;border:1px solid #41645d;padding:0 6px;border-radius:4px}
+.prep-change p,.build-source small{display:block;color:#d2cdc4;line-height:1.5;font-size:13.5px;margin:6px 0}
+.build-source small{color:var(--dim);margin-top:3px}
+.swap-line{display:grid;grid-template-columns:56px minmax(0,1fr);gap:5px;align-items:baseline;margin:3px 0}
+.swap-line>span{font-size:13px;font-weight:600}
+.swap-line.in>span,.prep-final summary{color:var(--mint)}
+.swap-line.out>span{color:#ffb69e}
+.swap-line.keep{display:block;margin-top:7px}
+.swap-line.keep>span{color:var(--gold)}
+.swap-line.in .tt,.swap-line.out .tt{padding:3px 7px 3px 3px}
+.swap-line .tt img.ico{width:28px;height:28px}
+.swap-line.keep .tt img.ico{width:22px;height:22px}
+.swap-line.out .tt{border-color:#966052;background:#2d2121}
+.swap-line.in .tt{border-color:#498876;background:#142f2a}
+.swap-line .tt:is(:hover,:focus-visible,[aria-expanded=true]){border-color:var(--gold)}
+.prep-final summary{font-size:13.5px;cursor:pointer;padding:5px 0}
+.prep-final summary:hover{text-decoration:underline}
+.build-link+.build-link{margin-left:0;margin-top:4px}
+@container(max-width:410px){.swap-line{grid-template-columns:45px minmax(0,1fr)}.prep-row{display:block}.prep-row b{display:block;margin-bottom:4px}.swap-line>span{font-size:12px}}
 @container(max-width:470px){.prep-book{margin:10px 8px}.prep-book>summary{font-size:14px;padding:9px}.prep-content{padding:0 9px 4px}.prep-row{grid-template-columns:35px 1fr}}
 </style>
 <dialog id="build-dialog" aria-labelledby="build-heading">
@@ -749,21 +772,22 @@ silversword:["Silver Sword of the Astral Plane","Espada grande +3, lendária","A
 helldusk_boots:["Helldusk Boots","Botas, muito raras","Ignora terreno difícil, não pode ser empurrado e tem Evasão Infernal (reação que transforma um teste de resistência falho em sucesso). Teleporte com dano de fogo 1x por descanso curto.","Baú dourado trancado no último andar do Wyrm's Rock","boots"]
 };
 
-/* magias e habilidades: [nome em português, nome em inglês, efeito] */
+/* Magias e habilidades: [nome em português, nome em inglês, efeito, extensão do ícone].
+   Ícones WebP do jogo da Larian Studios, via https://bg3.wiki/ */
 const SP={
 taumaturgia:["Taumaturgia","Thaumaturgy","Por 10 turnos, quem lançou o truque tem vantagem em testes de Intimidação e Atuação. Use com o personagem que conduz o diálogo."],
-trapaceiro:["Bênção do Trapaceiro","Blessing of the Trickster","Ação do Domínio da Enganação. Concede vantagem nos testes de Furtividade de outra criatura. Exige concentração.",null,true],
-enfeiticar:["Enfeitiçar Pessoa","Charm Person","Encanta um humanoide e concede vantagem em testes de Carisma no diálogo. No Honra, o alvo pode reagir mal quando o efeito terminar.",null,true],
-disfarce:["Disfarçar-se","Disguise Self","Mude de aparência para explorar ou conversar sob outra identidade.",null,true],
-favor:["Favor Divino","Divine Favour","Com concentração, suas armas causam mais 1d4 de dano radiante.",null,true],
-toque_gelido:["Toque Arrepiante","Bone Chill","Ataque à distância que impede o alvo de se curar até seu próximo turno.",null,true],
-bruxaria:["Bruxaria","Hex","Concentração. Seus ataques contra o alvo causam 1d6 de dano necrótico adicional por acerto. É uma magia diferente da Maldição da Arma da Danação.",null,true],
-repreensao:["Repreensão Infernal","Hellish Rebuke","Reação ao sofrer um ataque. Causa 2d10 de fogo no 1º círculo. Um teste de Destreza reduz o dano à metade.",null,true],
-choque:["Toque Chocante","Shocking Grasp","Ataque elétrico corpo a corpo. Se acertar, impede reações do alvo e facilita seu recuo.",null,true],
-resistencia:["Resistência","Resistance","Concentração. O alvo soma 1d4 aos testes de resistência.",null,true],
-onda:["Onda Trovejante","Thunderwave","Explosão curta de 2d8 trovejante. Quem falha no teste de Constituição é empurrado. Confira onde os alvos vão cair.",null,true],
-nebuloso:["Passo Nebuloso","Misty Step","Use uma ação bônus para se teleportar até 18 m para um espaço livre que você consiga ver.",null,true],
-escaldante:["Raio Ardente","Scorching Ray","Dispare três raios de fogo. Cada raio tem sua própria jogada de ataque e causa 2d6 se acertar.",null,true],
+trapaceiro:["Bênção do Trapaceiro","Blessing of the Trickster","Ação do Domínio da Enganação. Concede vantagem nos testes de Furtividade de outra criatura. Exige concentração.","webp"],
+enfeiticar:["Enfeitiçar Pessoa","Charm Person","Encanta um humanoide e concede vantagem em testes de Carisma no diálogo. No Honra, o alvo pode reagir mal quando o efeito terminar.","webp"],
+disfarce:["Disfarçar-se","Disguise Self","Mude de aparência para explorar ou conversar sob outra identidade.","webp"],
+favor:["Favor Divino","Divine Favour","Com concentração, suas armas causam mais 1d4 de dano radiante.","webp"],
+toque_gelido:["Toque Arrepiante","Bone Chill","Ataque à distância que impede o alvo de se curar até seu próximo turno.","webp"],
+bruxaria:["Bruxaria","Hex","Concentração. Seus ataques contra o alvo causam 1d6 de dano necrótico adicional por acerto. É uma magia diferente da Maldição da Arma da Danação.","webp"],
+repreensao:["Repreensão Infernal","Hellish Rebuke","Reação ao sofrer um ataque. Causa 2d10 de fogo no 1º círculo. Um teste de Destreza reduz o dano à metade.","webp"],
+choque:["Toque Chocante","Shocking Grasp","Ataque elétrico corpo a corpo. Se acertar, impede reações do alvo e facilita seu recuo.","webp"],
+resistencia:["Resistência","Resistance","Concentração. O alvo soma 1d4 aos testes de resistência.","webp"],
+onda:["Onda Trovejante","Thunderwave","Explosão curta de 2d8 trovejante. Quem falha no teste de Constituição é empurrado. Confira onde os alvos vão cair.","webp"],
+nebuloso:["Passo Nebuloso","Misty Step","Use uma ação bônus para se teleportar até 18 m para um espaço livre que você consiga ver.","webp"],
+escaldante:["Raio Ardente","Scorching Ray","Dispare três raios de fogo. Cada raio tem sua própria jogada de ataque e causa 2d6 se acertar.","webp"],
 escudo:["Escudo Arcano","Shield","Reação ao ser atacado: +5 de CA até o seu próximo turno e imunidade a Mísseis Mágicos."],
 sono:["Sono","Sleep","No 1º círculo, adormece alvos que somem até 24 PV atuais. Não afeta mortos-vivos. Dano acorda."],
 forca_tumulo:["Força do Túmulo","Strength of the Grave","Quando você seria reduzido a 0 PV, pode ficar com 1 PV em vez disso, uma vez por descanso longo."],
@@ -807,15 +831,15 @@ defesa:["Defesa","Defence","Estilo de luta: +1 de CA usando armadura."],
 retomar:["Retomar o Fôlego","Second Wind","Ação bônus: cura 1d10 + nível de Guerreiro, 1x por descanso curto."],
 surto:["Surto de Ação","Action Surge","Uma ação extra no turno; recarrega no descanso curto."],
 precisao:["Ataque de Precisão","Precision Attack","Gasta um dado de superioridade e soma ao ataque. Compensa o −5 do Mestre de Armas Grandes."],
-desarmar:["Ataque Desarmante","Disarming Attack","Ataque + dado de superioridade; teste de Força ou o alvo larga a arma."],
-derrubar:["Ataque de Derrubada","Trip Attack","Ataque + dado de superioridade; teste de Força ou o alvo cai, e ataques corpo a corpo contra ele têm vantagem."],
+desarmar:["Ataque de Desarme","Disarming Attack","Soma o dado de superioridade ao dano. Se falhar no teste de resistência de Força, o alvo larga a arma."],
+derrubar:["Ataque de Rasteira","Trip Attack","Gaste um dado de superioridade para causar +1d8 de dano (+1d10 a partir de Guerreira 10). Um alvo Grande ou menor fica prostrado se falhar no teste de resistência de Força."],
 gwm:["Mestre de Armas Grandes","Great Weapon Master","Talento: com arma pesada, pode trocar −5 no ataque por +10 de dano; ao critar ou matar, ganha um ataque extra com ação bônus."],
-empurrar:["Ataque de Empurrão","Pushing Attack","Ataque + dado de superioridade; empurra o alvo 4,5 m. Ótimo perto de beiradas."],
-riposte:["Contra-Ataque","Riposte","Reação quando um inimigo erra você: ataca de volta somando o dado de superioridade."],
+empurrar:["Ataque Repulsor","Pushing Attack","Soma o dado de superioridade ao dano e pode empurrar o alvo 4,5 m. Use perto de beiradas."],
+riposte:["Contra-ataque","Riposte","Quando um inimigo erra um ataque corpo a corpo contra você, use a reação para atacar de volta somando o dado de superioridade ao dano."],
 alerta:["Alerta","Alert","Talento: +5 de iniciativa e não pode ser surpreendido. No Honra, agir primeiro decide lutas."],
 indomavel:["Indomável","Indomitable","Repete um teste de resistência que falhou, 1x por descanso longo."],
-reunir:["Reunir","Rally","Ação bônus: dá PV temporários a um aliado."],
-provocar:["Ataque Provocante","Goading Attack","Ataque + dado de superioridade; teste de Sabedoria ou o alvo tem desvantagem para atacar quem não for a Lae'zel."],
+reunir:["Motivar","Rally","Use a ação bônus e um dado de superioridade para conceder PV temporários a um aliado."],
+provocar:["Ataque de Provocação","Goading Attack","Soma o dado de superioridade ao dano. Se falhar no teste de resistência de Sabedoria, o alvo tem desvantagem para atacar os outros aliados."],
 ataque_extra:["Ataque Extra Aprimorado","Improved Extra Attack","Três ataques por ação."],
 sacerdote:["Sacerdote da Guerra","War Priest","Após atacar, use a ação bônus e uma carga para atacar outra vez. No primeiro nível de Clérigo da Guerra, são três cargas por descanso longo."],
 orientacao:["Orientação","Guidance","Truque: +1d4 no próximo teste de perícia de um aliado. Use antes de toda conversa difícil."],
@@ -825,6 +849,13 @@ chama_sagrada:["Chama Sagrada","Sacred Flame","Truque: 1d8 radiante, teste de De
 raio_guiador:["Raio Traçante","Guiding Bolt","Causa 4d6 de dano radiante e concede vantagem ao próximo ataque contra o alvo."],
 comando:["Comando","Command","Uma palavra (Parar, Aproximar, Fugir, Largar, Rastejar): se falhar em Sabedoria, o alvo obedece no próximo turno dele."],
 pal_cur:["Palavra Curativa","Healing Word","Ação bônus, à distância: cura um aliado, inclusive caído, sem gastar a ação."],
+curar_ferimentos:["Curar Ferimentos","Cure Wounds","Cruz simples. Gasta uma ação para curar por toque. Na luta das harpias, mantenha Palavra Curativa para socorrer à distância.","webp"],
+arma_espiritual:["Arma Espiritual","Spiritual Weapon","Ação bônus. Invoque uma arma que luta ao seu lado por até 10 turnos, sem exigir concentração.","webp"],
+santuario:["Santuário","Sanctuary","Protege um aliado de ataques diretos até ele atacar ou prejudicar outra criatura. Efeitos em área ainda podem atingi-lo.","webp"],
+glifo:["Glifo de Proteção","Glyph of Warding","Crie uma área que causa dano do tipo escolhido ou aplica um efeito como Sono. Confira a posição dos aliados.","webp"],
+restauracao_maior:["Restauração Maior","Greater Restoration","Remove de uma criatura efeitos como petrificação, maldição e encantamento.","webp"],
+auxilio:["Auxílio","Aid","Aumenta a vida atual e a máxima dos aliados próximos até o próximo descanso longo.","webp"],
+cura:["Cura","Heal","Cura 70 PV de um alvo e remove cegueira e doenças. Consome um espaço de 6º círculo.","webp"],
 bencao:["Bênção","Bless","Até 3 aliados somam 1d4 em ataques e testes de resistência (concentração)."],
 duplicidade:["Invocar Duplicidade","Invoke Duplicity","Canalizar Divindade: cria uma cópia ilusória; você e aliados têm vantagem contra inimigos perto dela."],
 passos:["Passos sem Pegadas","Pass without Trace","Com concentração, concede +10 nos testes de Furtividade dos aliados próximos."],
@@ -833,7 +864,7 @@ guardioes:["Guardiões Espirituais","Spirit Guardians","Aura em volta da clérig
 pal_cur_massa:["Palavra Curativa em Massa","Mass Healing Word","Ação bônus: cura até 6 aliados à distância de uma vez."],
 revivificar:["Revivificar","Revivify","Traz de volta um aliado morto há pouco. Também existe em pergaminho."],
 protecao_morte:["Proteção contra a Morte","Death Ward","Na primeira vez que o alvo cairia a 0 PV, fica com 1 PV."],
-banquete:["Banquete de Heróis","Heroes' Feast","Ritual antes dos chefes: imunidade a veneno e a medo, vantagem em testes de Sabedoria e vida máxima extra até o próximo descanso longo."],
+banquete:["Banquete de Heróis","Heroes' Feast","Consome um espaço de 6º círculo. Até o descanso longo, o grupo ganha 12 PV máximos, vantagem em testes de resistência de Sabedoria e imunidade a medo, veneno e doença."],
 calmaria:["Acalmar Emoções","Calm Emotions","Concentração de até 10 turnos. Protege humanoides de encantamento e medo. Também impede a Fúria de quem for afetado."],
 queda_suave:["Queda Suave","Feather Fall","Você e aliados próximos não levam dano de queda."],
 falar_mortos:["Falar com os Mortos","Speak with Dead","Um cadáver responde a perguntas."],
@@ -907,27 +938,27 @@ const wikiLink=(k,text="Gamestegy")=>`<a class="wiki-link" data-wiki="${k}" href
 function detailTitle(d){return [d.label,...d.items.map(k=>IT[k][0])].join(" · ")}
 
 function chip(t,k,withLink=true){const d=(t==="i"?IT:SP)[k];if(!d)return esc(k);
- return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg>${t==="s"&&d[4]?"":`<img loading="lazy" class="ico" alt="" src="${t==="i"?"itens":"magias"}/${k}.png" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">`}${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
+ const icon=t==="i"?`itens/${k}.png`:`magias/${k}.${d[3]||"png"}`;
+ return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg><img loading="lazy" class="ico" alt="" src="${icon}" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>chip(t,k));
 
-const shLevelTwo="{s:pal_cur}, {s:bencao}, {s:comando}, {s:raio_guiador} e {s:criar_agua}";
 const PARTY=[
  {k:"vc",cls:"Feiticeiro 10 / Bruxo 2",role:"Ataque de longe e conduza os diálogos. Meio-orc com antecedente Charlatão. Em perícias, escolha Persuasão e Intuição.",
-  note:"Ao obter a Potent Robe, troque {s:misseis} por {s:armadura_arcana} na próxima subida de nível de Feiticeiro.",
+  note:"Em Substituir Magias, mantenha as conhecidas salvo nas trocas indicadas. Depois de equipar a Potent Robe, troque {s:misseis} por {s:armadura_arcana} no próximo nível de Feiticeiro que tiver a troca livre.",
   lv:[[1,"Feiticeiro 1 · Magia das Trevas","Truques · escolha 4~{s:raio_fogo}, {s:luz}, {s:mao_magica} e {s:ilusao_menor}.|Magias · escolha 2~{s:escudo} e {s:sono}.|Automático~{s:forca_tumulo} e {s:olhos_escuridao}."],
   [2,"Adicione Bruxo 1 · Arma da Danação","Truques · escolha 2~{s:rajada} e {s:toque_gelido}.|Magias · escolha 2~{s:armadura_agathys} e {s:bruxaria}.|Automático~{s:maldicao}, vínculo com a arma e proficiência com armadura média, escudos e armas marciais."],
-  [3,"Bruxo 2","Invocações · escolha 2~{s:agonizante} e {s:repulsora}.|Nova magia~{s:repreensao}. Mantenha as outras."],
+  [3,"Bruxo 2","Invocações · escolha 2~{s:agonizante} e {s:repulsora}.|Aprenda~{s:repreensao}.|Substituir Magias~Pule a troca. Mantenha as duas magias de Bruxo do nível anterior."],
   [4,"Volte a Feiticeiro 2","Metamagia~{s:duplicada} e {s:cuidadosa}.|Nova magia~{s:misseis}."],
   [5,"Feiticeiro 3","Escolhas~{s:acelerada} e {s:imobilizar}.|Automático~{s:escuridao} pela subclasse."],
   [6,"Feiticeiro 4","Aumento de atributo~+2 Carisma, de 17 para 19. Com o +1 do cabelo da Ethel, chega a 20.|Truque e magia~{s:raio_gelo} e {s:reflexos}."],
-  [7,"Feiticeiro 5","Aprenda {s:padrao}. Troque {s:sono} por {s:bola_fogo}."],
+  [7,"Feiticeiro 5","Aprenda~{s:padrao}.|Substituir Magias · Feiticeiro~Retire {s:sono} e escolha {s:bola_fogo}."],
   [8,"Feiticeiro 6","Aprenda {s:contramagica}. A subclasse concede {s:cao}."],
   [9,"Feiticeiro 7","Aprenda {s:banimento}."],
   [10,"Feiticeiro 8","Escolha o talento {s:conjurador} e aprenda {s:porta}."],
   [11,"Feiticeiro 9","Aprenda {s:imob_monstro}."],
   [12,"Feiticeiro 10","Metamagia~{s:elevada}.|Truque e magia~{s:choque} e {s:cone_frio}."]]},
  {k:"ka",cls:"Bárbara 12",role:"Entre na linha de frente junto da Lae'zel. Mantenha Bárbaro e evite armadura pesada para aproveitar a Fúria.",
-  lv:[[1,"Bárbara 1","Automático~{s:furia} e {s:defesa_sem_armadura}. Karlach já possui o truque {s:taumaturgia} como tiefling de Zariel."],
+  lv:[[1,"Bárbara 1","Automático~{s:furia} e {s:defesa_sem_armadura}. Karlach já possui o truque {s:taumaturgia} como tiefling de Zariel.|Magias~A Bárbara não prepara magias. Os poderes de tiefling aparecem automaticamente."],
   [2,"Bárbara 2","Automático~{s:ataque_descuidado} e Sentido de Perigo."],
   [3,"Bárbara 3 · Berserker","Escolha Berserker. {s:frenesi} substitui a Fúria e libera Golpe Frenético e Arremesso Enfurecido."],
   [4,"Bárbara 4","Talento~{s:gwm}. Desative a penalidade de −5 quando a chance de acertar estiver baixa."],
@@ -942,20 +973,20 @@ const PARTY=[
  {k:"lz",cls:"Guerreira 11 / Clériga 1",role:"Controle a linha de frente com manobras. Mantenha os 11 níveis de Guerreiro para ter três ataques antes de adicionar Clérigo.",
   lv:[[1,"Guerreira 1","Estilo de luta~{s:defesa}.|Automático~{s:retomar}."],
   [2,"Guerreira 2","Automático~{s:surto}."],
-  [3,"Guerreira 3 · Mestre de Batalha","Manobras · escolha 3~{s:precisao}, {s:desarmar} e {s:derrubar}."],
+  [3,"Guerreira 3 · Mestre de Batalha","Manobra · 3/3~{s:desarmar} {s:precisao} {s:derrubar}|Raça · automático~Lae'zel ganha Salto pela psiônica githyanki. A habilidade fica fora das três manobras."],
   [4,"Guerreira 4","Talento~{s:gwm}."],
-  [5,"Guerreira 5","Automático~{s:ataque_extra1}."],
+  [5,"Guerreira 5","Automático~{s:ataque_extra1} e {s:nebuloso} pela psiônica githyanki."],
   [6,"Guerreira 6","Aumento de atributo~+2 Força, de 17 para 19."],
   [7,"Guerreira 7","Manobras · escolha 2~{s:empurrar} e {s:riposte}."],
   [8,"Guerreira 8","Talento~{s:alerta}."],
   [9,"Guerreira 9","Automático~{s:indomavel}."],
-  [10,"Guerreira 10","Manobras · escolha 2~{s:reunir} e {s:provocar}. Os dados de superioridade passam a d10."],
+  [10,"Guerreira 10","Manobras · escolha 2~{s:provocar} e {s:reunir}. Os dados de superioridade passam a d10."],
   [11,"Guerreira 11","Automático~{s:ataque_extra}."],
   [12,"Adicione Clériga 1 · Domínio da Guerra","Divindade~Vlaakith.|Truques · escolha 3~{s:orientacao}, {s:taumaturgia} e {s:luz}.|Automático~{s:sacerdote}. {s:favor} e {s:escudo_fe} já ficam preparados."]]},
  {k:"sh",cls:"Clériga 12",role:"Cure e controle atrás da linha de frente. No Withers, confirme Classe, Truques, Subclasse e Habilidades. A divindade inicial é Shar.",
   lv:[[1,"Clériga 1 · Domínio da Enganação","Truques · escolha 3~{s:orientacao}, {s:chama_sagrada} e {s:taumaturgia}.|Ação automática do domínio~{s:trapaceiro}.|Magias automáticas do domínio~{s:enfeiticar} e {s:disfarce}.|No Withers~Ajuste os atributos e confira as perícias. Confirme o nível 1 sem selecionar magias preparadas."],
-  [2,"Clériga 2 · Nv. 1 → 2",`Preparar Magias · escolha 5~${shLevelTwo}.|Se a tela mostrar 0/5~Selecione as cinco na própria subida de nível. As duas magias do domínio já vêm preparadas à parte.|Automático~Canalizar Divindade, Expulsar Mortos-Vivos e {s:duplicidade}.`],
-  [3,"Clériga 3","Preparar Magias · escolha 6~Mantenha as cinco do nível 2 e acrescente {s:calmaria} antes das harpias.|Sempre preparadas pelo domínio~{s:reflexos} e {s:passos}."],
+  [2,"Clériga 2 · Nv. 1 → 2","Automático~Canalizar Divindade, Expulsar Mortos-Vivos e {s:duplicidade}."],
+  [3,"Clériga 3 · Nv. 2 → 3","Sempre preparadas pelo domínio~{s:reflexos} e {s:passos}. Não entram nas seis."],
   [4,"Clériga 4","Talento e truque~{s:conjurador} e {s:luz}."],
   [5,"Clériga 5","Automático~Destruir Mortos-Vivos.|Sempre preparadas pelo domínio~Rogar Maldição e Medo."],
   [6,"Clériga 6","Automático~Manto de Sombras. Use Canalizar Divindade para se tornar invisível em uma área obscurecida."],
@@ -963,7 +994,7 @@ const PARTY=[
   [8,"Clériga 8","Aumento de atributo~+2 Sabedoria, de 17 para 19.|Automático~Golpe Divino de veneno."],
   [9,"Clériga 9","Sempre preparadas pelo domínio~Dominar Pessoa e Aparência."],
   [10,"Clériga 10","Truque~{s:resistencia}.|Automático~Intervenção Divina. Guarde o uso único para uma emergência."],
-  [11,"Clériga 11","Automático~Acesso às magias de 6º círculo. Veja as sugestões no grimório."],
+  [11,"Clériga 11","Automático~Acesso às magias de 6º círculo."],
   [12,"Clériga 12","Aumento de atributo~+1 Sabedoria (19 → 20) e +1 Destreza (15 → 16). O limite do talento é 20 por atributo."]]}
 ];
 const PARTYWHY=[
@@ -1009,7 +1040,7 @@ const ACTS=[
    "No baú pesado da mesma câmara está o Amulet of Lost Voices."],items:[["i1-2","lostvoices","sh","Deixe na mochila e equipe quando precisar falar com um morto."]]},
   {id:"a1-9",t:"Respec no Withers",lv:"2",p:["**No acampamento**, selecione quem vai ajustar e fale com Withers. Cada respec custa 100 po. Para refazer Lae'zel e Shadowheart, reserve 200 po.",
    "**No nível 1 do reset**, escolha a classe e os recursos disponíveis, distribua os 27 pontos e confira as perícias. Confirme para recuperar os níveis do personagem.",
-   "**Ao subir de nível**, preencha Preparar Magias quando aparecer. Shadowheart já escolhe cinco na subida do nível 1 para o 2. Clérigos e magos também podem trocar as magias fora de combate pelo grimório (K no PC).",
+   "**Preparar Magias** pode vir preenchido. Com Shadowheart, confira as cinco no nível 2. Se no nível 3 aparecer **6/6**, desmarque em Magias Preparadas o que vai sair e escolha a substituta em Magias Conhecidas. Fora de combate, clérigos e magos podem repetir a troca no grimório (K no PC).",
    "Withers também ressuscita aliados por 200 po e oferece mercenários a partir do nível 3. Em combate, use um Pergaminho de Revivificar."]}]},
  {t:"Emerald Grove",steps:[
   {id:"a1-10",t:"Portão da Grove: a luta contra os goblins",lv:"2",map:"w",find:"Emerald Grove",p:["Seguindo a estrada você chega ao portão da Emerald Grove durante um ataque goblin. Wyll, Zevlor e os tieflings já estão lutando. Entre pelos lados e derrube primeiro os arqueiros goblins nas pedras.",
@@ -1235,7 +1266,7 @@ const initialBuilds=[
   note:"Bloqueie portas e passagens. Use {s:surto} para derrubar uma ameaça antes que ela aja."},
  {k:"sh",cls:"Clériga 1 a 3",tag:"Clériga",role:"No Withers, siga a ordem Classe, Truques, Subclasse e Habilidades. Confira as perícias antes de confirmar.",
   equipment:"Use maça e escudo. Na Grove, priorize o anel The Whispering Promise e o Safeguard Shield.",
-  note:"Guarde uma ação bônus e um espaço para {s:pal_cur} se um aliado cair. Nas harpias, mantenha {s:calmaria}."}
+  note:"Se um aliado cair, use a ação bônus para lançar {s:pal_cur} à distância. Nas harpias, mantenha a concentração em {s:calmaria}."}
 ].map(p=>p.lv?p:{...p,lv:PARTY.find(b=>b.k===p.k).lv.slice(0,3)});
 const lateBuilds=["ka","vc","lz","sh"].map(k=>PARTY.find(b=>b.k===k));
 const buildDialog=document.getElementById("build-dialog");
@@ -1245,8 +1276,8 @@ const buildScenes={
  ga:{label:"Com Gale",group:initialBuilds,description:"Da praia à Risen Road, Lae'zel segura a frente. Você e Gale atacam de longe, com Shadowheart no suporte."},
  ka:{label:"Com Karlach",group:lateBuilds,description:"Após recrutar Karlach, deixe Gale no acampamento. Karlach e Lae'zel formam a linha de frente."}
 };
-function buildShortcut(who,label,member=who){
- return `<button type="button" class="build-link" data-start="${member}" data-build="${who}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>${esc(label)}</button>`;
+function buildShortcut(who,label,member=who,level=""){
+ return `<button type="button" class="build-link" data-start="${member}" data-build="${who}" data-jump-level="${level}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>${esc(label)}</button>`;
 }
 function withersTeam(stage){
  const members=[
@@ -1268,7 +1299,8 @@ function buildStepLink(id){
    <h4 id="team-heading">Atributos e builds do grupo</h4>
    <small>Selecione um personagem para ver os pontos e as escolhas por nível.</small>
    <div class="respec-list"></div></section>`;
- if(["a1-4","a1-12"].includes(id))return buildShortcut("ga","Build com Gale · Nv 1–3");
+ if(id==="a1-12")return buildShortcut("ga","Troca da Shadowheart · 6/6","sh",3)+buildShortcut("ga","Build com Gale · Nv 1–3");
+ if(id==="a1-4")return buildShortcut("ga","Build com Gale · Nv 1–3");
  if(id===switchStep)return buildShortcut("ka","Build da Karlach · Berserker");
  return "";
 }
@@ -1317,36 +1349,99 @@ function buildLine(str){
   return parts.length===2?`<div class="build-choice"><b>${esc(parts[0])}</b> ${fmt(parts[1])}</div>`:fmt(row);
  }).join("");
 }
-const buildLinks={"#gale":["ga","ga"],"#karlach":["ka","ka"],"#shadowheart":["ka","sh"],"#shadowheart-2":["ga","sh"],"#laezel":["ka","lz"],"#voce":["ka","vc"]};
+const buildLinks={"#gale":["ga","ga"],"#karlach":["ka","ka"],"#shadowheart":["ka","sh"],"#shadowheart-2":["ga","sh",2],"#shadowheart-3":["ga","sh",3],"#laezel":["ka","lz"],"#laezel-3":["ga","lz",3],"#voce":["ka","vc"]};
 
 
-// Apenas após sair da tela do Withers. Os números aqui indicam o nível do personagem.
-const spellbooks={
- sh:[
-  [1,"Com Sabedoria 17, selecione {s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}. As duas magias do domínio já estão disponíveis e não ocupam essas quatro vagas."],
-  [2,`Na subida do nível 1 para o 2, selecione ${shLevelTwo}.`],
-  [3,"Antes das harpias, inclua {s:calmaria}. Para outras lutas, troque as magias conforme precisar de {s:silencio} ou {s:imobilizar}."],
-  [5,"Priorize {s:guardioes}, {s:pal_cur_massa} e {s:revivificar}."],
-  [7,"Inclua {s:protecao_morte} e {s:banimento} conforme o combate."],
-  [9,"Leve Restauração Maior."],
-  [11,"Use {s:banquete} antes das lutas importantes."]
- ],
- ga:[
-  [1,"Com Inteligência 17, selecione {s:armadura_arcana}, {s:misseis}, {s:graxa} e {s:onda}. Lance Armadura Arcana após o descanso longo e mantenha a magia preparada."],
-  [2,"Adicione {s:escudo} como quinta magia. Use Recuperação Arcana fora de combate para repor o espaço gasto com Armadura Arcana."],
-  [3,"Retire Onda Trovejante. Inclua {s:nebuloso} e {s:escaldante} para ficar com seis magias preparadas."]
- ],
- lz:[[12,"Só depois de adicionar Clérigo. Com Sabedoria 10, escolha {s:prot_bem_mal}. O domínio já fornece {s:escudo_fe} e {s:favor} sem ocupar a sua vaga."]]
+// Cada nível descreve a mudança na seleção recomendada. O jogo pode já ter marcado outras magias.
+const prepSteps={
+ sh:{
+  1:{add:["pal_cur","bencao","comando","raio_guiador"],hint:"Só no grimório, depois de confirmar o nível 1 no Withers. Se já puder subir, siga para o nível 2."},
+  2:{add:["criar_agua"],hint:"Com 0/5, marque as cinco. Se alguma já estiver marcada, mantenha o que coincidir. As magias do domínio ficam à parte."},
+  3:{add:["calmaria"],preset:"curar_ferimentos",hint:"Com 6/6, desmarque a cruz simples em Magias Preparadas. Escolha o rosto dourado com ondas no círculo II. Se a sua lista for diferente, retire só o que estiver fora das seis indicadas."},
+  4:{drop:["calmaria"],add:["arma_espiritual","auxilio"],hint:"Faça a troca após as harpias. Se ainda precisar enfrentar o canto, mantenha Acalmar Emoções no lugar de Arma Espiritual."},
+  5:{drop:["bencao","criar_agua"],add:["guardioes","glifo","pal_cur_massa"],hint:"Guardiões Espirituais exige concentração. Para uma luta em que prefira Bênção, troque o Glifo por ela."},
+  6:{add:["revivificar"]},
+  7:{add:["protecao_morte"]},
+  8:{add:["banimento","silencio"],hint:"Com Sabedoria 19, o modificador passa a +4."},
+  9:{add:["restauracao_maior"]},
+  10:{add:["remover_maldicao"]},
+  11:{add:["banquete"],hint:"Reúna o grupo antes de lançar o Banquete."},
+  12:{add:["cura","imobilizar"],hint:"Com Sabedoria 20, o modificador passa a +5. Cura e Banquete disputam o mesmo espaço de 6º círculo."}
+ },
+ ga:{
+  1:{add:["armadura_arcana","misseis","graxa","onda"],hint:"Após recrutar Gale ou confirmar o nível 1, confira a seleção no grimório. Lance Armadura Arcana após o descanso longo."},
+  2:{add:["escudo"],hint:"Se já vier 5/5, troque a magia que sobrar por Escudo Arcano. Para explorar, troque Graxa por Queda Suave e depois desfaça a troca."},
+  3:{drop:["onda"],add:["nebuloso","escaldante"],hint:"Se já vier 6/6, retire Onda Trovejante e o que estiver fora da lista final. Marque só as que faltarem."}
+ },
+ lz:{
+  12:{add:["prot_bem_mal"],hint:"Com 1 nível de Clériga e Sabedoria 10, escolha uma. Para proteger um aliado em perigo, troque por {s:santuario}. As magias do domínio ficam à parte."}
+ }
 };
+function prepAt(key,n){
+ const step=prepSteps[key]?.[n];
+ if(!step)return null;
+ let list=[];
+ for(const [level,{drop=[],add}] of Object.entries(prepSteps[key])){
+  if(+level>n)break;
+  list=list.filter(k=>!drop.includes(k)).concat(add);
+ }
+ return {...step,list};
+}
+const spellChips=keys=>keys.map(k=>chip("s",k)).join(" ");
+function levelPreparation(key,n){
+ const step=prepAt(key,n);
+ if(!step||n===1)return "";
+ const {list,drop,add,preset,hint}=step;
+ const harpies=key==="sh"&&n===3;
+ const first=(key==="sh"&&n===2)||key==="lz";
+ const line=(kind,label,keys)=>`<div class="swap-line ${kind}"><span>${label}</span><div>${spellChips(keys)}</div></div>`;
+ const leaving=preset?[preset]:drop;
+ const choices=first?spellChips(list):`${leaving?line("out","Sai",leaving):""}${line("in",add.length>1?"Entram":"Entra",add)}`;
+ const rest=list.filter(k=>!add.includes(k));
+ return `<div class="build-choice prep-change" data-total="${list.length}">
+  <b>Preparar Magias${harpies?" · Harpias":""} <span>${list.length}/${list.length}</span></b>
+  ${choices}
+  ${hint?`<p>${fmt(hint)}</p>`:""}
+  ${harpies?line("keep","Mantenha",rest)+`<p>Depois das harpias, você pode trocar Acalmar Emoções por ${chip("s","arma_espiritual")}.</p>`:""}
+  ${!first&&!harpies?`<details class="prep-final"><summary>Conferir lista final · ${list.length}</summary><p>Se já estiver cheia, desmarque apenas as que ficaram de fora e selecione as que faltam.</p><div>${spellChips(list)}</div></details>`:""}
+ </div>`;
+}
+function bookSelection(key,n){
+ const {list,hint}=prepAt(key,n);
+ return `<div class="prep-row"><b>${list.length}/${list.length}</b><div>${spellChips(list)}</div></div>${hint&&(n===1||key==="lz")?`<p>${fmt(hint)}</p>`:""}`;
+}
 function spellbookPanel(key,limit){
- const rows=spellbooks[key]?.filter(([n])=>n<=limit);
- if(!rows?.length)return "";
+ const levels=Object.keys(prepSteps[key]||{}).map(Number).filter(n=>n<=limit);
+ if(!levels.length)return "";
+ const start=levels.includes(+lvSelect.value)?+lvSelect.value:levels[0];
  return `<details class="prep-book"><summary>
-   <span>Grimório <kbd>K</kbd><small>${key==="lz"?"Após adicionar Clérigo no nível 12":"Magias recomendadas por nível"}</small></span>
-  </summary><div class="prep-content">
-  <p>Use a lista ao aparecer “Preparar Magias” na subida de nível. Para mudar a seleção depois, escolha ${esc(NAMES[key])} fora de combate e abra o grimório com <kbd>K</kbd> no PC.</p>
-  ${rows.map(([n,text])=>`<div class="prep-row"><b>Nv ${n}</b><span>${fmt(text)}</span></div>`).join("")}
+   <span>Grimório <kbd>K</kbd><small>${key==="lz"?"Após adicionar Clériga no nível 12":"Conferir a lista completa por nível"}</small></span>
+  </summary><div class="prep-content" data-book="${key}">
+  <p>Fora de combate, selecione ${esc(NAMES[key])} e aperte <kbd>K</kbd>. Se a lista estiver cheia, desmarque em <b>Magias Preparadas</b> o que ficou de fora e marque em <b>Magias Conhecidas</b> o que falta.</p>
+  ${levels.length>1?`<label>Nível do personagem <select data-book-level>${levels.map(n=>`<option value="${n}"${n===start?" selected":""}>Nv. ${n}</option>`).join("")}</select></label>`:""}
+  <div class="prep-selection" aria-live="polite">${bookSelection(key,start)}</div>
  </div></details>`;
+}
+function updateBook(select){
+ const book=select.closest("[data-book]");
+ book.querySelector(".prep-selection").innerHTML=bookSelection(book.dataset.book,+select.value);
+}
+document.addEventListener("change",e=>{
+ if(e.target.matches("[data-book-level]"))updateBook(e.target);
+});
+const companionGuides={
+ sh:["1550/shadowheart-trickery-cleric-build","Aqui Shadowheart segue como Clériga até o nível 12. A variante da Gamestegy combina Clériga e Monge."],
+ lz:["1555/laezel-build#leveling-overview","A ficha segue as manobras do Mestre de Batalha e acrescenta Clériga da Guerra no nível 12."],
+ ga:["1553/gale-evocation-wizard-build","Esta rota usa Gale até a entrada de Karlach. A variante da Gamestegy continua com Clérigo da Tempestade."],
+ ka:["1636/karlach-build","Aqui Karlach segue como Bárbara até o nível 12. A variante da Gamestegy também usa Ladino e Guerreiro."]
+};
+function companionSource(key){
+ const guide=companionGuides[key];
+ return guide?`<div class="build-source"><a target="_blank" rel="noopener noreferrer" href="https://gamestegy.com/post/bg3/${guide[0]}">Guia de ${esc(NAMES[key])} na Gamestegy ↗</a><small>${esc(guide[1])}</small></div>`:"";
+}
+function levelChoices(key,n,choices){
+ const base=buildLine(choices),prep=levelPreparation(key,n);
+ return key==="sh"&&n<=3?prep+base:base+prep;
 }
 
 
@@ -1371,9 +1466,10 @@ function displayBuild(root,stage,key=stage){
     ${p.k==="vc"&&!fromGale?`<details class="amulet-points"><summary>Ato 3 · Com Amulet of Greater Health</summary><p>Refaça os atributos só depois de equipar o amuleto. Ele fixa Constituição em 23. Sem ele, o valor volta a 8.</p>${pointsTable("amulet")}</details>`:""}
     ${p.equipment?`<h4>Equipamento inicial</h4><p>${esc(p.equipment)}</p>`:""}
     ${p.note?`<p class="build-advice">${fmt(p.note)}</p>`:""}
+    ${companionSource(p.k)}
     ${p.k==="ga"?'<a href="https://bg3.wiki/wiki/Evocation_School" rel="noopener noreferrer" target="_blank">Escola de Evocação ↗</a>':""}
    </div>
-   <div class="build-progression">${spellbookPanel(p.k,p.lv.length)}<ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${buildLine(s)}</div></div></li>`).join("")}</ol></div>
+   <div class="build-progression">${spellbookPanel(p.k,p.lv.length)}<ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${levelChoices(p.k,n,s)}</div></div></li>`).join("")}</ol></div>
    </article>
    ${fromGale?`<div class="handoff"><div><strong>Quando trocar o Gale</strong> Na Risen Road, recupere os itens emprestados ao Gale e mande-o ao acampamento. Recrute Karlach e escolha Berserker no nível 3.</div><button type="button" data-jump-swap>Ver a troca no passo 17 →</button></div>`:""}`;
  markBuildLevel(root);
@@ -1381,6 +1477,11 @@ function displayBuild(root,stage,key=stage){
 function markBuildLevel(root){
  const jump=root.querySelector("[data-current-level]");
  if(!jump)return;
+ const select=root.querySelector("[data-book-level]");
+ if(select&&select.value!==lvSelect.value&&[...select.options].some(option=>option.value===lvSelect.value)){
+  select.value=lvSelect.value;
+  updateBook(select);
+ }
  jump.hidden=true;
  for(const row of root.querySelectorAll("[data-level]")){
   if(row.dataset.level===lvSelect.value){
@@ -1390,11 +1491,16 @@ function markBuildLevel(root){
   else row.removeAttribute("aria-current");
  }
 }
-function openBuild(stage,key=stage){
+function openBuild(stage,key=stage,level){
  closeIndex();
  displayBuild(buildDialog.querySelector(".formation"),stage,key);
  if(!buildDialog.open)buildDialog.showModal();
  buildDialog.scrollTop=0;
+ if(level){
+  const select=buildDialog.querySelector("[data-book-level]");
+  if(select){select.value=String(level);updateBook(select)}
+  buildDialog.querySelector(`[data-level="${level}"]`)?.scrollIntoView({block:"center"});
+ }
 }
 function followBuildLink(){
  if(location.hash==="#withers"){
@@ -1404,9 +1510,6 @@ function followBuildLink(){
  }
  const selected=buildLinks[location.hash];
  if(selected)openBuild(...selected);
- if(location.hash==="#shadowheart-2"){
-  buildDialog.querySelector('[data-level="2"]').scrollIntoView({block:"center"});
- }
 }
 window.addEventListener("hashchange",followBuildLink);
 window.addEventListener("DOMContentLoaded",followBuildLink,{once:true});
@@ -1422,7 +1525,7 @@ function syncFormation(){
 document.addEventListener("click",e=>{
  const btn=e.target.closest("button");
  if(!btn)return;
- if(btn.dataset.build){openBuild(btn.dataset.build,btn.dataset.start);return}
+ if(btn.dataset.build){openBuild(btn.dataset.build,btn.dataset.start,btn.dataset.jumpLevel);return}
  const root=btn.closest(".formation");
  if(!root)return;
  if(btn.hasAttribute("data-current-level")){
