@@ -147,9 +147,8 @@ a{color:var(--gold)}
 <main>
 <section class="sec wrap" id="grupo">
   <header><h2>Grupo e builds</h2></header>
-  <p class="goal">Duas linhas de frente (Karlach e Lae'zel) seguram os inimigos; a Shadowheart cura e controla logo atrás; você controla e causa dano de longe. Respec no Withers: 100 po por personagem.</p>
-  <div class="party" id="party"></div>
-  <ul class="why" id="partywhy"></ul>
+  <div class="formation" id="party"></div>
+  <details class="team-notes"><summary>Escolhas do grupo e reservas</summary><ul class="why" id="partywhy"></ul></details>
 </section>
 
 <style>
@@ -189,7 +188,7 @@ th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vert
 th{color:var(--dim);font-weight:500}
 td:first-child{color:var(--gold);font-weight:700}
 .gear td{line-height:1.9}
-body.hide .st:has(>input:checked),body.hide .it:has(input:checked){display:none}
+body.hide .it:has(input:checked){display:none}
 
 body[data-w=vc] .loot .it:not([data-o=vc]),body[data-w=ka] .loot .it:not([data-o=ka]),body[data-w=lz] .loot .it:not([data-o=lz]),body[data-w=sh] .loot .it:not([data-o=sh]){display:none}
 body[data-w=vc] .st:not(:has(.it[data-o=vc])),body[data-w=ka] .st:not(:has(.it[data-o=ka])),body[data-w=lz] .st:not(:has(.it[data-o=lz])),body[data-w=sh] .st:not(:has(.it[data-o=sh])){display:none}
@@ -253,7 +252,7 @@ body[data-w=vc] .part:not(:has(.it[data-o=vc])),body[data-w=ka] .part:not(:has(.
 .reg .lm{font:italic 15px "IM Fell English",serif;fill:#d8c7a6}
 .reg figcaption{font-size:13px;color:var(--dim);margin-top:6px}
 </style>
-<style>.tt img.ico{display:none;width:22px;height:22px;object-fit:cover;flex:none;border-radius:3px}
+<style>.tt svg:has(+img.ico){display:none}.tt img.ico{display:inline;width:22px;height:22px;object-fit:cover;flex:none;border-radius:3px}
 .loot .tt.ti{padding:3px 10px 3px 3px;font-size:16px;font-weight:500}.loot .tt.ti img.ico{width:46px;height:46px;border:1px solid #8a6a3a;box-shadow:0 0 8px #d9a94e44}
 .slot{min-height:84px}.slot .now .tt.ti{display:flex;width:100%;background:none;border:0;padding:0;gap:8px;font-size:13.5px;line-height:1.25}
 .slot .now .tt.ti img.ico{width:56px;height:56px;border:1px solid #8a6a3a;border-radius:4px;box-shadow:0 0 10px #d9a94e33}
@@ -304,7 +303,7 @@ body[data-w=vc] .part:not(:has(.it[data-o=vc])),body[data-w=ka] .part:not(:has(.
 .eqbtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--gold);color:#1d110d;border:0;border-radius:24px;padding:12px 18px;font-weight:700;box-shadow:0 6px 18px #000a}
 </style>
 <style>
-body.hide .part:not(:has(.st>input:not(:checked))){display:none}
+body.hide .part:not(:has(.st:not([hidden]))){display:none}
 body.navopen{overflow:hidden}
 #side a.s.done small{opacity:1}
 </style>
@@ -314,7 +313,7 @@ body.navopen{overflow:hidden}
 body{font:16px/1.5 "Segoe UI",sans-serif}
 [hidden]{display:none!important}
 h1,h2,h3,h4,#side .h,.st .stt{font-family:Georgia,serif}
-.hero{background:linear-gradient(90deg,#141212 5%,#201b18dc 36%,#161718ad 58%,#111214f5 90%),url("mapas/Wilderness _ Baldur's Gate 3 Interactive Map _ MapGenie (whole).png") 75% 49%/165% auto;border-color:#695235}
+.hero{background:radial-gradient(ellipse at 29% 5%,#352a20aa,transparent 55%),linear-gradient(115deg,#191716,#121418 80%);border-color:#695235}
 .hero .wrap{grid-template-columns:92px 1fr minmax(320px,36%);gap:22px;padding:22px 28px}
 .die svg g{stroke:var(--gold);stroke-opacity:.9;stroke-width:2}
 .die .num b{font:700 21px Georgia;text-shadow:0 1px 4px #000,0 0 6px #000}
@@ -518,6 +517,104 @@ body:has(#map-dialog[open]){overflow:hidden}
 @container(max-width:400px){.vw figcaption{gap:6px 12px}.poi-card{font-size:13px}.vin .poi.friend b{font-size:11px}}
 
 </style>
+<style>
+/* Grupo inicial e consulta de builds sem sair da rota */
+.build-link{display:inline-flex;align-items:center;gap:7px;background:#24211c;color:var(--gold);border:1px solid #6b593a;border-radius:6px;min-height:36px;padding:6px 10px;font-weight:500;font-size:14px;line-height:1.3;text-align:left}
+.build-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.build-link:hover,.handoff button:hover{background:#383021;border-color:var(--gold)}
+.sb .build-link,#eqb .build-link{margin:12px 0 4px}
+#eqb .build-link{margin:0 0 16px}
+#side .build-link{width:100%;margin:4px 0}
+#build-dialog{width:min(980px,96vw);max-width:none;padding:0;max-height:92dvh;border:1px solid #796440;border-radius:10px;background:#151619;overscroll-behavior:contain;scrollbar-width:thin}
+#build-dialog::backdrop{background:#05070ad6}
+body:has(#build-dialog[open]){overflow:hidden}
+#build-dialog>header{display:flex;position:sticky;top:0;z-index:4;align-items:center;justify-content:space-between;padding:12px 22px;background:#1d1d20;border-bottom:1px solid var(--line)}
+#build-dialog h2{font-size:26px;color:var(--gold)}
+#build-dialog>.formation{padding:0 22px 22px}
+.formation{container-type:inline-size;font-size:15px;line-height:1.5}
+.formation-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:16px 0 9px}
+.formation-head>span{font-size:13px;color:var(--dim)}
+.formation-head [data-current-level]{background:transparent;border:0;color:var(--mint);font-size:14px;min-height:36px;padding:3px 5px}
+.formation-head [data-current-level]:hover{text-decoration:underline}
+.formation-head [data-current-level]:not([hidden])+span{display:none}
+.phase-picker{display:flex;background:#101113;border-radius:7px;border:1px solid #50483e;padding:3px}
+.phase-picker button{font-size:14px;font-weight:600;padding:6px 18px;border-radius:4px;background:transparent;border:none;color:var(--dim);min-height:34px}
+.phase-picker button[aria-pressed=true]{color:#251b11;background:var(--gold)}
+.team-tactic{color:var(--dim);margin:0 0 15px;text-wrap:pretty}
+.member-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.member-picker button{display:flex;align-items:center;gap:10px;text-align:start;background:#202124;border-radius:7px;padding:10px 12px;line-height:1.35;border:1px solid #3d3e40;font-weight:600}
+.member-picker button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 14%,#14161a);border-color:var(--c);color:var(--c)}
+.member-picker button:hover{border-color:var(--c)}
+.member-picker small{font-size:13px;font-weight:400;color:var(--dim);display:block}
+.member-picker .av{height:32px;width:32px;font:700 16px Georgia,serif}
+.build-sheet{display:grid;grid-template-columns:minmax(242px,34%) 1fr;margin:12px 0 0;border-radius:7px;border:1px solid #3b3b3f;overflow:hidden;background:#1b1c20}
+.build-description{padding:20px;background:linear-gradient(130deg,color-mix(in srgb,var(--c) 9%,#1b1e23),#1a1b1e);border-right:1px solid #3b3b3f}
+.build-description h3{font-size:28px;color:var(--c);margin-bottom:5px}
+.build-description h4{font:600 15px/1.35 "Segoe UI",sans-serif;margin:16px 0 4px}
+.build-description p{margin:5px 0 0;color:#dad6cf}
+.build-description .build-advice{border-top:1px solid #4b4842;margin-top:13px;padding:12px 0 2px}
+.build-description a{display:inline-block;margin-top:10px;font-size:13px;text-underline-offset:3px}
+.build-levels{list-style:none;padding:0;margin:0}
+.build-levels li{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;padding:16px 18px;border-bottom:1px solid #37373b}
+.build-levels li:last-child{border:none}
+.build-levels li[aria-current]{background:#1b302d;box-shadow:inset 3px 0 var(--mint)}
+.level-tag{background:#141518;color:var(--c);text-align:center;font-weight:600;border:1px solid #49494f;font-size:13px;padding:3px;border-radius:5px}
+[aria-current]>.level-tag{background:var(--mint);color:#132825;border-color:transparent}
+.build-levels strong{display:block;font-size:16px;margin-bottom:6px}
+.build-levels div div{color:#ded9d0;line-height:1.65}
+.formation .tt{font-size:14px;padding:1px 6px 1px 4px;line-height:1.5;vertical-align:middle;background:#211f29}
+.handoff{display:flex;gap:10px;align-items:start;flex-direction:column;padding:15px 0 0;color:var(--dim)}
+.handoff strong{display:block;color:var(--gold);margin-bottom:3px}
+.handoff button{background:#28231e;border:1px solid #75623d;padding:8px 12px;font-size:14px;color:var(--gold);border-radius:5px;flex:none}
+@container(max-width:760px){
+ .member-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .member-picker button{padding:8px;gap:7px;font-size:14px}
+ .member-picker .av{width:26px;height:26px;font-size:14px}
+ .build-sheet{grid-template-columns:1fr}
+ .build-description{border:0;border-bottom:1px solid #3b3b3f;padding:14px}
+ .build-levels li{padding:14px;gap:8px;grid-template-columns:40px 1fr}
+ .handoff{align-items:start;flex-direction:column}
+}
+@container(max-width:470px){
+ .formation-head{padding-top:10px}
+ .phase-picker{flex:1}
+ .phase-picker button{flex:1;padding-inline:4px;white-space:nowrap}
+ .formation-head>span{display:none}
+ .team-tactic{font-size:14px;margin-bottom:10px}
+ .member-picker small{display:none}
+ .member-picker button{min-height:44px}
+ .build-description h3{font-size:24px}
+ .build-description p,.build-description h4{font-size:14px}
+ .build-description .build-advice{margin-top:8px;padding-top:8px}
+ .build-levels li{padding:12px 10px;font-size:14px}
+ .build-levels strong{font-size:15px}
+ .level-tag{font-size:12px}
+}
+@container(max-width:330px){.phase-picker button,.formation-head [data-current-level]{font-size:12px}.member-picker button{padding:7px}}
+@container(max-width:300px){.member-picker .av{display:none}}
+@media(max-width:550px){
+ #build-dialog{max-height:96dvh}
+ #build-dialog>header{padding:10px 12px}
+ #build-dialog h2{font-size:22px}
+ #build-dialog>.formation{padding-inline:10px}
+ .roster{margin-left:0}
+}
+#side .finder{padding-top:12px}
+#side .build-link{color:#d5e5ff;background:#1b222d;border-color:#3b4e69}
+#side .build-link:hover{border-color:#88b3ed}
+#side .build-link[data-build=ka]{color:#ffc1a8;border-color:#815344;background:#2d211c}
+#side .build-link[data-build=ka]:hover{border-color:#f39873}
+#grupo .why{max-width:94ch}
+details.team-notes{margin:22px 0}
+.team-notes summary{cursor:pointer;color:var(--gold)}
+body.hide .st:has(>input:checked) .stt{text-decoration:none}
+body.hide .st:has(>input:checked) .stt:after{content:" · item pendente";color:var(--gold);font-size:13px}
+
+</style>
+<dialog id="build-dialog" aria-labelledby="build-heading">
+ <header><h2 id="build-heading">Grupo e builds</h2><button type="button" class="btn" autofocus>Fechar</button></header>
+ <div class="formation"></div>
+</dialog>
 <dialog id="map-dialog" aria-label="Mapa ampliado"></dialog>
 <dialog id="eqd" aria-labelledby="eqt"><div class="eqh"><h3 id="eqt"></h3><button type="button" class="btn" id="eqx">Fechar</button></div><div class="eqb" id="eqb"></div></dialog>
 <button type="button" class="eqbtn" id="eqfab">Equipamento</button>
@@ -591,8 +688,11 @@ helldusk_boots:["Helldusk Boots","Botas, muito raras","Ignora terreno difícil, 
 
 /* magias e habilidades: [nome em português, nome em inglês, efeito] */
 const SP={
+onda:["Onda Trovejante","Thunderwave","Explosão curta de 2d8 trovejante. Quem falha no teste de Constituição é empurrado. Confira onde os alvos vão cair.",null,true],
+nebuloso:["Passo Nebuloso","Misty Step","Use uma ação bônus para se teleportar até 18 m para um espaço livre que você consiga ver.",null,true],
+escaldante:["Raio Ardente","Scorching Ray","Dispare três raios de fogo. Cada raio tem sua própria jogada de ataque e causa 2d6 se acertar.",null,true],
 escudo:["Escudo Arcano","Shield","Reação ao ser atacado: +5 de CA até o seu próximo turno e imunidade a Mísseis Mágicos."],
-sono:["Sono","Sleep","Põe para dormir criaturas que somem até 5d8 de vida, das mais fracas para as mais fortes. Não afeta mortos-vivos nem quem é imune a enfeitiçar. Dano acorda."],
+sono:["Sono","Sleep","No 1º círculo, adormece alvos que somem até 24 PV atuais. Não afeta mortos-vivos. Dano acorda."],
 forca_tumulo:["Força do Túmulo","Strength of the Grave","Quando você seria reduzido a 0 PV, pode ficar com 1 PV em vez disso, uma vez por descanso longo."],
 olhos_escuridao:["Olhos da Escuridão","Eyes of the Dark","Visão no escuro superior; a partir do nível 3 de Feiticeiro, lança Escuridão gastando pontos de feitiçaria."],
 raio_fogo:["Raio de Fogo","Fire Bolt","Truque: 1d10 de fogo à distância. Acende braseiros e incendeia graxa."],
@@ -625,7 +725,7 @@ armadura_arcana:["Armadura Arcana","Mage Armour","Sem armadura, a CA vira 13 + D
 furia:["Fúria","Rage","Ação bônus: resistência a dano contundente, perfurante e cortante, dano extra corpo a corpo e vantagem em testes de Força. Em fúria não se lança magia nem se concentra."],
 defesa_sem_armadura:["Defesa sem Armadura","Unarmoured Defence","Sem armadura, CA = 10 + Destreza + Constituição."],
 ataque_descuidado:["Ataque Descuidado","Reckless Attack","Vantagem nos ataques corpo a corpo no turno; em troca, os inimigos têm vantagem contra você até o seu próximo turno."],
-frenesi:["Frenesi","Frenzy","Berserker: em fúria, pode atacar de novo com ação bônus."],
+frenesi:["Frenesi","Frenzy","Use a ação bônus para entrar em Frenesi. Nos turnos seguintes, pode usá-la para atacar ou arremessar. O ataque extra de Frenesi acumula −1 nas jogadas de ataque até o nível 9."],
 ataque_extra1:["Ataque Extra","Extra Attack","Dois ataques por ação."],
 furia_insensata:["Fúria Insensata","Mindless Rage","Em fúria, não pode ser enfeitiçado nem amedrontado."],
 instinto_selvagem:["Instinto Selvagem","Feral Instinct","Vantagem na iniciativa."],
@@ -661,7 +761,7 @@ pal_cur_massa:["Palavra Curativa em Massa","Mass Healing Word","Ação bônus: c
 revivificar:["Revivificar","Revivify","Traz de volta um aliado morto há pouco. Também existe em pergaminho."],
 protecao_morte:["Proteção contra a Morte","Death Ward","Na primeira vez que o alvo cairia a 0 PV, fica com 1 PV."],
 banquete:["Banquete de Heróis","Heroes' Feast","Ritual antes dos chefes: imunidade a veneno e a medo, vantagem em testes de Sabedoria e vida máxima extra até o próximo descanso longo."],
-calmaria:["Acalmar Emoções","Calm Emotions","Protege quem está na área contra enfeitiçar e amedrontar."],
+calmaria:["Acalmar Emoções","Calm Emotions","Concentração de até 10 turnos. Protege humanoides de encantamento e medo. Também impede a Fúria de quem for afetado."],
 queda_suave:["Queda Suave","Feather Fall","Você e aliados próximos não levam dano de queda."],
 falar_mortos:["Falar com os Mortos","Speak with Dead","Um cadáver responde a perguntas."],
 criar_agua:["Criar Água","Create Water","Apaga fogo e molha a área."],
@@ -734,7 +834,7 @@ const wikiLink=(k,text="Gamestegy")=>`<a class="wiki-link" data-wiki="${k}" href
 function detailTitle(d){return [d.label,...d.items.map(k=>IT[k][0])].join(" · ")}
 
 function chip(t,k,withLink=true){const d=(t==="i"?IT:SP)[k];if(!d)return esc(k);
- return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg><img class="ico" alt="" src="${t==="i"?"itens":"magias"}/${k}.png" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
+ return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg>${t==="s"&&d[4]?"":`<img loading="lazy" class="ico" alt="" src="${t==="i"?"itens":"magias"}/${k}.png" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">`}${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>chip(t,k));
 
 const PARTY=[
@@ -781,7 +881,7 @@ const PARTY=[
  {k:"sh",cls:"Clérigo 12 (Domínio da Trapaça)",role:"Cura, Guardiões Espirituais e controle, logo atrás das duas linhas de frente. Respec no Withers: FOR 8 DES 15 CON 16 INT 8 SAB 17 CAR 8.",
   lv:[[1,"Clérigo 1, Domínio da Trapaça","Truques {s:orientacao}, {s:chama_sagrada} e Taumaturgia; prepare {s:pal_cur}, {s:bencao}, {s:comando} e {s:raio_guiador}"],
   [2,"Clérigo 2","{s:duplicidade}"],
-  [3,"Clérigo 3","Prepare {s:silencio} e {s:imobilizar}; {s:passos} vem do domínio"],
+  [3,"Clérigo 3","Prepare {s:calmaria} para as harpias. Depois, use {s:silencio} e {s:imobilizar}. O domínio concede {s:passos}."],
   [4,"Clérigo 4","Talento {s:conjurador}"],
   [5,"Clérigo 5","Prepare {s:guardioes}, {s:pal_cur_massa} e {s:revivificar}"],
   [6,"Clérigo 6","Manto de Sombras (Canalizar Divindade: fica invisível)"],
@@ -793,7 +893,7 @@ const PARTY=[
   [12,"Clérigo 12","Talento: +2 Sabedoria"]]}
 ];
 const PARTYWHY=[
- "**Agora (praia, nível 2):** você, Lae'zel, Shadowheart e Gale. O Gale tem {s:raio_fogo}, que acende os braseiros da cripta. Recrute também o Astarion e deixe no acampamento como reserva para fechaduras difíceis.",
+ "**Praia, nível 2.** você, Lae'zel, Shadowheart e Gale. O Gale tem {s:raio_fogo}, que acende os braseiros da cripta. Recrute também o Astarion e deixe no acampamento como reserva para fechaduras difíceis.",
  "**Quando a Karlach entrar** (Risen Road, por volta do nível 3), ela fica com o lugar do Gale. A partir daí o grupo é fixo até o fim.",
  "**Por que Karlach e não o Wyll:** os dois lutam corpo a corpo, mas o Wyll é bruxo, com dado de vida d8. A Karlach tem d12, resistência a dano físico em fúria e, no nível 6, imunidade a enfeitiçar e amedrontar.",
  "**Por que não o Gale no grupo fixo:** ele usa quase os mesmos itens que você (Spellsparkler, anéis de dano radiante, Sentinel Shield), e o grupo ficaria com três conjuradores e uma só linha de frente. Ele é a melhor troca para lutas cheias de conjuradores inimigos, porque traz uma segunda {s:contramagica}.",
@@ -833,7 +933,7 @@ const ACTS=[
    "Esqueletos levam dano extra de arma contundente, então a maça da Shadowheart rende mais que espada. {s:sono} não funciona em mortos-vivos; use {s:rajada}."]},
   {id:"a1-8",t:"Withers e o Amulet of Lost Voices",lv:"2",map:"w",p:["Com os esqueletos mortos, entre na câmara aberta e abra o sarcófago do Withers. Se tentar antes de a luta acabar, ele manda cuidar dos mortos primeiro. Converse e ele vai para o seu acampamento.",
    "No baú pesado da mesma câmara está o Amulet of Lost Voices."],items:[["i1-2","lostvoices","sh","Deixe na mochila e equipe quando precisar falar com um morto."]]},
-  {id:"a1-9",t:"Respec no Withers",lv:"2",p:["No acampamento, o Withers refaz um personagem por 100 po: atributos, classe e talentos. Faça a Lae'zel e a Shadowheart como na seção Grupo; a Karlach, quando ela entrar. A partir do nível 3 ele também contrata mercenários, e ressuscita mortos por 200 po.",
+  {id:"a1-9",t:"Respec no Withers",lv:"2",p:["No acampamento, o Withers refaz um personagem por 100 po: atributos, classe e talentos. Ajuste Lae'zel e Shadowheart conforme as fichas do grupo. Gale pode manter as escolhas iniciais. Ajuste Karlach quando ela entrar. A partir do nível 3 ele também contrata mercenários, e ressuscita mortos por 200 po.",
    "Ele só ajuda fora do combate. Dentro da luta, a defesa é um Pergaminho de Revivificar em cada personagem."]}]},
  {t:"Emerald Grove",steps:[
   {id:"a1-10",t:"Portão da Grove: a luta contra os goblins",lv:"2",map:"w",find:"Emerald Grove",p:["Seguindo a estrada você chega ao portão da Emerald Grove durante um ataque goblin. Wyll, Zevlor e os tieflings já estão lutando. Entre pelos lados e derrube primeiro os arqueiros goblins nas pedras.",
@@ -842,7 +942,7 @@ const ACTS=[
   {id:"a1-11",t:"Compras e missões dentro da Grove",lv:"2",map:"w",find:"Dammon",p:["Venda o saque dos goblins. No Hollow, o ferreiro Dammon vende o Safeguard Shield. O Volo, na Grove (Sacred Pool) e depois no acampamento, vende The Whispering Promise; se faltar dinheiro, o Grat do Acampamento Goblin também vende.",
    "Fale com todos para abrir as missões: Zevlor, Kagha, Nettie, Arabella e os tieflings. A Auntie Ethel também está no Hollow, disfarçada de velhinha; não mexa com ela agora."],items:[["i1-3","safeguard","sh","Equipe com a maça dela."],["i1-4","whisper","sh","Toda cura dela vira +1d4 para o aliado."]]},
   {id:"a1-12",t:"Harpias na Secluded Cove",lv:"2–3",map:"w",find:"Secluded Cove",p:["A missão Investigate the Beach começa sozinha quando você chega à Secluded Cove, a praia no nordeste da Grove: harpias atraem o menino Mirkon com um canto.",
-   "O canto faz personagens perderem turnos (teste de Sabedoria). {s:calmaria} protege quem está na área, {s:silencio} corta o canto e {s:bencao} ajuda nos testes. Empurre ou arremesse o Mirkon para longe da água e derrube com ataques à distância a harpia que está cantando: quando ela perde a concentração, outra precisa assumir.",
+   "Antes de se aproximar, prefira o nível 3. Com Shadowheart, lance {s:calmaria} no grupo para proteger do canto. Não troque por {s:bencao} ou {s:silencio} durante o efeito, pois as três exigem concentração. Se a luta já começou no nível 2, proteja Mirkon e concentre os {s:misseis} de Gale na harpia que canta.",
    "**Não faça descanso longo** depois de acionar a missão, ou o Mirkon morre. Salvo, ele manda você falar com a Doni, que abre a entrada do esconderijo das crianças (Dragon's Lair), onde está a Mol."]},
   {id:"a1-13",t:"Salvar a Arabella",lv:"2",map:"w",find:"Arabella",p:["No Inner Sanctum, a Kagha está prestes a punir a menina Arabella com uma cobra. Intervenha: Persuasão CD 12 convence a Kagha a soltá-la. Use {s:orientacao} antes do teste."]},
   {id:"a1-14",t:"Mol: aceitar Steal the Sacred Idol",lv:"2",map:"w",find:"Mol",p:["No Dragon's Lair, fale com a Mol e aceite roubar o ídolo de Silvanus do Inner Sanctum. Aceite agora, antes de decidir o destino da Grove; depois ela não oferece mais.",
@@ -850,7 +950,8 @@ const ACTS=[
   {id:"a1-15",t:"Investigate Kagha: o bilhete no baú",lv:"2–3",map:"w",find:"Kagha",p:["Na área dos druidas há um baú com um bilhete rasgado que liga a Kagha aos Druidas das Sombras. Abra escondido ou no modo turno para ninguém ver (Prestidigitação CD 10). O bilhete aponta para o resto da carta, no Putrid Bog."]}]},
  {t:"Risen Road e Waukeen's Rest",steps:[
   {id:"a1-16",t:"Anders, Karlach e a troca no grupo",lv:"3",map:"w",find:"Karlach",p:["No posto de pedágio da Risen Road, o Anders e os Paladinos de Tyr pedem que você cace a tiefling Karlach (Hunt the Devil). Ouça e vá embora sem lutar.",
-   "A Karlach está do outro lado do riacho, a leste do posto. Converse, ouça a versão dela e diga que vai ajudar: ela entra no grupo. Troque o Gale por ela e faça o respec no Withers.",
+   "Atravesse o riacho a sudeste do posto. Ouça Karlach e ofereça ajuda. Antes de enviar Gale ao acampamento, recupere o escudo e os consumíveis emprestados.",
+   "**Karlach no nível 3.** Mantenha Bárbaro e escolha Berserker. Use uma arma de duas mãos e evite armadura pesada. Ative {s:frenesi} no primeiro turno. Se sobrar ouro, ajuste os atributos com Withers.",
    "A luta contra os paladinos fica para o nível 4 ou 5 (passo mais adiante)."],roster:{in:["vc","ka","lz","sh"],out:["ga"],note:"grupo fixo até o fim"}},
   {id:"a1-17",t:"Waukeen's Rest: o incêndio",lv:"3",map:"w",find:"Waukeen's Rest",p:["Na estalagem Waukeen's Rest o prédio está pegando fogo, com gente presa, e a missão tem tempo. Abra a porta emperrada com Força CD 10, tire o Benryn de baixo dos escombros (Força CD 10) e chegue até a Conselheira Florrick antes que o fogo a mate. Apague o fogo no caminho com {s:criar_agua} ou barris de água.",
    "Salva, a Florrick oferece uma recompensa: escolha o Spellsparkler."],items:[["i1-5","spellsparkler","vc","Equipe na mão principal, com escudo na outra."]]}]},
@@ -1020,7 +1121,6 @@ const ACTS=[
 const SLOTS=["Arma","Cabeça","Capa","Armadura","Luvas","Botas","Amuleto","Anéis"];
 const OWN=["vc","ka","lz","sh"];
 
-document.getElementById("party").innerHTML=PARTY.map(p=>`<article class="pc" style="--c:var(--${p.k})"><h3>${esc(P[p.k])}</h3><p class="cls">${esc(p.cls)}</p><p class="role">${esc(p.role)}</p><ol>${p.lv.map(l=>`<li><b>Nv ${l[0]}</b><span class="cl">${esc(l[1])}</span><span>${fmt(l[2])}</span></li>`).join("")}</ol>${p.note?`<p class="nt">${fmt(p.note)}</p>`:""}</article>`).join("");
 document.getElementById("partywhy").innerHTML=PARTYWHY.map(x=>`<li>${fmt(x)}</li>`).join("");
 
 const ck=(id)=>`<input type="checkbox" class="ck" id="c-${id}" data-k="${id}">`;
@@ -1030,11 +1130,11 @@ function stepHtml(s,n,point,locations=[]){
  const its=s.items||[];
  const links=locations.filter(p=>p.step===s.id&&!p.items.length);
  const locateList=links.length?`<div class="locate-list">${links.map(d=>`<button type="button" data-place="${d.id}">${esc(d.label)}</button>`).join("")}</div>`:"";
- return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}Ver no mapa</button>${point[3]||s.find?`<span>${esc(point[3]||s.find)}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(s.find)}</p>`:""}${locateList}${s.p.map(x=>`<p>${fmt(x)}</p>`).join("")}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
+ return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img loading="lazy" src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}Ver no mapa</button>${point[3]||s.find?`<span>${esc(point[3]||s.find)}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(s.find)}</p>`:""}${locateList}${buildStepLink(s.id)}${s.p.map(x=>`<p>${fmt(x)}</p>`).join("")}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
 function openStep(id){const art=document.getElementById("p-"+id);if(!art)return;if(document.body.dataset.w)document.querySelector("#who button").click();if(art.querySelector(":scope>input").checked && hideBox.checked)hideBox.click();const d=art.querySelector("details");d.open=true;const box=art.getBoundingClientRect();if(box.top<110||box.bottom>innerHeight-60)art.scrollIntoView({block:"start"});art.classList.add("flash");setTimeout(()=>art.classList.remove("flash"),1200)}
 const gearHtml=g=>`<table class="stack gear"><thead><tr><th>Espaço</th>${OWN.map(k=>`<th>${esc(P[k])}</th>`).join("")}</tr></thead><tbody>${g.map((r,i)=>`<tr><td>${SLOTS[i]}</td>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 function actHtml(a){let n=0;const num={};{let k=0;a.parts.forEach(pt=>pt.steps.forEach(s=>num[s.id]=++k))}
- return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${esc(a.t)}</h2><span class="tally" data-t="${a.id}"></span><a href="#${a.id}-eq">Equipamento do ${esc(a.t)}</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><h3>Equipamento do ${esc(a.t)}</h3><p class="goal">O que cada um veste no fim do ato; em “antes”, o que usa até lá.</p>${invHtml(a)}<ul class="why">${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div><details class="boss"><summary><h3>Chefes do ${esc(a.t)} no Honra</h3></summary><table class="stack"><thead><tr><th>Chefe</th><th>Ação Lendária</th><th>Como neutralizar</th></tr></thead><tbody>${a.boss.map(b=>`<tr>${b.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></details></section>`}
+ return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${esc(a.t)}</h2><span class="tally" data-t="${a.id}"></span>${a.id==="ato-1"?buildShortcut("ga","Grupo inicial"):""}<a href="#${a.id}-eq">Equipamento do ${esc(a.t)}</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><h3>Equipamento do ${esc(a.t)}</h3><p class="goal">O que cada um veste no fim do ato; em “antes”, o que usa até lá.</p>${invHtml(a)}<ul class="why">${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div><details class="boss"><summary><h3>Chefes do ${esc(a.t)} no Honra</h3></summary><table class="stack"><thead><tr><th>Chefe</th><th>Ação Lendária</th><th>Como neutralizar</th></tr></thead><tbody>${a.boss.map(b=>`<tr>${b.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></details></section>`}
 
 const SLOTICON=["sword","helm","cloak","armor","gloves","boots","amulet","ring"];
 const AVC={vc:"var(--vc)",ka:"var(--ka)",lz:"var(--lz)",sh:"var(--sh)",ga:"#7fa7d9"};
@@ -1042,6 +1142,130 @@ const NAMES={...P,ga:"Gale"};
 const av=k=>`<span class="av" style="background:${AVC[k]}">${NAMES[k][0]}</span>`;
 function invHtml(a){return `<div class="inv">${OWN.map((k,ci)=>`<article class="doll" style="--c:var(--${k})"><h4>${av(k)}${esc(P[k])}</h4><div class="slots">${a.gear.map((r,si)=>{const parts=r[ci].split(" → ");const now=parts[parts.length-1],bf=parts.slice(0,-1).filter(x=>x.trim()!=="—");const empty=now.trim()==="—";
  return `<div class="slot${empty?" empty":""}${si===0||si===7?" wide":""}"><span class="sl"><svg aria-hidden="true"><use href="#ic-${SLOTICON[si]}"/></svg>${SLOTS[si]}</span><span class="now">${empty?"vazio":fmt(now)}</span>${bf.length?`<span class="bf">antes: ${bf.map(fmt).join(", depois ")}</span>`:""}</div>`}).join("")}</div></article>`).join("")}</div>`}
+// No início, mantenha o mago padrão. O passo da troca é independente do nível.
+const initialBuilds=[
+ {k:"ga",cls:"Mago da Evocação",tag:"Mago",role:"Ataque à distância e controle. Mantenha a classe e os atributos originais para economizar 100 po no Withers.",
+  equipment:"Use a túnica e o cajado iniciais. Equipe um escudo comum na outra mão. Evite peças classificadas como armadura.",
+  lv:[
+   [1,"Grimório inicial","Prepare {s:armadura_arcana}, {s:misseis}, {s:graxa} e {s:onda}. Após cada descanso longo, lance Armadura Arcana e mantenha a magia preparada."],
+   [2,"Escola de Evocação","Aprenda {s:escudo} e {s:queda_suave}. Prepare Escudo Arcano como quinta magia. Após lançar Armadura Arcana, use Recuperação Arcana fora de combate para repor o espaço gasto."],
+   [3,"Magias de 2º círculo","Aprenda e prepare {s:nebuloso} e {s:escaldante}. Tire Onda Trovejante da lista. Use o teleporte para sair do corpo a corpo e os raios para focar um alvo."]],
+  note:"Na cripta, acenda os braseiros com {s:raio_fogo}. Nas harpias, concentre os {s:misseis} na que estiver cantando."},
+ {k:"vc",cls:"Feiticeiro 1 / Bruxo 2",tag:"Feiticeiro",role:"Cuide dos diálogos e ataque de longe. Comece como Feiticeiro de Magia das Trevas. FOR 8 DES 14 CON 16 INT 8 SAB 10 CAR 17.",
+  equipment:"No nível 2, equipe armadura média e escudo. Se só tiver um escudo sobrando, priorize quem estiver mais exposto.",
+  note:"Guarde {s:sono} para inimigos vivos com pouca vida. Na cripta, use {s:rajada} contra os esqueletos."},
+ {k:"lz",cls:"Guerreira • Mestre de Batalha",tag:"Guerreira",role:"Segure a linha de frente sozinha. Se refizer os atributos com Withers, use FOR 17 DES 16 CON 14 INT 8 SAB 10 CAR 8.",
+  equipment:"Mantenha a armadura githyanki. Use a Everburn Blade se conseguiu desarmar Zhalk. A arma inicial também serve.",
+  note:"Bloqueie portas e passagens. Use {s:surto} para derrubar uma ameaça antes que ela aja."},
+ {k:"sh",cls:"Clériga da Trapaça",tag:"Clériga",role:"Proteja o grupo atrás da Lae'zel. Se refizer os atributos com Withers, use FOR 8 DES 15 CON 16 INT 8 SAB 17 CAR 8.",
+  equipment:"Use maça e escudo. Na Grove, priorize o anel The Whispering Promise e o Safeguard Shield.",
+  note:"Guarde uma ação bônus e um espaço para {s:pal_cur} se um aliado cair. Nas harpias, mantenha {s:calmaria}."}
+].map(p=>p.lv?p:{...p,lv:PARTY.find(b=>b.k===p.k).lv.slice(0,3)});
+const lateBuilds=["ka","vc","lz","sh"].map(k=>PARTY.find(b=>b.k===k));
+const buildDialog=document.getElementById("build-dialog");
+const teamPanel=document.getElementById("party");
+const switchStep="a1-16";
+const buildScenes={
+ ga:{label:"Com Gale",group:initialBuilds,description:"Da praia à Risen Road, Lae'zel segura a frente. Você e Gale atacam de longe, com Shadowheart no suporte."},
+ ka:{label:"Com Karlach",group:lateBuilds,description:"Após recrutar Karlach, deixe Gale no acampamento. Karlach e Lae'zel formam a linha de frente."}
+};
+function buildShortcut(who,label){
+ return `<button type="button" class="build-link" data-build="${who}" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>${esc(label)}</button>`;
+}
+function buildStepLink(id){
+ if(["a1-4","a1-9","a1-12"].includes(id))return buildShortcut("ga","Build com Gale · Nv 1–3");
+ if(id===switchStep)return buildShortcut("ka","Build da Karlach · Berserker");
+ return "";
+}
+function displayBuild(root,stage,key=stage){
+ const {group,description}=buildScenes[stage];
+ const p=group.find(row=>row.k===key)||group[0];
+ const fromGale=stage==="ga";
+ root.dataset.stage=stage;
+ root.dataset.member=p.k;
+ root.innerHTML=`<div class="formation-head">
+    <div role="group" aria-label="Formação do grupo" class="phase-picker">${Object.entries(buildScenes).map(([id,scene])=>`<button type="button" data-phase="${id}" aria-pressed="${id===stage}">${scene.label}</button>`).join("")}</div>
+    <button type="button" data-current-level hidden></button><span>${fromGale?"Níveis 1 a 3":"Níveis 1 a 12"}</span>
+   </div>
+   <p class="team-tactic">${esc(description)}</p>
+   <div class="member-picker" role="group" aria-label="Escolha o personagem">${group.map(m=>`<button type="button" aria-pressed="${p.k===m.k}" data-member-key="${m.k}" style="--c:${AVC[m.k]}">${av(m.k)}<span>${esc(NAMES[m.k])}<small>${esc(m.tag||({vc:"Feiticeiro",ka:"Bárbara",lz:"Guerreira",sh:"Clériga"})[m.k])}</small></span></button>`).join("")}</div>
+   <article class="build-sheet" style="--c:${AVC[p.k]}">
+   <div class="build-description">
+    <h3>${esc(NAMES[p.k])}</h3><strong>${esc(p.cls)}</strong>
+    <p>${esc(p.role)}</p>
+    ${p.equipment?`<h4>Equipamento inicial</h4><p>${esc(p.equipment)}</p>`:""}
+    ${p.note?`<p class="build-advice">${fmt(p.note)}</p>`:""}
+    ${p.k==="ga"?'<a href="https://bg3.wiki/wiki/Evocation_School" rel="noopener noreferrer" target="_blank">Escola de Evocação ↗</a>':""}
+   </div>
+   <ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${fmt(s)}</div></div></li>`).join("")}</ol>
+   </article>
+   ${fromGale?`<div class="handoff"><div><strong>Quando trocar o Gale</strong> Na Risen Road, recupere os itens emprestados ao Gale e mande-o ao acampamento. Recrute Karlach e escolha Berserker no nível 3.</div><button type="button" data-jump-swap>Ver a troca no passo 17 →</button></div>`:""}`;
+ markBuildLevel(root);
+}
+function markBuildLevel(root){
+ const jump=root.querySelector("[data-current-level]");
+ if(!jump)return;
+ jump.hidden=true;
+ for(const row of root.querySelectorAll("[data-level]")){
+  if(row.dataset.level===lvSelect.value){
+   row.setAttribute("aria-current","step");
+   jump.hidden=false;jump.textContent="Ver nível "+lvSelect.value+" ↓";
+  }
+  else row.removeAttribute("aria-current");
+ }
+}
+function openBuild(stage){
+ closeIndex();
+ displayBuild(buildDialog.querySelector(".formation"),stage);
+ if(!buildDialog.open)buildDialog.showModal();
+ buildDialog.scrollTop=0;
+}
+function followBuildLink(){
+ if(location.hash==="#gale")openBuild("ga");
+ else if(location.hash==="#karlach")openBuild("ka");
+}
+window.addEventListener("hashchange",followBuildLink);
+window.addEventListener("DOMContentLoaded",followBuildLink,{once:true});
+function syncFormation(){
+ const current=ticks[switchStep]?"ka":"ga";
+ if(teamPanel.dataset.campaign!==current){
+  teamPanel.dataset.campaign=current;
+  if(!query.value.trim())buildEntries.forEach(link=>link.hidden=link.dataset.build!==current);
+  displayBuild(teamPanel,current);
+ }
+}
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("button");
+ if(!btn)return;
+ if(btn.dataset.build){openBuild(btn.dataset.build);return}
+ const root=btn.closest(".formation");
+ if(!root)return;
+ if(btn.hasAttribute("data-current-level")){
+  const row=root.querySelector('[aria-current="step"]');
+  if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:"center"})}
+  return;
+ }
+ if(btn.hasAttribute("data-jump-swap")){
+  if(buildDialog.open)buildDialog.close();
+  if(eqd.open)eqd.close();
+  openStep(switchStep);return;
+ }
+ const attr=btn.hasAttribute("data-phase")?"data-phase":btn.hasAttribute("data-member-key")?"data-member-key":null;
+ if(!attr)return;
+ const val=btn.getAttribute(attr);
+ displayBuild(root,btn.dataset.phase||root.dataset.stage,btn.dataset.memberKey);
+ root.querySelector(`[${attr}="${val}"]`).focus({preventScroll:true});
+});
+buildDialog.addEventListener("close",()=>{
+ if(buildDialog.open)return;
+ hide();buildDialog.querySelector(".formation").replaceChildren();
+ if(["#gale","#karlach"].includes(location.hash)&&location.protocol.startsWith("http"))
+  history.replaceState(history.state,"",location.pathname+location.search);
+});
+buildDialog.querySelector("button").onclick=()=>buildDialog.close();
+buildDialog.addEventListener("click",e=>{if(e.target===buildDialog)buildDialog.close()});
+
+
 const rosterHtml=r=>`<div class="roster"><span>No grupo agora:</span>${r.in.map(k=>`${av(k)}<span>${esc(NAMES[k])}</span>`).join("")}${r.out?r.out.map(k=>`${av(k)}<span class="out">${esc(NAMES[k])}</span>`).join(""):""}${r.note?`<span>${esc(r.note)}</span>`:""}</div>`;
 
 const W="wilderness";
@@ -1303,11 +1527,15 @@ document.getElementById("acts").innerHTML=SECS.map(s=>`<a class="act" href="#${s
 
 const side=document.getElementById("side");
 side.innerHTML=`<a class="h" href="#grupo">Grupo e builds</a><a class="h" href="#regras">Regras de ouro</a>`+ACTS.map(a=>{let n=0;return `<a class="h" href="#${a.id}">${esc(a.t)}</a>`+a.parts.map(pt=>`<div class="pt">${esc(pt.t)}</div>`+pt.steps.map(s=>`<a class="s${s.warn?" warn":""}" href="#p-${s.id}" data-s="${s.id}"><b>${++n}</b><span>${esc(s.t)}</span></a>`).join("")).join("")+`<a class="s" href="#${a.id}-eq"><b>⚔</b><span>Equipamento do ${esc(a.t)}</span></a>`}).join("");
+const buildEntry=document.createElement("div");
+buildEntry.innerHTML=buildShortcut("ga","Build do Gale") + buildShortcut("ka","Build da Karlach");
+side.firstElementChild.after(...buildEntry.children);
 const idxBtn=document.getElementById("idx");
 idxBtn.addEventListener("click",()=>{const o=document.body.classList.toggle("navopen");idxBtn.setAttribute("aria-expanded",String(o))});
 side.addEventListener("click",e=>{if(e.target.closest("a")&&document.body.classList.contains("navopen")){document.body.classList.remove("navopen");idxBtn.setAttribute("aria-expanded","false")}});
 const resume=document.getElementById("resume");
 const entries=[...side.querySelectorAll("[data-s]")];
+const buildEntries=[...side.querySelectorAll("[data-build]")];
 const normalize=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g,"");
 const searchIndex=new Map();
 for(const a of ACTS)for(const [i,part] of a.parts.entries())for(const step of part.steps){
@@ -1326,6 +1554,12 @@ function filterIndex(){
  let count=0;
  for(const link of side.children){
   if(link.matches(".finder"))continue;
+  if(link.dataset.build){
+   const isGale=link.dataset.build==="ga";
+   link.hidden=!q?link.dataset.build!==(teamPanel.dataset.campaign||"ga"):!normalize(link.textContent+" "+(isGale?"mago evocação grupo inicial":"berserker bárbara")).includes(q);
+   if(!link.hidden&&q)count++;
+   continue;
+  }
   const entry=searchIndex.get(link.dataset.s);
   link.hidden=!!q&&!entry?.text.includes(q);
   if(entry){
@@ -1341,7 +1575,8 @@ function filterIndex(){
  side.scrollTop=0;
 }
 query.addEventListener("input",filterIndex);
-query.addEventListener("keydown",e=>{if(e.key==="Enter")entries.find(l=>!l.hidden)?.click()});
+filterIndex();
+query.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();(query.value.trim()&&buildEntries.find(l=>!l.hidden)||entries.find(l=>!l.hidden))?.click()}});
 function closeIndex(){document.body.classList.remove("navopen");idxBtn.setAttribute("aria-expanded","false")}
 document.getElementById("dismiss").onclick=closeIndex;
 idxBtn.addEventListener("click",()=>{if(document.body.classList.contains("navopen"))query.focus()});
@@ -1367,6 +1602,7 @@ function levelCheck(s){
  const level=Number(lvSelect.value),[low,high=low]=s.lv.split(/[–-]/).map(Number);
  if(!level)return ["","", ""];
  const caution={
+  "a1-12":"Prefira clériga de nível 3 para Acalmar Emoções. Se a missão já começou, evite descansar e proteja Mirkon.",
   "a1-33":"Volte à superfície sem embarcar.",
   "a1-42":"Não use o elevador antes de concluir as pendências do Ato 1.",
   "a2-8":"O resgate em Moonrise pode iniciar uma luta longa. Prepare o grupo antes de abrir as celas.",
@@ -1376,11 +1612,13 @@ function levelCheck(s){
   "s2-1":"Revise as missões pendentes antes de entrar no Shadowfell."
  }[s.id];
  if(level<low)return ["below","Aguarde o nível "+low,"Você está no nível "+level+". O guia recomenda pelo menos o nível "+low+"."+(caution?" "+caution:"")];
+ if(s.id==="a1-12")return ["caution",level<high?"Prefira o nível 3":"Prepare o grupo",caution];
  if(caution)return ["caution","Confira o aviso","Nível suficiente. "+caution];
  if(level<high)return ["caution","Na faixa · prefira "+high,"Você já está na faixa do guia. Para ter mais margem no Honra, prefira o nível "+high+"."];
  return ["ready","Pode seguir","Seu nível atende à recomendação deste passo."];
 }
 function updateLevels(){
+ markBuildLevel(teamPanel);
  const lvl=lvSelect.value;
  for(const s of allSteps){
   const row=document.getElementById("p-"+s.id);
@@ -1414,6 +1652,14 @@ updateLevels();
 
 resume.onclick=()=>openStep(resume.dataset.id);
 function refreshRoute(){
+ const owner=document.body.dataset.w;
+ const filtering=document.body.classList.contains("hide");
+ for(const step of allSteps){
+  const row=document.getElementById("p-"+step.id);
+  const relevant=(step.items||[]).filter(([,,who])=>!owner||owner===who);
+  const pendingItem=relevant.some(([id])=>!ticks[id]);
+  row.hidden=!!(owner&&!relevant.length||filtering&&ticks[step.id]&&!pendingItem);
+ }
  const next=entries.find(a=>!ticks[a.dataset.s]);
  resume.disabled=!next;
  resume.dataset.id=next?.dataset.s||"";
@@ -1421,7 +1667,7 @@ function refreshRoute(){
  resume.title=next?document.querySelector("#p-"+next.dataset.s+" .stt").textContent:"";
  updateNextLevel();
  for(const part of document.querySelectorAll(".part")){
-  const upcoming=[...part.querySelectorAll(".st:has(>input:not(:checked))")].find(st=>!document.body.dataset.w||st.querySelector('.it[data-o="'+document.body.dataset.w+'"]'));
+  const upcoming=part.querySelector(".st:not([hidden]):has(>input:not(:checked))");
   part.querySelectorAll(".upcoming").forEach(e=>e.classList.remove("upcoming"));
   upcoming?.classList.add("upcoming");
   for(const pin of part.querySelectorAll(".pin")){
@@ -1452,7 +1698,7 @@ let lastPageScroll=-Infinity;
 window.addEventListener("scroll",()=>lastPageScroll=performance.now(),{passive:true});
 const nearby=new IntersectionObserver(changes=>{
  for(const item of changes)mapObservers.get(item.target)?.(item.isIntersecting);
-},{rootMargin:"650px 0px"});
+},{rootMargin:"135px 0px"});
 function getMap(source){
  if(!source.request){
   const img=new Image();
@@ -1485,7 +1731,7 @@ function setupViewer(fig){
   const face=document.createElement("span");
   if(data.items.length){
    const icon=document.createElement("img");
-   icon.src="itens/"+data.items[0]+".png";icon.alt="";icon.draggable=false;
+   icon.loading="lazy";icon.src="itens/"+data.items[0]+".png";icon.alt="";icon.draggable=false;
    face.append(icon);
    if(data.items.length>1)face.dataset.n=pin.dataset.count=data.items.length;
   }else if(data.type==="friend"){
@@ -1837,7 +2083,7 @@ document.querySelectorAll(".vw").forEach(setupViewer);
 
 /* equipamento em gaveta: abre por cima, sem sair do lugar */
 const eqd=document.getElementById("eqd");
-function openEq(id){const box=document.getElementById(id);if(!box)return;document.getElementById("eqt").textContent=box.querySelector("h3").textContent;const b=document.getElementById("eqb");b.innerHTML=box.innerHTML;eqd.showModal()}
+function openEq(id){const box=document.getElementById(id);if(!box)return;document.getElementById("eqt").textContent=box.querySelector("h3").textContent;const b=document.getElementById("eqb");b.innerHTML=(id==="ato-1-eq"?buildShortcut("ga","Equipamento e build com Gale"):"")+box.innerHTML;eqd.showModal();eqd.scrollTop=0}
 document.addEventListener("click",e=>{const a=e.target.closest('a[href$="-eq"]');if(a){e.preventDefault();openEq(a.getAttribute("href").slice(1));if(document.body.classList.contains("navopen"))document.body.classList.remove("navopen")}});
 document.getElementById("eqx").addEventListener("click",()=>eqd.close());
 eqd.addEventListener("click",e=>{if(e.target===eqd)eqd.close()});
@@ -1845,7 +2091,7 @@ document.getElementById("eqfab").addEventListener("click",()=>{const acts=[...do
 /* pop-ups */
 const tip=document.getElementById("tip");let cur=null,shownAt=0;
 function show(b){const t=b.dataset.t,d=(t==="i"?IT:SP)[b.dataset.tip];if(!d)return;
- (eqd.open?eqd:document.body).append(tip);tip.innerHTML=t==="i"?`${window.ICOK?.has(b.dataset.tip)?`<img class="big" src="itens/${b.dataset.tip}.png" alt="">`:""}<b>${esc(d[0])}</b><small>${esc(d[1])}</small><p>${esc(d[2])}</p><p class="w"><span>Onde:</span> ${esc(d[3])}</p>`:`<b>${esc(d[0])}</b><small>Em inglês: ${esc(d[1])}</small><p>${esc(d[2])}</p>`;
+ (b.closest("dialog")||document.body).append(tip);tip.innerHTML=t==="i"?`${window.ICOK?.has(b.dataset.tip)?`<img class="big" src="itens/${b.dataset.tip}.png" alt="">`:""}<b>${esc(d[0])}</b><small>${esc(d[1])}</small><p>${esc(d[2])}</p><p class="w"><span>Onde:</span> ${esc(d[3])}</p>`:`<b>${esc(d[0])}</b><small>Em inglês: ${esc(d[1])}</small><p>${esc(d[2])}</p>`;
  if(cur&&cur!==b)cur.setAttribute("aria-expanded","false");
  tip.hidden=false;const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
  const x=Math.min(Math.max(8,r.left),innerWidth-w-8);let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
@@ -1860,14 +2106,15 @@ document.addEventListener("click",e=>{const b=e.target.closest(".tt");
  if(!tip.contains(e.target))hide()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
 addEventListener("scroll",()=>{if(cur)hide()},{passive:true});
+for(const modal of [eqd,buildDialog])modal.addEventListener("scroll",hide,{passive:true});
 
 /* progresso */
 let ticks={};const KEY="bg3-honra-checklist";
 try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const fill=document.getElementById("fill");
 function render(){
- refreshRoute();
  document.querySelectorAll("input[data-k]").forEach(c=>{c.checked=!!ticks[c.dataset.k]});
+ syncFormation();refreshRoute();
  side.querySelectorAll("[data-s]").forEach(l=>l.classList.toggle("done",!!ticks[l.dataset.s]));
  let done=0;
  SECS.forEach(s=>{const d=s.ids.filter(i=>ticks[i]).length;done+=d;
@@ -1889,7 +2136,7 @@ async function save(){saveLocal();if(!doc||!ready)return;if(busy){pend=true;retu
 document.getElementById("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
  if(e.target.checked)ticks[k]=true;else delete ticks[k];render();save()});
 const hideBox=document.getElementById("hide");
-hideBox.addEventListener("change",()=>document.body.classList.toggle("hide",hideBox.checked));
+hideBox.addEventListener("change",()=>{document.body.classList.toggle("hide",hideBox.checked);refreshRoute()});
 document.getElementById("who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  document.querySelectorAll("#who button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
  if(b.dataset.w)document.body.dataset.w=b.dataset.w;else delete document.body.dataset.w;
