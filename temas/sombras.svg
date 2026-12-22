@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 160">
+ <defs>
+  <radialGradient id="halo"><stop stop-color="#e9ecff"/><stop offset="1" stop-color="#9580ea" stop-opacity="0"/></radialGradient>
+  <path id="tree" d="M0 160l10-79-25-31-30-11 29 6-7-26 14 29 20 21 7-31L8 6l15 31-6 48 30-33 1-22 4 18 31-14-30 21-23 29 36-3 23-19-21 24-41 5-10 14 4 55Z"/>
+  <g id="spire"><path d="M-12 110V41l-6-4 6-1L0 0l11 36 7 1-6 4v69Z"/><path stroke="#a48bdd" stroke-width="3" d="M0 46v12"/></g>
+ </defs>
+ <circle cx="650" cy="65" r="114" fill="url(#halo)"/><circle cx="650" cy="65" r="46" fill="#dfebff"/>
+ <path fill="#7967ac" opacity=".7" d="M359 89 687 78 561 94 832 85 540 114ZM572 49 789 37 645 54Z"/>
+ <path fill="#453963" d="M0 61 90 119 295 88 433 128 605 99 714 108 844 58 1000 97V160H0Z"/>
+ <g fill="#201c37"><use href="#spire" x="692" y="17"/><use href="#spire" x="727" y="49"/><use href="#spire" x="668" y="66"/><path d="M0 112Q174 84 371 145L607 122 675 90 719 72 801 119 1000 77V160H0Z"/></g>
+ <g fill="#100e20"><use href="#tree" x="55"/><use href="#tree" transform="translate(432 60) scale(-.7 .7)"/><use href="#tree" transform="translate(850 36) scale(-.86 .86)"/><use href="#tree" transform="translate(1000 -54) scale(-1.5 1.5)"/><path d="M0 116 240 145 512 157 787 136 1000 110V160H0Z"/></g>
+ <path stroke="#d5ceff" stroke-width="2" stroke-dasharray="2 43 2 91 2 6" d="M20 37h500M318 12h660M36 63h520"/>
+</svg>

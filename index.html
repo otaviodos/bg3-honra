@@ -834,9 +834,6 @@ body.hide .st:has(>input:checked) .stt:after{content:" · item pendente";color:v
 <dialog id="map-dialog" aria-label="Mapa ampliado"></dialog>
 <dialog id="eqd" aria-labelledby="eqt"><div class="eqh"><h3 id="eqt"></h3><button type="button" class="btn" id="eqx">Fechar</button></div><div class="eqb" id="eqb"></div></dialog>
 <style>
-body,[data-region="ato-1"],#ato-1{--accent:#96e1ba;--land:#193c30;--metal:#eac185;--sky:#234835}
-[data-region="ato-2"],#ato-2{--accent:#cfbcff;--land:#302945;--metal:#dcd5ff;--sky:#433565}
-[data-region="ato-3"],#ato-3{--accent:#ffad95;--land:#46282a;--metal:#ffc68c;--sky:#6b3530}
 .hero{background:radial-gradient(ellipse at 14% 0,var(--sky),transparent 70%),#12151a;border-color:var(--metal)}
 .hero .die{width:100%;filter:drop-shadow(0 3px 9px #0009)}
 .hero .die .num b{font:700 18px Georgia;background:#101418f5;color:#fff6dc;border:1px solid var(--metal);border-radius:50%;display:grid;place-items:center;width:56px;height:56px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
@@ -908,6 +905,59 @@ body.hide .st.review .it:has(input:checked){display:flex}
 }
 @media(max-width:355px){.tools #resume{font-size:11px}#dock button:not(#eqfab),#dock #eqfab{font-size:11px}.tools .tg{font-size:12px}.hero .wrap{padding:10px}}
 @media(max-height:550px){#map-dialog .destinations{max-height:23dvh}}
+/* A paleta acompanha o ato em leitura, inclusive nos diálogos. */
+body,[data-region="ato-1"]{
+ --vista:url("temas/ermos.svg");--bg:#091914;--deep:#0b211c;--panel:#122d25;--land:#204637;--sky:#30684c;
+ --accent:#9be7be;--metal:#ffd391;--ink:#f2f5e6;--dim:#bdcebf;--line:#406451
+}
+[data-region="ato-2"]{
+ --vista:url("temas/sombras.svg");--bg:#100e20;--deep:#19152e;--panel:#241e3b;--land:#3b305a;--sky:#554184;
+ --accent:#d4baff;--metal:#c4dbff;--ink:#f6f2ff;--dim:#cac3e5;--line:#564970
+}
+[data-region="ato-3"]{
+ --vista:url("temas/cidade.svg");--bg:#1c0e11;--deep:#291419;--panel:#371f22;--land:#59292b;--sky:#883e36;
+ --accent:#ffb09d;--metal:#ffd094;--ink:#fff1df;--dim:#e0c3b6;--line:#744440
+}
+body,#map-dialog{
+ --mint:var(--accent);--gold:var(--metal);--rim:color-mix(in srgb,var(--metal) 45%,var(--line));
+ --wash:linear-gradient(105deg,var(--panel),var(--deep));color:var(--ink);background:var(--bg)
+}
+body{isolation:isolate;scrollbar-color:var(--sky) var(--deep)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(var(--bg) 15%,transparent 100%),var(--vista) center bottom / auto 45vh no-repeat,radial-gradient(ellipse at 65% 100%,var(--sky),var(--bg) 80%);opacity:.27}
+.hero{background:linear-gradient(100deg,var(--deep) 10%,transparent 58%,var(--deep) 77%),var(--vista) center bottom/cover,var(--sky)}
+.hero .wrap{text-shadow:0 1px 4px #000}
+.hero .die .num b,#player-level,.tools .btn,.tools .who button,.bar,.phase-picker,.level-tag{background:var(--bg);border-color:var(--line)}
+.hero .die .num b{border-color:var(--metal);color:var(--ink)}
+.tools,#dock{background:linear-gradient(115deg,var(--deep),var(--land));border-color:var(--rim)}
+.tools .who button[aria-pressed=true],#side a.s.on,#side a.s:hover,.st summary:hover,.vw button:hover:not(:disabled){color:var(--accent);background:var(--land);border-color:var(--accent)}
+#side,#side .finder{background-color:var(--deep);scrollbar-color:var(--sky) var(--deep)}
+#side{border-color:var(--line);background-image:linear-gradient(var(--deep) 55%,color-mix(in srgb,var(--deep) 80%,transparent)),var(--vista);background-size:cover,auto 22%;background-position:center,70% bottom;background-repeat:no-repeat}
+#side #query,.gear-where select,.prep-content select,.map-top select,.walk-bar select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.actsec>header{background:linear-gradient(90deg,var(--deep) 15%,transparent 62%,var(--deep) 90%),var(--vista) center bottom/cover,var(--sky);border-color:var(--rim);text-shadow:0 2px 4px #000}
+.actsec>header a,.actsec .tally{color:var(--ink)}
+.actsec .st,.notice,.grp,.boss,.doll,.build-sheet,.claim,.prep-book,.build-choice.feat,.vw,.vw .map-log,.vw figcaption,.vw .walk-note,.vw .walk-bar,.vw .poi-card,.vw .ptip,.vw .map-status{background:var(--deep);border-color:var(--line)}
+.actsec .st:has(details[open]),.actsec .st:hover{background:var(--panel);border-color:var(--rim)}
+.actsec .st.upcoming,.build-levels li[aria-current],.claim:has(:checked){background:linear-gradient(110deg,var(--land),var(--deep));border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.st .sn{background:var(--bg);color:var(--metal);box-shadow:inset 0 0 0 1px var(--rim)}
+.st.upcoming .sn{color:#101519;background:var(--accent);box-shadow:none}
+.st>input.ck:not(:checked){background:var(--bg);border-color:var(--dim)}
+.st .stt,.st .sb,.vw .poi-card,.vw button,.grp,.notice,.boss{color:var(--ink)}
+.st .sb .map-link button,.eq-per-step,.build-link,.eqbtn,.btn,.walk-open,.vw .map-tools,.vw .map-top,.tt,.formation .tt{background:var(--wash);border-color:var(--line)}
+.st .sb .map-link button,.eq-per-step,.build-link,.eqbtn,.btn,.walk-open,.vw .walk-symbol{color:var(--metal)}
+.st .sb button:hover,.eqbtn:hover,.build-link:hover,.btn:hover,.item-tools button:hover,.locate-list button:hover{background:var(--land);border-color:var(--accent)}
+.tt.ti{border-color:color-mix(in srgb,var(--rarity) 50%,var(--panel))}
+.vw .destinations button,.item-tools button,.locate-list button,.vw .poi-card button{border-color:var(--line)}
+.vw .poi-card [data-quest],.vw .poi-go,.vw .destinations strong{color:var(--accent)}
+dialog,#build-dialog,#eqd,#tip{background:var(--wash);color:var(--ink);border-color:var(--rim)}
+#guide header,#quest header,#build-dialog>header,#eqd .eqh{background:linear-gradient(100deg,var(--deep),var(--land));border-color:var(--rim);color:var(--metal)}
+.build-description{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 9%,var(--panel)),var(--deep))}
+.member-picker button:not([aria-pressed=true]),.current-kit .doll,.current-kit .slot,.build-levels li:not([aria-current]){background-color:var(--deep);border-color:var(--line)}
+@media(max-width:850px){
+ .hero{background:linear-gradient(125deg,var(--deep) 15%,transparent 95%),linear-gradient(0deg,var(--bg) 5%,transparent 75%),var(--vista) 70% bottom/cover,var(--sky)}
+ .actsec>header{background:linear-gradient(90deg,var(--deep),color-mix(in srgb,var(--deep) 75%,transparent) 52%,transparent),var(--vista) 78% bottom/cover,var(--sky)}
+ .actsec>header a,.actsec .tally{background:var(--deep);padding:3px 6px;border-radius:3px}
+}
 </style>
 <style>@media(min-width:851px){#eqfab svg{display:none}}</style><nav id="dock" aria-label="Atalhos da campanha"><button type="button" id="nav-search"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M16 16l5 5M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0"/></svg>Buscar</button>
 <button type="button" id="nav-map"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Mapa</button>
@@ -3635,7 +3685,7 @@ function makeDie(){
  });
  faces.sort((a,b)=>b.reduce((v,p)=>v+p[1],0)-a.reduce((v,p)=>v+p[1],0));
  const svg=document.getElementById("facets");
- svg.innerHTML=faces.map((face,i)=>`<linearGradient id="facet-${i}" x1="0" y1="1" x2="0" y2="0"><stop stop-color="var(--metal)"/><stop stop-color="#343639"/></linearGradient><polygon points="${face.join(" ")}" fill="url(#facet-${i})"/>`).join("");
+ svg.innerHTML=faces.map((face,i)=>`<linearGradient id="facet-${i}" x1="0" y1="1" x2="0" y2="0"><stop stop-color="var(--metal)"/><stop stop-color="var(--land)"/></linearGradient><polygon points="${face.join(" ")}" fill="url(#facet-${i})"/>`).join("");
  return [...svg.querySelectorAll("linearGradient")];
 }
 const facets=makeDie();
@@ -3695,14 +3745,18 @@ const regions=[...document.querySelectorAll(".actsec")];
 let themePending=false;
 function followRegion(){
  themePending=false;
- const current=regions.filter(s=>s.getBoundingClientRect().top<innerHeight*.43).at(-1);
+ const current=regions.filter(s=>s.offsetHeight&&s.getBoundingClientRect().top<innerHeight*.43).at(-1);
  const active=current||document.getElementById("p-"+resume.dataset.id)?.closest(".actsec");
  const region=active?.id||"ato-1";
  if(document.body.dataset.region!==region)document.body.dataset.region=region;
 }
-addEventListener("scroll",()=>{
+function scheduleRegion(){
  if(!themePending){themePending=true;requestAnimationFrame(followRegion)}
-},{passive:true});
+}
+addEventListener("scroll",scheduleRegion,{passive:true});
+addEventListener("resize",scheduleRegion);
+const regionObserver=new ResizeObserver(scheduleRegion);
+regions.forEach(region=>regionObserver.observe(region));
 followRegion();
 document.getElementById("nav-search").onclick=()=>idxBtn.click();
 document.getElementById("nav-team").onclick=()=>openBuild(ticks[switchStep]?"ka":"ga","vc");

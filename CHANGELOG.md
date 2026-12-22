@@ -1,5 +1,10 @@
 # Histórico do guia
 
+## Temas de página inteira
+
+- A rolagem entre atos muda a paleta da página, dos menus e dos diálogos. A troca acompanha também filtros e mudanças no tamanho da tela.
+- Três paisagens em SVG representam os Ermos, as Terras Malsombradas e Baldur’s Gate.
+
 ## Navegação e temas por ato
 
 - Corrigidos o contraste do número do próximo passo e a persistência de Ocultar feitos após recarregar.

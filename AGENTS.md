@@ -2,7 +2,7 @@
 
 ## Trabalhar neste repositório
 
-- O site público em https://otaviodos.github.io/bg3-honra/ usa a raiz de main. Alterações nessa branch publicam no GitHub Pages. Para revisão, use uma branch e confira o diff antes de integrar.
+- O site público em https://otaviodos.github.io/bg3-honra/ usa a raiz de main. Alterações nessa branch publicam no GitHub Pages. Por preferência do responsável, confira o diff, teste e envie os commits diretamente para main, sem PR, salvo instrução em contrário.
 - O aplicativo está em index.html com HTML, CSS e JS. Funciona direto no navegador e por GitHub Pages. Preserve os caminhos relativos, a capitalização dos arquivos e o funcionamento sem servidor de aplicação.
 - Responda e escreva em português do Brasil. Priorize consultas rápidas durante o jogo, inclusive em telas de 320–390 px. Prefira poucas ações, alto contraste e controles de toque e teclado. Respeite a preferência por movimento reduzido.
 - Rode node checks/validar.cjs na raiz. Consulte README.md para os testes de navegador. Arquivos locais, credenciais, capturas, saves e arquivos da instalação do jogo ficam fora do repositório.
@@ -25,7 +25,7 @@
 - Mantenha a chave bg3-honra-level e as chaves anteriores. Antes de mudar o equipamento, teste o passo a1-16 tanto pendente quanto concluído. Itens de missão ilustrados por ART não são aquisições do inventário.
 - Leia checks/fontes.txt para acrescentar um termo. Confira o arquivo original na página da wiki e o resultado local. Não aprove capturas de tela nem ícones genéricos. O conjunto SKIP em checks/imagens.py exclui permanentemente os dez PNGs resolvidos da auditoria complementar. Não substitua arquivos corretos.
 - O catálogo ART é gerado. Edite as fontes e execute python checks/imagens.py. Mantenha descrições verificadas em extraInfo. Preserve o fundo transparente, a proporção, a identificação por cor e as iniciais de contingência. O protagonista não tem rosto fixo.
-- Além da validação e dos dois testes de interface, execute node checks/visual.cjs. Revise as capturas em checks/output, fora do Git. Registre as alterações no CHANGELOG.md e use uma branch de revisão para integrar em main.
+- Além da validação e dos dois testes de interface, execute node checks/visual.cjs. Revise as capturas em checks/output, fora do Git. Registre as alterações no CHANGELOG.md e confira a publicação no GitHub Pages após o envio.
 - Para missões de equipamento, registre início, requisitos, acesso, testes e consequências, retorno ao NPC e confirmação da compra ou recompensa. Diferencie vendedor, intermediário e doador. Mantenha o ID da caixa original quando a obtenção ocorrer mais tarde. Ao reorganizar instruções, confira os índices de itemRoutes, usados em Como conseguir, e atualize checks/visual.cjs.
 - Preserve a preferência bg3-honra-hide-done (1 ou 0) independentemente da campanha. Abrir um passo oculto para consulta deve manter a preferência. Teste o contraste dos números sobre o fundo ativo de cada ato e os atalhos da barra móvel.
 - Use mapGoals para explicar o andar e o acesso de destinos cujo interior compartilha um ponto no mapa. Evite coordenadas projetadas sem referência. O índice de destinos deve usar os mesmos dados que os marcadores e o roteiro.

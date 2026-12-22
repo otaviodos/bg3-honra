@@ -38,4 +38,4 @@ Após os testes principais, execute `node checks/visual.cjs` para gerar capturas
 
 ## Publicação
 
-Integre a branch revisada em main após os testes. O GitHub Pages serve a raiz. Verifique o conteúdo publicado com `node checks/test-walk.cjs https://otaviodos.github.io/bg3-honra/` e `node checks/test-equip.cjs https://otaviodos.github.io/bg3-honra/` depois que o deploy terminar.
+Confira o diff e envie os commits diretamente para `main` após os testes. O GitHub Pages serve a raiz. Verifique o conteúdo publicado com `node checks/test-walk.cjs https://otaviodos.github.io/bg3-honra/` e `node checks/test-equip.cjs https://otaviodos.github.io/bg3-honra/` depois que o deploy terminar.

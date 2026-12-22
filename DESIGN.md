@@ -36,11 +36,11 @@ Até 850 px, o índice vira menu e os filtros ganham uma linha. Até 450 px, man
 
 | Região | Emblema | Destaque | Fundo ativo | Metal |
 |---|---|---|---|---|
-| Os Ermos | Pinheiro | #96e1ba | #193c30 | #eac185 |
-| Terras Malsombradas | Lua | #cfbcff | #302945 | #dcd5ff |
-| Baldur’s Gate | Muralha | #ffad95 | #46282a | #ffc68c |
+| Os Ermos | Pinheiro | #9be7be | #204637 | #ffd391 |
+| Terras Malsombradas | Lua | #d4baff | #3b305a | #c4dbff |
+| Baldur’s Gate | Muralha | #ffb09d | #59292b | #ffd094 |
 
-Cada seção usa as cores do próprio ato. A barra acompanha a leitura. O cabeçalho usa o ato do próximo passo quando a rota ainda não entrou no campo de leitura. Mantenha o texto do número ativo em #101519 sobre o destaque. Não aplique a cor do tema aos retratos ou às raridades.
+O ato visível define a paleta de toda a página via `body[data-region]`, incluindo índice, controles, painéis, mapas e diálogos. As paisagens locais em `temas/` decoram o fundo e as faixas dos atos. Preserve as cores de alerta e a arte original dos mapas. O cabeçalho usa o ato do próximo passo quando a rota ainda não entrou no campo de leitura. Mantenha o texto do número ativo em #101519 sobre o destaque. Não aplique a cor do tema aos retratos ou às raridades.
 
 O dado representa as marcações de toda a campanha. Cada um dos 20 triângulos corresponde a 5% e a face em curso mostra a fração já concluída. A porcentagem tem fundo escuro independente da cor do preenchimento.
 

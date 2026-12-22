@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 160">
+ <defs>
+  <g id="tower"><path d="M-17 117V42l-5-9h6L0 2l16 31h6l-5 9v75Z"/><path stroke="#feb46c" stroke-width="3" d="M-7 52v9M6 52v9M0 75v9"/></g>
+  <g id="roofs"><path d="M0 60V27L22 5l20 22V14L58 0l16 14v20l26-21 24 21V60Z"/><path stroke="#ffba70" stroke-width="3" d="M13 32v6m14-6v6m32-17v5m42 7v7"/></g>
+ </defs>
+ <circle cx="662" cy="92" r="58" fill="#ffbe71"/>
+ <g fill="#773e3a"><use href="#tower" x="618" y="44"/><use href="#tower" x="573" y="58"/><path d="M0 150 180 86 362 126 560 98 734 90 960 47 1000 82V160H0Z"/></g>
+ <g fill="#48242a"><use href="#tower" x="733" y="12"/><use href="#tower" x="795" y="24"/><use href="#tower" x="688" y="54"/><path d="M733 24V1l39 6-39 5M0 135H392V98h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h182V78h100v40h200v42H0Z"/></g>
+ <g fill="#23151c"><use href="#tower" x="901" y="9"/><use href="#tower" x="967" y="30"/><use href="#tower" x="112" y="15"/><use href="#roofs" x="0" y="89"/><use href="#roofs" x="123" y="100"/><use href="#roofs" x="392" y="108"/><use href="#roofs" x="518" y="116"/><use href="#roofs" x="705" y="104"/><use href="#roofs" x="821" y="80"/><use href="#roofs" x="942" y="94"/><path d="M0 131 396 148 668 143 1000 118V160H0Z"/></g>
+</svg>
