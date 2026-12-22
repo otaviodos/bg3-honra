@@ -85,7 +85,7 @@ a{color:var(--gold)}
       <div class="eyebrow">Baldur’s Gate 3</div><h1>Guia do Modo Honra</h1>
       <span id="cnt"></span></div><div>
       <nav class="acts" id="acts"></nav>
-      <div class="sync" id="sync">Carregando seu progresso…</div>
+      <button id="guide-open" aria-haspopup="dialog" onclick="document.getElementById('guide').showModal()">Regras do guia</button><div class="sync" id="sync">Carregando seu progresso…</div>
     </div>
   </div>
 </header>
@@ -449,7 +449,84 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end}
   <p>Fontes: efeitos e locais dos itens na <a href="https://bg3.wiki/">bg3.wiki</a>; build da Lae'zel e descrições de alguns itens da <a href="https://gamestegy.com/bg3/builds/companion">Gamestegy</a>; ordem da rota do guia "First Honor Mode made easy" (r/BaldursGate3); mapas no <a href="https://mapgenie.io/baldurs-gate-3">Map Genie</a>. Nomes de magias em português pela tradução oficial de D&amp;D; o pop-up mostra o nome em inglês para conferir. Nomes de itens ficam em inglês.</p>
 </footer>
 
-<div id="tip" role="tooltip" hidden></div>
+<style>
+:root{--bg:#111318;--panel:#202126;--line:#504638;--gold:#eac185;--dim:#ccc2b1}
+.hero{background:radial-gradient(ellipse at 14% 0,#61392e88,transparent 58%),linear-gradient(112deg,#221b1c,#13171e);border-bottom:1px solid #956d41}
+.hero h1,.sec h2{color:#f9e8c8;letter-spacing:-.025em;text-shadow:0 2px 6px #0008}
+.hero .die{filter:drop-shadow(0 0 14px #db934132)}
+.hero .sync{display:inline;font-size:13px}
+#guide-open{background:none;border:0;padding:6px 0;margin-right:12px;color:var(--gold);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.guide-index{border:none;background:none;color:var(--dim);padding:8px 5px;font-size:15px}
+.guide-index:hover{color:var(--gold)}
+#guide-open:before{content:"✧";margin-right:7px;color:var(--gold)}
+#guide{width:min(94vw,640px);padding:0;color:var(--ink)}
+#guide header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#19191c;padding:12px 20px;border-bottom:1px solid var(--line)}
+#guide ul{padding:0 24px 0 40px}
+#guide li{margin:12px 0}
+#guide li::marker{color:var(--gold)}
+dialog,#tip{background:linear-gradient(130deg,#24232a,#14161b);border:1px solid #99784e;box-shadow:0 15px 54px #000b}
+dialog::backdrop{background:#040509c9}
+:focus-visible{outline:3px solid #ffdc99;outline-offset:3px}
+.st summary:hover,.grp:hover{background:#d7b47008}
+.st .sn{color:var(--gold);font-variant-numeric:tabular-nums}
+.step-how li::marker{color:var(--gold)}
+.step-how p{line-height:1.65}
+.av,.poi.friend span{position:relative}
+.av img,.poi.friend span img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;border:2px solid var(--face,#ceb17d);background:#19191b;border-radius:50%}
+.av{box-shadow:0 0 0 2px #100f10}
+.build-description h3,.who button{display:flex;align-items:center;gap:8px}
+.build-description h3 .av{width:52px;height:52px}
+.who .av{width:26px;height:26px}
+.who button{padding:4px 7px;justify-content:center}
+.ico:not(.tt img),.portrait,.rune{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:5px}
+.portrait{border-radius:50%;border:1px solid #a98454;background:#17171a;object-fit:cover}
+#team-heading .portrait,.class-path .rune{width:42px;height:42px}
+.tt img.ico{width:28px;height:28px;object-fit:contain}
+.tt.ti{color:var(--rarity);border-color:color-mix(in srgb,var(--rarity) 56%,#26242a)}
+.tt.extra{color:#f1d3a0;font:inherit;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.tt.extra img{margin-right:3px}
+#tip{pointer-events:auto;overflow:auto;max-height:75dvh;width:min(360px,94vw);padding:14px;border-top:2px solid var(--rarity,var(--gold))}
+#tip .big{object-fit:contain;width:66px;height:66px;background:#141519}
+#tip .close{float:right;width:36px;height:36px;background:none;color:var(--gold);border:1px solid var(--line);font-size:22px}
+#tip a{display:inline-block;padding:7px 0}
+#tip b{color:var(--rarity,var(--gold))}
+@media(max-width:1380px) and (min-width:851px){.tools a[href^="#ato"]{display:none}}
+@media(max-width:1120px) and (min-width:851px){.who .av{display:none}}
+@media(max-width:620px){.hero .sync{display:none}.who button{gap:3px;padding-inline:4px}.who .av{width:22px;height:22px}.step-how p{font-size:16px}.tt.extra{display:inline}}
+@media(max-width:450px){.who .av{display:none}}
+@media(prefers-reduced-motion:no-preference){button,summary{transition:background-color .14s,border-color .14s,color .14s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<dialog id="guide" aria-labelledby="guide-heading">
+ <header><h2 id="guide-heading">Regras do guia</h2><form method="dialog"><button class="btn">Fechar</button></form></header>
+ <ul>
+  <li><b>Progresso local.</b> Marque cada passo e cada item separadamente. Use o mesmo navegador e endereço para retomar a campanha. A busca e os filtros preservam suas marcações.</li>
+  <li><b>Nível.</b> Informe o nível do grupo no menu. Abra o passo para comparar com a recomendação e conferir se já pode seguir.</li>
+  <li><b>Formação.</b> Comece com você, Lae’zel, Shadowheart e Gale. Ao concluir a troca com Karlach em Anders (a1-16), deixe Gale no acampamento.</li>
+  <li><b>Fichas.</b> Confira os níveis 1 a 12. Distribua 27 pontos antes dos bônus +2 e +1. Selecione apenas as escolhas indicadas. A classe concede os recursos automáticos.</li>
+  <li><b>Magias.</b> Aprender amplia a lista conhecida. Preparar define o que fica disponível. Substituir troca uma magia conhecida por outra. Espaços são gastos ao conjurar.</li>
+  <li><b>Shadowheart.</b> No reset, confirme o nível 1 sem preparar. No 2, prepare cinco magias. Com a seleção cheia, retire a indicada antes de adicionar a nova. No 4, escolha Conjurador de Guerra.</li>
+  <li><b>Equipamento.</b> Confira o passo selecionado e marque só o que obteve. Consulte a formação, as substituições e a reserva antes de vender peças.</li>
+  <li><b>Mapas.</b> Use Como chegar e selecione o trecho. Confira os caminhos aproximados no jogo antes de mover o grupo.</li>
+  <li><b>Consulta.</b> Use os nomes em português para localizar escolhas no jogo. Toque nos ícones destacados para ver detalhes e referências em inglês. As Regras de ouro reúnem as táticas de combate.</li>
+ </ul>
+</dialog>
+<style>
+#quest{width:min(94vw,680px);max-height:88dvh;padding:0;color:var(--ink)}
+#quest header{display:flex;align-items:center;gap:12px;justify-content:space-between;position:sticky;top:0;background:#19191c;border-bottom:1px solid var(--line);padding:14px}
+#quest h2{font-size:clamp(19px,4vw,26px);overflow-wrap:anywhere}
+#quest h3,#quest li::marker{color:var(--gold)}
+#quest h3{font-size:21px;line-height:1.3}
+#quest section{padding:18px;border-bottom:1px solid var(--line)}
+#quest ol{padding-left:24px;margin-block:10px}
+#quest li{line-height:1.55;padding:5px 0}
+#tip [data-quest]{display:block;margin-block:8px;color:var(--mint)}
+</style>
+<dialog id="quest" aria-labelledby="quest-title">
+ <header><h2 id="quest-title"></h2><form method="dialog"><button class="btn" autofocus>Fechar</button></form></header>
+ <div class="quest-body"></div>
+</dialog>
+<div id="tip" role="dialog" aria-label="Detalhes" hidden></div>
 <style>
 .map-link{align-items:center;gap:4px 12px}
 .map-link span{color:var(--dim)}
@@ -658,7 +735,7 @@ body:has(#build-dialog[open]){overflow:hidden}
  .level-tag{font-size:12px}
 }
 @container(max-width:330px){.phase-picker button,.formation-head [data-current-level]{font-size:12px}.member-picker button{padding:7px}}
-@container(max-width:300px){.member-picker .av{display:none}}
+@container(max-width:300px){.member-picker .av{width:24px;height:24px}.member-picker button{gap:4px;font-size:13px;padding:4px}.member-picker button>span:last-child{overflow-wrap:anywhere}}
 @media(max-width:550px){
  #build-dialog{max-height:96dvh}
  #build-dialog>header{padding:10px 12px}
@@ -788,7 +865,7 @@ restoration:["Amuleto de Restauração","Amuleto, raro","Lança Palavra Curativa
 caustic:["Elo Cáustico","Anel","+2 de dano ácido em cada ataque com arma.","Vendido pela Derryth Bonecloak, na Colônia Miconídea","ring","Caustic Band"],
 genial:["Botas de Passo Genial","Botas","Terreno difícil não reduz o seu deslocamento (descrição da Gamestegy).","Vendidas pelo Blurg, na Colônia Miconídea","boots","Boots of Genial Striding"],
 speed:["Botas da Velocidade","Botas","Ação bônus: dobra o deslocamento no turno.","Presente da Thulla, na Colônia Miconídea, quando é curada","boots","Boots of Speed"],
-stormy:["Botas de Tempestade Estrondosa","Botas, incomuns","Quando você impõe uma condição a um inimigo, ele também fica Reverberando por 2 turnos.","Vendidas pelo Omeluum depois de Help Omeluum Investigate the Parasite","boots","Boots of Stormy Clamour"],
+stormy:["Botas de Tempestade Estrondosa","Botas, incomuns","Quando você impõe uma condição a um inimigo, ele também fica Reverberando por 2 turnos.","Gruta do Lago Ebâneo. Revele o girino a Blurg, leve os dois ingredientes a Omeluum, beba a poção e abra a troca com Omeluum.","boots","Boots of Stormy Clamour"],
 hellrider:["Orgulho do Cavaleiro do Inferno","Luvas, incomuns","Quem você cura ganha resistência a dano contundente, perfurante e cortante por 2 turnos. +1 em testes de Força.","Recompensa do Zevlor ao concluir Investigate Kagha","gloves","Hellrider's Pride"],
 ringprot:["Anel de Proteção","Anel, raro","+1 de CA e +1 em todos os testes de resistência.","Recompensa da Mol por Steal the Sacred Idol","ring","Ring of Protection"],
 justice:["Espada da Justiça","Espada grande +1, incomum","Proteção de Tyr: ação bônus, 1x por descanso curto, aumenta a CA. Ações: Golpe Amplo, Lacerar e Golpe de Pomo.","Anders, no posto de pedágio da Risen Road (saque dele se você ficar do lado da Karlach)","sword","Sword of Justice"],
@@ -1006,10 +1083,233 @@ const wikiPages={
 const wikiLink=(k,text="Gamestegy")=>`<a class="wiki-link" data-wiki="${k}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" title="Abrir ${esc(IT[k][0])} na Gamestegy" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 function detailTitle(d){return [d.label,...d.items.map(k=>IT[k][0])].join(" · ")}
 
+const ART={"shadowheart": ["Shadowheart", "Shadowheart", "Retrato", "Umbralma"],
+ "lae-zel": ["Lae'zel", "Lae'zel", "Retrato"],
+ "karlach": ["Karlach", "Karlach", "Retrato"],
+ "gale": ["Gale", "Gale", "Retrato"],
+ "astarion": ["Astarion", "Astarion", "Retrato"],
+ "wyll": ["Wyll", "Wyll", "Retrato"],
+ "withers": ["Withers", "Withers", "Retrato", "Funestus"],
+ "volo": ["Volo", "Volo", "Retrato"],
+ "dammon": ["Dammon", "Dammon", "Retrato"],
+ "arron": ["Arron", "Arron", "Retrato"],
+ "auntie-ethel": ["Tia Ethel", "Auntie Ethel", "Retrato"],
+ "minthara": ["Minthara", "Minthara", "Retrato"],
+ "dror-ragzlin": ["Dror Ragzlin", "Dror Ragzlin", "Retrato"],
+ "alfira": ["Alfira", "Alfira", "Retrato"],
+ "isobel": ["Isobel", "Isobel", "Retrato"],
+ "ketheric-thorm": ["Ketheric Thorm", "Ketheric Thorm", "Retrato", "Ketheric"],
+ "orin": ["Orin", "Orin", "Retrato"],
+ "enver-gortash": ["Gortash", "Enver Gortash", "Retrato"],
+ "potion-of-speed": ["Poção de Velocidade", "Potion of Speed", "Consumível"],
+ "elixir-of-hill-giant-strength": ["Elixir de Força do Gigante da Colina", "Elixir of Hill Giant Strength", "Consumível"],
+ "elixir-of-bloodlust": ["Elixir de Sede de Sangue", "Elixir of Bloodlust", "Consumível"],
+ "scroll-of-revivify": ["Pergaminho de Revivificação", "Scroll of Revivify", "Consumível", "Pergaminhos de Revivificação", "Pergaminho de Revivificar"],
+ "dark-amethyst": ["Ametista Escura", "Dark Amethyst", "Missão"],
+ "eldritch-rune": ["Runa Preternatural", "Eldritch Rune", "Missão"],
+ "infernal-iron": ["Ferro Infernal", "Infernal Iron", "Missão"],
+ "moonlantern": ["Lanterna da Lua", "Moonlantern", "Missão"],
+ "orphic-hammer": ["Martelo Órfico", "Orphic Hammer", "Missão"],
+ "dawnmaster-s-crest": ["Brasão do Mestre da Aurora", "Dawnmaster's Crest", "Missão"],
+ "runepowder-bomb": ["bomba de pólvora rúnica", "Runepowder Bomb", "Missão"],
+ "shadow-magic": ["Magia das Trevas", "Shadow Magic", "Subclasse"],
+ "the-hexblade": ["Lâmina da Danação", "The Hexblade", "Subclasse"],
+ "battle-master": ["Mestre de Batalha", "Battle Master", "Subclasse"],
+ "war-domain": ["Domínio da Guerra", "War Domain", "Subclasse"],
+ "trickery-domain": ["Domínio da Enganação", "Trickery Domain", "Subclasse"],
+ "evocation-school": ["Escola de Evocação", "Evocation School", "Subclasse"],
+ "berserker": ["Berserker", "Berserker", "Subclasse"],
+ "sculpt-spells": ["Esculpir Magias", "Sculpt Spells", "Classe"],
+ "potent-cantrip": ["Truque Potente", "Potent Cantrip", "Classe"],
+ "empowered-evocation": ["Evocação Fortalecida", "Empowered Evocation", "Classe"],
+ "danger-sense": ["Senso de Perigo", "Danger Sense", "Classe"],
+ "fast-movement": ["Movimentação Rápida", "Fast Movement", "Classe"],
+ "brutal-critical": ["Crítico Brutal", "Brutal Critical", "Classe"],
+ "intimidating-presence": ["Presença Intimidante", "Intimidating Presence", "Classe"],
+ "channel-divinity": ["Canalizar Divindade", "Channel Divinity", "Classe"],
+ "turn-undead": ["Expulsar Mortos-vivos", "Turn Undead", "Classe"],
+ "destroy-undead": ["Destruir Mortos-vivos", "Destroy Undead", "Classe"],
+ "cloak-of-shadows": ["Manto da Sombra", "Cloak of Shadows", "Classe"],
+ "divine-strike-poison": ["Golpe Divino: Veneno", "Divine Strike: Poison", "Classe"],
+ "divine-intervention": ["Intervenção Divina", "Divine Intervention", "Classe"],
+ "searing-smite": ["Destruição Cauterizante", "Searing Smite", "Raça"],
+ "branding-smite": ["Marca da Punição", "Branding Smite", "Raça"],
+ "githyanki-psionics-jump": ["Psionismo Githyanki: Saltar", "Githyanki Psionics: Jump", "Raça"],
+ "fog-cloud": ["Névoa Obscurecente", "Fog Cloud", "Magia"],
+ "bestow-curse": ["Lançar Maldição", "Bestow Curse", "Magia"],
+ "fear": ["Medo", "Fear", "Magia"],
+ "polymorph": ["Polimorfia", "Polymorph", "Magia"],
+ "dominate-person": ["Dominar Pessoa", "Dominate Person", "Magia"],
+ "seeming": ["Aparentando", "Seeming", "Magia"],
+ "dash": ["Disparada", "Dash", "Ação"],
+ "frenzied-strike": ["Golpe Frenético", "Frenzied Strike", "Ação"],
+ "enraged-throw": ["Arremesso Furioso", "Enraged Throw", "Ação"],
+ "pixie-blessing-condition": ["Bênção da Pixie", "Pixie Blessing (Condition)", "Efeito"],
+ "lightning-charges-condition": ["Cargas Elétricas", "Lightning Charges (Condition)", "Efeito"],
+ "unstoppable-condition": ["Imparável", "Unstoppable (Condition)", "Efeito"],
+ "lump-s-war-horn": ["Trombeta de Guerra do Grumo", "Lump's War Horn", "Missão"],
+ "necromancy-of-thay": ["Necromancia de Thay", "Necromancy of Thay", "Missão"],
+ "volo-s-ersatz-eye": ["Olho Postiço do Volo", "Volo's Ersatz Eye", "Recompensa"],
+ "loviatar-s-love-condition": ["Amor de Loviatar", "Loviatar's Love (Condition)", "Recompensa"],
+ "see-invisibility": ["Revelar Invisibilidade", "See Invisibility", "Magia"],
+ "freedom-of-movement": ["Liberdade de Movimento", "Freedom of Movement", "Magia"],
+ "pommel-strike": ["Golpe de Pomo", "Pommel Strike", "Ação"],
+ "shield-bash": ["Golpe de Escudo", "Shield Bash", "Ação"],
+ "lacerate": ["Lacerar", "Lacerate", "Ação"],
+ "cleave": ["Golpe Amplo", "Cleave", "Ação"],
+ "sussur-bloom": ["flor de sussur", "Sussur Bloom", "Missão"],
+ "tongue-of-madness": ["Língua-da-Loucura", "Tongue of Madness", "Missão"],
+ "timmask-spores": ["Esporos de Timmask", "Timmask Spores", "Missão"],
+ "guiding-light": ["Luz Guia", "Guiding Light", "Equipamento"],
+ "club-of-hill-giant-strength": ["Clava da Força do Gigante da Colina", "Club of Hill Giant Strength", "Equipamento"],
+ "risky-ring": ["Anel Perigoso", "Risky Ring", "Equipamento"],
+ "githyanki-half-plate": ["Meia Armadura Githyanki", "Githyanki Half Plate", "Equipamento"],
+ "djinni-ring": ["anel de Akabi", "Djinni Ring", "Equipamento"],
+ "amulet-of-bhaal": ["Amuleto de Bhaal", "Amulet of Bhaal", "Missão"],
+ "umbral-gem": ["Gema Umbral", "Umbral Gem", "Missão"],
+ "dwarven-thrower": ["Primazia dos Anões", "Dwarven Thrower", "Equipamento"],
+ "nyrulna": ["Nyrulna", "Nyrulna", "Equipamento"],
+ "produce-flame": ["Produzir Chama", "Produce Flame", "Magia"],
+ "help": ["Ajudar", "Help", "Ação"],
+ "bleeding-condition": ["sangramento", "Bleeding (Condition)", "Efeito"],
+ "mithral-ore": ["Mithral", "Mithral Ore", "Missão"],
+ "splint-mould": ["Molde de tala", "Splint Mould", "Missão"],
+ "scale-mail-mould": ["Molde de escamas", "Scale Mail Mould", "Missão"],
+ "gith-shard": ["fragmento githyanki", "Gith Shard", "Missão"],
+ "smokepowder-barrel": ["barris de pólvora", "Smokepowder Barrel", "Consumível"],
+ "runepowder-vial": ["frasco de pólvora rúnica", "Runepowder Vial", "Consumível"],
+ "dame-aylin": ["Aylin", "Dame Aylin", "Retrato"],
+ "omeluum": ["Omeluum", "Omeluum", "Retrato"],
+ "raphael": ["Raphael", "Raphael", "Retrato"],
+ "cazador-szarr": ["Cazador", "Cazador Szarr", "Retrato"],
+ "sarevok-anchev": ["Sarevok", "Sarevok Anchev", "Retrato"],
+ "halsin": ["Halsin", "Halsin", "Retrato"],
+ "jaheira": ["Jaheira", "Jaheira", "Retrato"],
+ "minsc": ["Minsc", "Minsc", "Retrato"],
+ "commander-zhalk": ["Zhalk", "Commander Zhalk", "Retrato"],
+ "anders": ["Anders", "Anders", "Retrato"],
+ "roah-moonglow": ["Roah Moonglow", "Roah Moonglow", "Retrato"],
+ "blurg": ["Blurg", "Blurg", "Retrato"],
+ "derryth-bonecloak": ["Derryth", "Derryth Bonecloak", "Retrato"],
+ "entharl-danthelon": ["Entharl Danthelon", "Entharl Danthelon", "Retrato"],
+ "ferg-drogher": ["Ferg Drogher", "Ferg Drogher", "Retrato"]};
+const artwork=(key,cls="rune")=>ART[key]?`<img class="${cls}" loading="lazy" alt="" src="atlas/${key}.webp" onerror="this.remove()">`:"";
+const terms=new Map();
+for(const [key,[pt,en,group,...aliases]] of Object.entries(ART)){
+ for(const word of [pt,...aliases])terms.set(word,key);
+}
+// Associe também nomes completos fora de {i:…} e {s:…}, sem confundir palavras comuns.
+const namedChips=new Map();
+for(const [type,table] of [["i",IT],["s",SP]]){
+ for(const [key,[name]] of Object.entries(table)){
+  if(!terms.has(name)&&name.includes(" ")){
+   namedChips.set(name,[type,key]);
+   terms.set(name,key);
+  }
+ }
+}
+const patterns=[...terms.keys()].sort((a,b)=>b.length-a.length).map(word=>word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+const termRE=new RegExp("(?<![\\p{L}\\d])("+patterns.join("|")+")(?![\\p{L}\\d])","gu");
+function illustrated(text,interactive=true){
+ const used=new Set();
+ return text.replace(termRE,word=>{
+  const key=terms.get(word);
+  if(used.has(key))return word;
+  used.add(key);
+  if(namedChips.has(word)){
+   const [type,id]=namedChips.get(word);
+   return interactive?chip(type,id,false):word;
+  }
+  const portrait=ART[key][2]==="Retrato";
+  const icon=artwork(key,portrait?"portrait":"ico");
+  if(!interactive||portrait)return icon+word;
+  return `<button type="button" class="tt extra" data-t="a" data-tip="${key}" aria-expanded="false">${icon}${word}</button>`;
+ });
+}
+const rarity=type=>/lendári/i.test(type)?"#ffc46b":/muito rar/i.test(type)?"#ddabff":/rar[oa]/i.test(type)?"#86ccff":/incom/i.test(type)?"#a8db8e":"#f1e7d5";
+const extraInfo={
+ "freedom-of-movement":"O deslocamento não é reduzido por terreno difícil. Protege contra paralisia e restrição mágica.",
+ "pommel-strike":"Use a ação bônus para atingir o alvo com o pomo da arma e tentar atordoá-lo.",
+ "shield-bash":"Reação ao sofrer um ataque corpo a corpo. Pode derrubar o atacante se ele falhar no teste de Destreza.",
+ "lacerate":"Ataque com a arma para tentar causar sangramento. Recupera no descanso curto.",
+ "cleave":"Atinja até três inimigos próximos com metade do dano da arma. Recupera no descanso curto.",
+ "githyanki-half-plate":"Armadura média inicial de Lae’zel. Mantenha até obter a substituta indicada.",
+ "bleeding-condition":"Causa 2 de dano cortante no início do turno e desvantagem em testes de resistência de Constituição.",
+ "eldritch-rune":"Na sala ao lado da cápsula de Umbralma, saqueie o cadáver do fundo. Volte ao console e insira a runa antes de tocar no painel.",
+ "dark-amethyst":"Procure a pedra no chão do covil da aranha matriarca. Insira no livro de Thay com o personagem que vai lê-lo.",
+ "necromancy-of-thay":"Encaixe a Ametista Escura para abrir o livro. Escolha o leitor antes de iniciar os testes.",
+ "infernal-iron":"Leve a Dammon com Karlach no grupo. Priorize o conserto do motor dela antes de gastar o metal em equipamento.",
+ "moonlantern":"Equipe para atravessar a maldição das sombras. Inspecione a lanterna de Kar’niss para conversar com Dolly Dolly Dolly.",
+ "pixie-blessing-condition":"Protege o grupo da maldição das sombras. Use o sino recebido da pixie para renovar a bênção se ela desaparecer.",
+ "orphic-hammer":"Equipe o martelo e use a ação de quebrar correntes nos cristais que prendem o prisioneiro.",
+ "dawnmaster-s-crest":"Insira no mecanismo do pedestal antes de retirar o Sangue de Lathander para evitar a armadilha.",
+ "runepowder-bomb":"Na Fundição da Vigília de Aço, interaja com o painel central e escolha instalar a bomba de Wulbren.",
+ "runepowder-vial":"Negocie com Philomeen em Forjatroz. Coloque o frasco no desabamento, afaste o grupo e detone à distância.",
+ "smokepowder-barrel":"Posicione antes do combate. Afaste os aliados e acenda à distância com dano de fogo.",
+ "shadow-magic":"Escolha no primeiro nível de Feiticeiro. Confira Força do Além e Olhos de Gato entre os recursos automáticos.",
+ "the-hexblade":"No nível 2 do protagonista, adicione Bruxo e escolha a quarta opção de patrono.",
+ "battle-master":"No nível 3 de Guerreira, selecione as três manobras indicadas. Recupere dados de superioridade no descanso curto.",
+ "war-domain":"No nível 12 de Lae’zel, adicione Clériga e escolha o domínio para receber Sacerdote de Guerra.",
+ "trickery-domain":"Selecione no primeiro nível de Shadowheart. As magias de domínio ficam sempre preparadas.",
+ "evocation-school":"Escolha no nível 2 de Mago para receber Esculpir Magias.",
+ "berserker":"No nível 3 de Bárbara, escolha esta subclasse para trocar Fúria por Frenesi.",
+ "potent-cantrip":"Se o alvo passar no teste de resistência contra um truque de dano, ainda sofre metade do dano.",
+ "empowered-evocation":"Soma o modificador de Inteligência ao dano das magias de evocação.",
+ "intimidating-presence":"Use uma ação para tentar amedrontar uma criatura. Ela pode resistir com Sabedoria.",
+ "destroy-undead":"Mortos-vivos que falham no teste contra Expulsar Mortos-vivos também sofrem dano radiante.",
+ "cloak-of-shadows":"Gaste uma carga de Canalizar Divindade em uma área obscurecida para ficar invisível.",
+ "divine-strike-poison":"Uma vez por turno, acrescente 1d8 de dano de veneno a um ataque com arma.",
+ "searing-smite":"Ataque corpo a corpo com dano adicional de fogo. Exige concentração e deve ser usado fora da Fúria.",
+ "branding-smite":"Causa dano radiante adicional e impede o alvo de ficar invisível enquanto durar o efeito.",
+ "githyanki-psionics-jump":"Triplica a distância de salto por 10 turnos. Lance antes de atravessar um vão.",
+ "bestow-curse":"Toque uma criatura e escolha a maldição. O alvo pode resistir com Sabedoria. Exige concentração.",
+ "fear":"Criaturas no cone que falharem no teste de Sabedoria largam o que seguram e fogem. Exige concentração.",
+ "polymorph":"Transforma o alvo em ovelha se falhar no teste de Sabedoria. Exige concentração.",
+ "dominate-person":"Controle um humanoide que falhar no teste de Sabedoria. Dano pode quebrar o controle. Exige concentração.",
+ "seeming":"Disfarça até quatro integrantes do grupo até o descanso longo.",
+ "lump-s-war-horn":"Use no inventário durante uma luta na superfície do Ato 1. Evite chamar os ogros perto de aliados neutros.",
+ "loviatar-s-love-condition":"Complete o ritual de Abdirak. Com até 30% de vida, recebe +2 em ataques e testes de resistência de Sabedoria.",
+ "see-invisibility":"Criaturas invisíveis em até 9 m podem ser reveladas se falharem no teste de Destreza.",
+ "sussur-bloom":"Leve ao gerador no piso inferior da Torre Arcana e combine para ativar o elevador. Afaste os conjuradores da aura antimágica.",
+ "tongue-of-madness":"Procure nas prateleiras da estufa da Torre Arcana. Leve a Omeluum com os esporos.",
+ "timmask-spores":"Recolha na estufa da Torre Arcana para a investigação do girino com Omeluum.",
+ "club-of-hill-giant-strength":"Quebre o banco no topo da Torre Arcana e equipe a clava para fixar a Força em 19.",
+ "risky-ring":"Concede vantagem em ataques e desvantagem em testes de resistência. Fica de fora da composição recomendada.",
+ "djinni-ring":"Furte o anel de Akabi antes de pagar pela roda para interromper a trapaça.",
+ "amulet-of-bhaal":"Saqueie Sarevok após o combate. Leve o amuleto à porta do templo nos esgotos.",
+ "umbral-gem":"Procure perto da cama de Yurgir. Guarde para os mecanismos da Manopla de Shar.",
+ "dwarven-thrower":"Negocie com Ferg Drogher em Rivington antes de levar Shadowheart até ele.",
+ "nyrulna":"Na selva de Akabi, destranque o baú ao lado do portal antes de voltar ao circo.",
+ "produce-flame":"Crie uma chama na mão para iluminar os arredores. Arremesse a chama para causar dano de fogo.",
+ "help":"Aproxime-se do aliado, selecione Ajudar na barra de ações e clique nele. Use para libertar prisioneiros ou levantar um aliado caído.",
+ "mithral-ore":"Quebre os veios perto da forja. Coloque um minério por vez no cadinho central.",
+ "splint-mould":"Insira na câmara da forja para criar a cota de talas de Lae’zel.",
+ "scale-mail-mould":"Use na câmara da forja para criar a brunea de Karlach.",
+ "gith-shard":"Insira no dispositivo ao lado da barreira na sala da capitã.",
+ "lightning-charges-condition":"Com cargas, recebe +1 nos ataques e causa 1 de dano elétrico extra. Com cinco cargas, o próximo dano consome as cargas e acrescenta 1d8 elétrico.",
+ "potion-of-speed":"Beba como ação bônus para ganhar Celeridade por 3 turnos. Ao terminar, você fica letárgico por 1 turno.",
+ "elixir-of-hill-giant-strength":"Fixa a Força em 21 até o descanso longo. Outro elixir substitui o efeito.",
+ "elixir-of-bloodlust":"Uma vez por turno, ao eliminar um inimigo, ganhe 5 pontos de vida temporários e uma ação adicional.",
+ "scroll-of-revivify":"Selecione o corpo do aliado morto e depois um ponto seguro para ressuscitá-lo.",
+ "dash":"Gaste a ação para ganhar deslocamento extra neste turno.",
+ "frenzied-strike":"Durante o Frenesi, use uma ação bônus para atacar com a arma corpo a corpo.",
+ "enraged-throw":"Durante o Frenesi, use uma ação bônus para arremessar um objeto ou uma criatura.",
+ "sculpt-spells":"Aliados passam automaticamente nos testes de resistência contra suas magias de evocação e não sofrem dano delas.",
+ "danger-sense":"Vantagem nos testes de resistência de Destreza contra armadilhas, magias e superfícies enquanto puder perceber o perigo.",
+ "fast-movement":"Ganha 3 m de deslocamento sem armadura pesada.",
+ "brutal-critical":"Ao acertar um crítico corpo a corpo, role um dado de dano adicional da arma.",
+ "turn-undead":"Gaste uma carga de Canalizar Divindade para repelir mortos-vivos próximos que falharem no teste de Sabedoria.",
+ "channel-divinity":"Recurso de clérigo. Recupere as cargas em um descanso curto ou longo.",
+ "divine-intervention":"Uso único por clérigo. Escolha o efeito antes de confirmar.",
+ "fog-cloud":"Cria uma nuvem que bloqueia a visão. Exige concentração.",
+ "guiding-light":"Equipe o anel na Torre Arcana para revelar o botão do porão no elevador.",
+ "volo-s-ersatz-eye":"A cirurgia de Volo concede Revelar Invisibilidade. A mudança na aparência do olho é permanente.",
+ "unstoppable-condition":"Cada carga reduz uma instância de dano a 1. Use vários impactos para consumir as cargas."
+};
 function chip(t,k,withLink=true){const d=(t==="i"?IT:SP)[k];if(!d)return esc(k);
  const icon=t==="i"?`itens/${k}.png`:`magias/${k}.${d[3]||"png"}`;
- return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg><img loading="lazy" class="ico" alt="" src="${icon}" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
-const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>chip(t,k));
+ return `<button type="button" class="tt ${t==="i"?"ti":"ts"}" style="--rarity:${t==="i"?rarity(d[1]):"inherit"}" data-t="${t}" data-tip="${k}" aria-expanded="false"><svg aria-hidden="true"><use href="#ic-${t==="i"?d[4]:"spell"}"/></svg><img loading="lazy" class="ico" alt="" src="${icon}" onload="this.previousElementSibling?.tagName==='svg'&&this.previousElementSibling.remove();this.style.display='inline';(window.ICOK=window.ICOK||new Set).add('${k}')" onerror="this.remove()">${esc(d[0])}</button>${t==="i"&&withLink?wikiLink(k):""}`}
+const fmt=s=>illustrated(esc(s)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>chip(t,k));
 
 const greatWeaponFeat="Selecione um Talento · 1/1~{s:gwm}|Passivas · Com Tudo~Com uma arma corpo a corpo que você domina, use as duas mãos para trocar −5 na rolagem de ataque por +10 de dano. Desative se a chance de acertar estiver baixa.|Ataque Bônus~Após um crítico ou abate com arma corpo a corpo, use a ação bônus para atacar de novo no mesmo turno.";
 const PARTY=[
@@ -1116,7 +1416,7 @@ const ACTS=[
    "**No nível 1 do reset**, selecione a classe e as opções da ficha acima, distribua os 27 pontos, marque os bônus +2 e +1 e confira as perícias. Confirme. A tela inicial de Shadowheart ainda não pede Preparar Magias.",
    "**Para recuperar os níveis**, feche a conversa, escolha o retrato do personagem e abra Subir de Nível. Confirme uma tela de cada vez. Nos atalhos acima, use Ver nível para ir à ficha da sua etapa.",
    "**Preparar Magias.** Com Shadowheart, escolha cinco no nível 2. Se o nível 3 já mostrar 6/6, desmarque em Magias Preparadas a que vai sair e selecione a substituta em Magias Conhecidas. Fora de combate, use o grimório (K no PC) para rever as de Shadowheart e Gale.",
-   "**Se alguém morrer**, fale com Funestus fora de combate, escolha ressuscitar o aliado e pague 200 po. Durante a luta, use um Pergaminho de Revivificar no corpo e indique um ponto seguro para o retorno."]}]},
+   "**Se alguém morrer**, fale com Funestus fora de combate, escolha ressuscitar o aliado e pague 200 po. Durante a luta, abra o inventário de um sobrevivente, use um Pergaminho de Revivificar, selecione o corpo e depois um ponto fora do fogo e do alcance dos inimigos. Cure o aliado assim que ele voltar."]}]},
  {t:"Emerald Grove",steps:[
   {id:"a1-10",t:"Portão do Santuário Esmeralda: a luta contra os goblins",lv:"2",map:"w",find:"Emerald Grove",p:["**Chegue pelo alto.** Siga a estrada ao norte dos destroços até o portão do Santuário Esmeralda. Ao começar a luta, mantenha os conjuradores nas pedras e concentre os ataques nos arqueiros goblins.",
    "**Proteja a entrada.** Use os combatentes corpo a corpo para interceptar os inimigos que cercarem Wyll. Depois, procure o corpo de Za'krug para saquear as luvas.",
@@ -1175,17 +1475,34 @@ const ACTS=[
    "**Atravesse a passagem** e desça a escada até o posto selûnita. Ative o ponto de rota antes de sair."]}]},
  {t:"Subterrâneo",steps:[
   {id:"a1-28",t:"Posto Avançado Selûnita e a Armadura Luminosa",alias:"Selûnite Outpost e a Armadura Luminosa",wiki:"Sel%C3%BBnite_Outpost",lv:"4",map:"u",find:"Selûnite Outpost",p:["**Espere atrás do portão** até que a defesa do posto atinja o minotauro. Para sair em segurança, suba acima do portão e destrua à distância a pedra luminosa no cajado da estátua. Confira se os raios cessaram.",
-   "**Procure o cômodo lateral** com um aliado de boa Percepção. Atravesse a passagem escondida na parede, desarme o baú opulento, abra a fechadura e equipe a Armadura Luminosa em Umbralma."],items:[["i1-9","luminous_armour","sh","Equipe no lugar da armadura inicial."]]},
+   "**Procure a passagem oculta** na parede do cômodo lateral com o personagem de maior Percepção. Se ninguém revelar a porta, volte à sala do ponto de rota e salte para o recinto do baú.",
+   "**Separe o especialista em armadilhas.** Vá ao baú opulento em X 176, Y −247. Use o menu de contexto para desarmar antes de arrombar a fechadura. Recolha a Armadura Luminosa e equipe Umbralma."],items:[["i1-9","luminous_armour","sh","Equipe no lugar da armadura inicial."]]},
   {id:"a1-29",t:"Minotauros e a Bulete",alias:"Minotauros: deixe a Bulette lutar por você",lv:"4",map:"u",p:["**Isole os minotauros.** Mantenha três aliados escondidos no alto e avance apenas com quem consegue saltar de volta. Quando um inimigo notar você, recue até a borda do posto.",
    "**Se a Bulete surgir**, afaste-se da área do salto e deixe os monstros se enfrentarem. Se ela não aparecer, concentre os ataques num minotauro por vez. Evite a beira do abismo."]},
-  {id:"a1-30",t:"Colônia Miconídea: compras, Glut e Thulla",wiki:"Omeluum",lv:"4",map:"u",find:"Myconid Colony",p:["**Entre na colônia** pela Gruta do Lago Ebâneo. Deixe os miconídeos lerem suas intenções. Procure Derryth para comprar o Amuleto de Restauração e o Elo Cáustico. Blurg vende as Botas de Passo Genial.",
-   "**Cure Thulla**, a gnoma caída perto de Spaw. Fale com ela e ofereça um antídoto ou use Restauração Menor. Fale outra vez para receber as Botas da Velocidade.",
-   "**Faça Omeluum aparecer.** Conte a Blurg sobre o girino. Aceite o exame e a busca pelos dois cogumelos da Torre Arcana. Volte após o próximo passo, entregue os ingredientes e conclua a conversa para negociar as botas.",
-   "**Para usar Glut**, fale com ele na colônia e aceite levá-lo contra os duergar. Selecione o retrato dele, escolha a habilidade de esporos e mire num minotauro morto. Você pode usar os esporos antes de decidir sobre o golpe contra Spaw."],items:[["i1-10","restoration","sh",""],["i1-11","caustic","lz",""],["i1-12","genial","lz",""],["i1-13","speed","ka",""],["i1-14","stormy","vc","Suas magias de controle impõem condições, e cada uma também faz o alvo Reverberar."]]},
-  {id:"a1-31",t:"Torre Arcana e os ingredientes de Omeluum",alias:"Arcane Tower",wiki:"Arcane_Tower",lv:"4–5",map:"u",find:"Arcane Tower",p:["**Passe pelas torretas.** Ao sudoeste da Umbreterna, desagrupe um aliado ágil. Use cobertura e o modo por turnos. Desça pelos cogumelos gigantes ao lado da torre até o jardim. Pegue uma flor de sussur e entre no piso inferior.",
-   "**Ligue o elevador.** Interaja com o gerador, insira a flor e confirme a combinação. As torretas desligam. Suba até a estufa e recolha Língua-da-Loucura e Esporos de Timmask para Omeluum. Confira as prateleiras.",
-   "**Antes do topo**, leia O Caminho das Trevas e o livro gasto no andar dos cogumelos. Diante de Bernard, responda com o verso que pergunta se ele é um amigo. Depois escolha o verso sobre confiança para obter o anel Luz Guia que ele coloca na mesa.",
-   "**Entre no porão.** Equipe o anel e use o botão extra do elevador. Recolha o Cajado de Bênção Arcana. No topo, quebre o banco atrás das armaduras para pegar a Clava da Força do Gigante da Colina. Volte a Blurg para finalizar a compra."],items:[["i1-15","staffbless","vc","Segunda arma: troque pelo cajado Magifaísca quando quiser Bênção grátis antes de um chefe."]]},
+  {id:"a1-30",t:"Colônia Miconídea: Thulla, Blurg e Omeluum",alias:"Botas de Tempestade Estrondosa, Glut e compras",wiki:"Help_Omeluum_Investigate_the_Parasite",lv:"4",map:"u",find:"Myconid Colony",p:["**Entre na colônia** pela Gruta do Lago Ebâneo. Deixe os miconídeos lerem suas intenções e ative o ponto de rota. Guarde esse destino para a volta da Torre Arcana.",
+   "**Compras imediatas.** Procure Derryth na área dos comerciantes e abra a troca. Compre o Amuleto de Restauração e o Elo Cáustico. As Botas de Passo Genial ficam com o hobgoblin Blurg (X 111, Y −89). As Botas de Tempestade Estrondosa exigem outra conversa.",
+   "**Priorize Thulla.** Suba pelos cogumelos até a plataforma de Spaw (X 83, Y −97). A gnoma está caída. Depois de falar com ela, o terceiro descanso longo sem tratamento a mata.",
+   "**Neutralize o veneno.** Ofereça um antídoto no diálogo ou lance Restauração Menor nela. Se faltar o remédio, Gekh Coal carrega o antídoto dos duergar na Vila Decrépita. Volte antes de descansar.",
+   "**Receba as Botas da Velocidade.** Converse de novo com Thulla curada e pergunte pelos gnomos escravizados em Forjatroz. Aceite as botas e equipe Karlach. Se as entregar à sargento Thrinn mais tarde, perdem-se até que você as recupere do corpo dela.",
+   "**Chame Omeluum.** Volte a Blurg, pergunte sobre a pesquisa dele e revele que há um girino na sua cabeça. Permita que chame o colega ilitide. Se abriu só o comércio, feche a troca e retome o diálogo sobre o parasita.",
+   "**Aceite a investigação.** Deixe Omeluum examinar o girino e concorde em testar a poção. Confira no diário o pedido de Língua-da-Loucura e Esporos de Timmask. Não extraia esses ingredientes na alquimia.",
+   "**Para comprar as botas**, siga para a Torre Arcana no próximo passo. Deixe a caixa das Botas de Tempestade Estrondosa desmarcada até voltar. Se já tem os dois ingredientes, pule a torre e siga direto para a entrega descrita no fim do próximo passo.",
+   "**Para usar Glut**, fale com ele na colônia e aceite levá-lo contra os duergar. Selecione o retrato dele, escolha a habilidade de esporos e mire num minotauro morto. Você pode usar os esporos antes de decidir sobre o golpe contra Spaw."],items:[["i1-10","restoration","sh",""],["i1-11","caustic","lz",""],["i1-12","genial","lz",""],["i1-13","speed","ka",""],["i1-14","stormy","vc","Compre na volta da Torre Arcana, após o exame. Suas magias de controle impõem condições e também fazem o alvo Reverberar."]]},
+  {id:"a1-31",t:"Torre Arcana e retorno a Omeluum",alias:"Arcane Tower, ingredientes e Botas de Tempestade Estrondosa",wiki:"Arcane_Tower",lv:"4–5",map:"u",find:"Arcane Tower",p:["**Chegue à Torre Arcana.** Siga para o sudoeste da Umbreterna. Separe um aliado ágil, ative o modo por turnos e avance entre as rochas fora da linha de tiro. Se precisar neutralizar uma torreta, use dano elétrico.",
+   "**Desça pelo exterior.** Atrás da torreta, procure a abertura no parapeito (X 3, Y −296). Se já entrou na torre, use a varanda sul da entrada. Lance {s:queda_suave} antes de saltar de cogumelo em cogumelo até o jardim.",
+   "**Abra o térreo.** Arrombe a porta com ferramentas de ladrão (Prestidigitação CD 15). Outra opção é detectar o buraco em X −50, Y −304 (Percepção CD 5), passar {s:mao_magica} por ele e acionar a alavanca interna. Faça isso antes de pegar a flor, cuja aura impede conjurações.",
+   "**Ligue o gerador.** Recolha uma flor de sussur no jardim junto à porta. Interaja com o gerador, arraste a flor para o espaço vazio e confirme a combinação. Verifique se os braseiros acenderam e as torretas pararam. Reagrupe os aliados.",
+   "**Estufa, uma subida acima do gerador.** Use o elevador uma vez. Segure Alt no PC e examine as prateleiras e os cogumelos junto às paredes. Recolha uma Língua-da-Loucura e Esporos de Timmask. Abra o inventário e confirme os dois nomes antes de sair.",
+   "**Se faltar algum ingrediente**, há outra reserva no porão descrito abaixo. Também é possível comprar a Língua-da-Loucura de Derryth. Para os esporos, aproxime um aliado sozinho de um Timmask no modo por turnos e recolha os esporos liberados antes de sumirem.",
+   "**Só quer as botas?** Com os dois ingredientes, volte à Gruta do Lago Ebâneo e siga para a entrega. Bernard e o porão são opcionais para a poção. Para conseguir o cajado, continue pela torre.",
+   "**Prepare o encontro com Bernard.** Leia o livro gasto na estufa para aprender o verso da confiança. Suba passando pelo andar da entrada até o quarto. Na escrivaninha sudeste (X −25, Y −297), leia O Caminho das Trevas. Só então suba ao telhado.",
+   "**Evite a luta.** Responda a Bernard com o verso que pergunta se ele é um amigo. Depois escolha o verso que pergunta como confiar e mostrar seu lado mais sombrio. Recolha o anel Luz Guia da mesa. Se Bernard já morreu, procure o anel no corpo.",
+   "**Antes de descer**, quebre o banco atrás das armaduras no topo para pegar a Clava da Força do Gigante da Colina. Equipe Luz Guia em quem vai operar o elevador.",
+   "**Pegue o cajado.** Selecione o novo botão do porão. Procure o Cajado de Bênção Arcana encostado na mesa (X 164, Y 432), fora do baú. Confirme que entrou no inventário.",
+   "**Entregue os ingredientes.** Viaje à Gruta do Lago Ebâneo. Volte ao local de Blurg e fale com Omeluum. Selecione quem deve receber o poder do parasita, transfira os ingredientes para esse personagem e deixe que ele conduza a conversa.",
+   "**Beba a poção.** Entregue os cogumelos, aceite beber e continue o exame. Há uma resistência automática de Constituição CD 15. Depois, para resistir às ilusões e ao pânico, escolha Sabedoria ou Inteligência conforme o melhor bônus do personagem (CD 10 e depois CD 15).",
+   "**Não gaste Inspiração só pelas botas.** Falhas podem causar envenenamento, desvantagem em testes de Carisma ou o efeito temporário Dazed. Mesmo passando em tudo, o girino permanece. O sinal de conclusão é receber o poder ilitide (Survival Instinct) e ver a investigação encerrada no diário.",
+   "**Compre as Botas de Tempestade Estrondosa.** A oferta do anel é uma negociação separada. Termine o diálogo, fale novamente com Omeluum e abra a troca pelo ícone de comércio. Procure as botas na aba de equipamentos, pague e confira o inventário do protagonista. Volte à lista da Colônia Miconídea para marcar a compra."],items:[["i1-15","staffbless","vc","Segunda arma: troque pelo cajado Magifaísca quando quiser Bênção grátis antes de um chefe."]]},
   {id:"a1-32",t:"Espectador, Bulete e duergar (opcional)",alias:"Spectator, Bulette e Duergar (opcional)",lv:"5",map:"u",p:["**Espectador.** A oeste do posto selûnita, aproxime só um aliado das figuras petrificadas. Ao surgir o monstro, concentre o dano nele. Se um drow for dominado, um golpe fraco pode quebrar o encanto.",
    "**Bulete.** Examine as escamas dela antes de atacar. Prefira golpes fortes a vários acertos fracos e mantenha o grupo longe das bordas. Se precisar, recue para o posto.",
    "**Duergar.** Fale com Spaw para receber a missão da praia, aproxime-se pelo alto e priorize o líder que levanta os cadáveres. Informe Spaw do resultado. Não embarque ainda."]},
@@ -1213,12 +1530,14 @@ const ACTS=[
   {id:"a1-39",t:"Conferir antes de Forjatroz",alias:"Conferir antes de Grymforge",lv:"6",p:["**Confira o diário.** Verifique o destino dos refugiados e de Halsin, o resgate de Barcus e a entrega do ídolo. Fale com Zevlor e faça a comemoração no acampamento se ela estiver pendente.",
    "**Prepare a travessia.** Venda o excesso, distribua poções e Pergaminhos de Revivificação e separe explosivos para o desabamento. Descanse antes de voltar ao barco da Umbreterna."]}]},
  {t:"Grymforge",steps:[
-  {id:"a1-40",t:"Chegar a Forjatroz e libertar os gnomos",alias:"Barco para Grymforge e as missões",lv:"6",map:"g",find:"Grymforge",p:["**Embarque na praia** da Vila Decrépita e convença a patrulha de que está a serviço dos duergar. Em Forjatroz, ative o ponto de rota. Depois de receber o pedido de socorro de Nere, evite descansar ou sair até resolver o desabamento.",
+  {id:"a1-40",t:"Chegar a Forjatroz e libertar os gnomos",alias:"Barco para Grymforge e as missões",lv:"6",map:"g",find:"Grymforge",p:["**Embarque na praia** da Vila Decrépita e convença a patrulha de que está a serviço dos duergar. Em Forjatroz, ative o ponto de rota.",
+   "**Garanta o metal de Dammon antes de resolver o conflito.** Procure o pedreiro Kith (X −662, Y 375). Aceite examinar as ruínas e faça os testes de História, Investigação e Percepção. Com três sucessos, receba a liga infernal. Se falhar, abra a troca com Kith e compre a liga. Guarde-a para o Ato 2.",
+   "**Atenção ao tempo.** Depois de receber o pedido de socorro de Nere, evite descansar ou sair até resolver o desabamento.",
    "**Recrute Brithvar** perto dos escombros. Pergunte sobre o pagamento, faça o acordo e atraia o olho espião para longe dos guardas. Use dano trovejante e informe Brithvar.",
-   "**Abra a passagem.** Se faltar pólvora, atravesse as portas duplas perto das docas, ache a passagem oculta e siga até Philomeen. Negocie um frasco. Coloque a carga junto às pedras, espere os gnomos saírem e detone de longe.",
+   "**Abra a passagem.** Se faltar pólvora, atravesse as portas duplas perto das docas, ache a passagem oculta e siga até Philomeen. Negocie um frasco de pólvora rúnica. Coloque a carga junto às pedras, espere os gnomos saírem e detone de longe.",
    "**Defenda os gnomos.** Na conversa, enfrente Nere ao lado dos rebeldes. Afaste-se da lava. Saqueie as botas, negocie a libertação dos escravizados com Brithvar e fale com Barcus antes de sair."],items:[["i1-22","nightwalkers","vc","Passe as Botas de Tempestade Estrondosa para a Shadowheart."]]},
   {id:"a1-41",t:"Forja de Adamantina e Troz",alias:"Forja Adamantina: dois minérios e o Grym",wiki:"The_Adamantine_Forge_(Quest)",lv:"6–7",map:"g",find:"Adamantine Forge",p:["**Chegue à forja.** Separe um aliado nas alavancas e mande outro atravessar na plataforma móvel. Ative o ponto de rota da Forja Antiga e reúna o grupo por viagem rápida.",
-   "**Pegue dois minérios.** Quebre o veio a sudoeste do ponto de rota, além das armaduras animadas. Para o outro, siga pelas rochas a leste dos degraus de acesso à forja. Recolha os pedaços no chão e traga os moldes de brunea e de cota de talas. O molde de brunea fica no chão a sudoeste do ponto de rota (X −616, Y 264), e o de talas junto ao esqueleto a leste (X −594, Y 310).",
+   "**Pegue dois minérios de Mithral.** Quebre o veio a sudoeste do ponto de rota, além das armaduras animadas. Para o outro, siga pelas rochas a leste dos degraus de acesso à forja. Recolha os pedaços no chão e traga os moldes de brunea e de cota de talas. O molde de brunea fica no chão a sudoeste do ponto de rota (X −616, Y 264), e o de talas junto ao esqueleto a leste (X −594, Y 310).",
    "**Inicie a fundição.** Insira um molde na câmara e um minério no cadinho central. Puxe a alavanca do martelo para descer. Espalhe o grupo nas plataformas e gire a válvula de lava para chamar Troz (Grym).",
    "**Use o martelo.** Mantenha o guardião superaquecido pela lava. Ataque com quem estiver do lado oposto para atraí-lo ao centro. Quando ele pisar no cadinho, tire os aliados do meio e acione a alavanca do martelo. Reabra a lava quando esfriar.",
    "**Faça a segunda peça.** Recolha a primeira, ejete o molde, coloque o outro e o segundo minério. Repita lava e martelo. Dê a brunea à Karlach e a cota de talas à Lae'zel."],items:[["i1-23","adam_scale","ka","Tire as Braçadeiras de Defesa: com armadura elas não funcionam."],["i1-24","adam_splint","lz",""],["i1-25","grymskull","lz",""]]},
@@ -1258,11 +1577,15 @@ const ACTS=[
  parts:[
  {t:"Last Light Inn",steps:[
   {id:"a2-1",t:"Compras na Estalagem Última Luz",alias:"Chegar à Last Light Inn e fazer as compras",wiki:"Last_Light_Inn",lv:"7",map:"s",find:"Last Light Inn",p:["**Ilumine o caminho.** Lance {s:luz} numa arma equipada ou carregue uma tocha. Ajude os Harpistas na emboscada, siga-os até a ponte e deixe Jaheira examinar o grupo.",
-   "**Antes de subir ao quarto de Isobel**, negocie com a quartel-mestre Talli perto da entrada e com Mattis na estalagem. Confira as peças na lista deste passo.",
-   "**Visite Dammon** no estábulo com Karlach e Ferro Infernal. Peça o ajuste do motor. Se o primeiro ajuste só ocorreu agora, fale de novo após descansar. Entregue o material que sobrar para forjar as peças de armadura."],items:[["i2-1","cloakprot","vc",""],["i2-2","harpers","lz","Vantagem em Sabedoria protege contra Imobilizar Pessoa."],["i2-3","evasive","lz",""],["i2-11","flawed_helm","ka",""],["i2-12","flawed_gloves","ka",""]]},
+   "**Antes de subir ao quarto de Isobel**, abra a troca com Talli junto à entrada. Compre o Manto de Proteção e o Amuleto dos Harpistas. Dentro da estalagem, procure Mattis e compre os Sapatos Evasivos se ele tiver sobrevivido.",
+   "**Prepare o resgate de Lakrissa.** Procure Alfira no salão. Pergunte pelos refugiados desaparecidos e confirme que Lakrissa foi levada às Torres do Luar. Proteja a estalagem na luta de Isobel. Sem Alfira viva, você perde a recompensa do Manto potente.",
+   "**Priorize o motor de Karlach.** Leve-a ao estábulo de Dammon (X −33, Y 164) com Ferro Infernal. Escolha o diálogo sobre o motor. Se este for o primeiro reparo, descanse e volte para o segundo com outra peça.",
+   "**Forje o conjunto separadamente.** Mostre a Dammon o metal encontrado em Forjatroz. Repita a opção sobre a liga de Kith até receber as três peças. Confira a armadura, o capacete e as luvas no inventário. Marque apenas os dois últimos na lista deste passo.",
+   "**Sem a liga de Kith?** Reserve três peças de Ferro Infernal além das usadas no motor. A primeira vira armadura, a segunda vira capacete e a terceira vira luvas. Procure metal na Guilda dos Pedreiros de Reithwin (X −105, Y 18) e no cofre perto de Balthazar (X −821, Y −752). Volte a Dammon antes de entrar no Pendor das Sombras."],items:[["i2-1","cloakprot","vc",""],["i2-2","harpers","lz","Vantagem em Sabedoria protege contra Imobilizar Pessoa."],["i2-3","evasive","lz",""],["i2-11","flawed_helm","ka",""],["i2-12","flawed_gloves","ka",""]]},
   {id:"a2-2",t:"Porão: Anel de Fulgor",wiki:"Coruscation_Ring",lv:"7",map:"s",p:["**Desça ao porão** da Estalagem Última Luz pelo acesso externo abaixo do salão. Procure as portas duplas de carvalho, afaste as caixas e destrua a teia da passagem.",
    "**Quebre a parede rachada** na sala seguinte com uma arma de concussão. Atravesse a caverna com cuidado, derrote os meenlocks e passe pela porta do fundo.",
-   "**Localize o baú pesado** em X 44, Y −734. Desarme a armadilha antes de abrir. Equipe o Anel de Fulgor e use {s:luz} na arma do conjurador."],items:[["i2-4","coruscation","vc",""]]},
+   "**Localize o baú pesado** em X 44, Y −734. Use Prestidigitação para desarmar (CD 10) e depois destrancar (CD 14). Equipe o Anel de Fulgor e use {s:luz} na arma do conjurador.",
+   "**Se a passagem estiver bloqueada**, procure a cela ao lado do baú de evidências. Quebre a parede esquerda da cela e atravesse a porta do cômodo seguinte para alcançar a área do baú."],items:[["i2-4","coruscation","vc",""]]},
   {id:"a2-3",t:"Ataque à estalagem: proteger a Isobel",lv:"7",map:"s",p:["**Prepare a defesa antes da conversa.** Recupere as ações e magias. Suba ao quarto de Isobel, espalhe a equipe por duas entradas e deixe o curandeiro ao alcance dela. Falar com Isobel pode disparar a invasão.",
    "**Recuse Marcus.** Concentre os ataques nele e depois nas criaturas aladas que alcançarem Isobel. Cure-a antes de chegar a zero. Se usar {s:santuario}, a proteção termina quando ela atacar.",
    "**Confira a barreira.** Se ela for levada, o combate muda e vários moradores podem morrer. Priorize sobreviver e confira no diário quais resgates continuam disponíveis."]}]},
@@ -1292,15 +1615,17 @@ const ACTS=[
   {id:"a2-11",t:"Libertar os tieflings e os gnomos",alias:"Resgatar os tieflings",wiki:"Rescue_the_Tieflings",lv:"8–9",map:"s",p:["**Volte à prisão antes do Pendor das Sombras.** Isole os olhos espiões e use dano trovejante. Neutralize a carcereira e os guardas que alcançam as celas sem puxar a torre inteira.",
    "**Dê uma maça a Wulbren** pela abertura da cela, ou recupere o martelo dele no andar superior da torre da carcereira. Confirme que ajudará os tieflings e dê o sinal. Mantenha as portas da frente fechadas.",
    "**Siga pelos buracos nas paredes** até o barco. Se necessário, quebre a parede dos tieflings com uma arma de concussão. Solte as amarras, aguarde os dois grupos e escolha navegar para a estalagem.",
-   "**Volte a Alfira** depois da inspeção no cais. Se ela e Lakrissa sobreviveram, converse sobre o resgate para obter o Manto potente."],items:[["i2-13","potent","vc","Troque {s:misseis} por {s:armadura_arcana} para usar sem armadura."]]}]},
+   "**Confira os sobreviventes no cais.** Aguarde a inspeção terminar. Entre no salão da Estalagem Última Luz e procure Lakrissa junto de Alfira (X −56, Y 141).",
+   "**Receba o Manto potente.** Converse com as duas sobre a fuga e conclua o diálogo de agradecimento de Alfira. Confira a roupa no inventário de quem falou. Se Alfira morreu, concluir o resgate por outros refugiados não concede o manto."],items:[["i2-13","potent","vc","Troque {s:misseis} por {s:armadura_arcana} para usar sem armadura."]]}]},
  {t:"Gauntlet of Shar",steps:[
   {id:"a2-12",t:"Mausoléu, Balthazar e o cofre",alias:"Balthazar e o cofre",wiki:"Gauntlet_of_Shar",lv:"9",map:"s",find:"Gauntlet of Shar",p:["**Entre no mausoléu ao norte da Casa de Cura.** Na sala dos quadros, pressione os botões na ordem Torres do Luar → Luto → General. Use a plataforma revelada.",
    "**No salão da estátua de Shar**, use as alavancas das salas laterais para baixar os incensários. Apague as chamas e afaste fontes de luz. Atravesse as aberturas dos anéis revelados e toque a gema central.",
    "**Siga para oeste** na Manopla de Shar. Derrote os inimigos que surgem dos portais e entre na sala de Balthazar. Se quiser evitar enfrentá-lo no abismo, derrote-o aqui. Use {s:contramagica} nas conjurações dele.",
-   "**Abra o cofre** ao lado dos aposentos com ferramentas de ladrão. Desarme as armadilhas e procure o Anel de Brilho Contestador no baú opulento."],items:[["i2-14","callous","vc","Com o Anel de Fulgor e {s:luz} em você, cada feixe do Raio Místico ganha +2 radiante."]]},
+   "**Entre no cofre** junto aos aposentos de Balthazar (X −821, Y −752). Separe quem tem Prestidigitação, aplique {s:orientacao} e abra a porta com ferramentas de ladrão. Desarme as armadilhas antes de avançar.",
+   "**Revise os baús opulentos.** Recolha o Anel de Brilho Contestador e o Ferro Infernal. Se ainda faltam as luvas de Dammon, use o ponto de rota para voltar à estalagem antes de atravessar o Pendor das Sombras."],items:[["i2-14","callous","vc","Com o Anel de Fulgor e {s:luz} em você, cada feixe do Raio Místico ganha +2 radiante."]]},
   {id:"a2-13",t:"O contrato de Yurgir",alias:"Yurgir",wiki:"Kill_Raphael%27s_Old_Enemy",lv:"9",map:"s",p:["**Siga a fera deslocadora** na ala leste da Manopla. Deixe o personagem de maior Carisma iniciar a conversa com Yurgir. Pergunte pelo pacto com Raphael e peça para ouvir a letra inteira.",
    "**Explore a brecha.** Se conseguir interpretar o contrato, diga que os seguidores ouviram a canção (Persuasão CD 16), depois a fera (CD 21) e por último ele mesmo (CD 21). Guarde Inspiração para as duas últimas escolhas.",
-   "**Se o diálogo falhar**, espalhe o grupo e saia das áreas das bombas. Procure a Gema Umbral no chão perto da cama de Yurgir. Confirme que está na mochila antes de sair."]},
+   "**Se o diálogo falhar**, espalhe o grupo e saia das áreas das bombas. Segure Alt no PC para realçar objetos no chão perto da cama de Yurgir. Clique no nome da Gema Umbral. Confirme que está na mochila antes de sair."]},
   {id:"s2-1",t:"Provas de Shar e a Canção da Noite",alias:"Shadowheart liberta a Nightsong",wiki:"Gauntlet_of_Shar",lv:"9",map:"s",p:["**Prova da furtividade.** No altar, ofereça sangue com Umbralma. Separe um personagem, atravesse o labirinto sem entrar nos cones de visão, abra a grade final e pegue a gema.",
    "**Prova do reflexo.** Ative o altar e faça cada aliado atacar a própria cópia para evitar a punição. Pegue a gema junto ao último inimigo.",
    "**Prova da fé.** Observe o desenho no piso diante do altar e reproduza o trajeto com um personagem por vez. Use movimentos curtos até a plataforma da gema. Some essas três à de Yurgir.",
@@ -1315,7 +1640,8 @@ const ACTS=[
   {id:"a2-16",t:"Colônia: Zevlor e a luta final",wiki:"Defeat_Ketheric_Thorm",lv:"9–10",map:"s",p:["**Na sala das cápsulas**, elimine os devoradores de intelecto e reúna o grupo no console. Escolha libertar os ocupantes para salvar Zevlor. A opção de eliminar também mata os prisioneiros. Derrote os ilitides libertados.",
    "**Procure Mizora** em outra cápsula no centro de transformação. Examine o painel e selecione a opção de libertação. Antes de descer pelo elevador, use o dispositivo de restauração quando todos precisarem. No Honra, reserve-o para a preparação final.",
    "**Na arena**, mande o aliado mais móvel para a plataforma de Aylin e use Ajudar nas correntes. Priorize o devorador de mentes. O diálogo de arrependimento pode pular a fase humana de Ketheric. Libertar Aylin por si só remove a invulnerabilidade.",
-   "**Contra o Apóstolo de Myrkul**, intercepte os necromitas antes que ele os consuma. Saia da aura para curar e mantenha alguém fora da plataforma central. Recolha a pedra no corpo de Ketheric e use o portal de saída."]}]}],
+   "**Contra o Apóstolo de Myrkul**, intercepte os necromitas antes que ele os consuma. Saia da aura para curar e mantenha alguém fora da plataforma central.",
+   "**Antes do portal**, saqueie o corpo de Ketheric na plataforma. Recolha a pedra e o Escudo de Ketheric. Confira o escudo no inventário e marque a caixa do passo anterior. Só então use o portal de saída."]}]}],
  gear:[
   ["{i:spellsparkler} + {i:sentinel}","{i:justice} → {i:halberd}","{i:unseen}","{i:blood} + {i:safeguard} → {i:ketheric}"],
   ["{i:fistbreaker}","{i:haste} → {i:flawed_helm}","{i:grymskull}","{i:holylance}"],
@@ -1333,7 +1659,7 @@ const ACTS=[
  parts:[
  {t:"Rivington e Wyrm's Crossing",steps:[
   {id:"a3-1",t:"Missões de Rivington",wiki:"Rivington",lv:"10",map:"b",find:"Rivington",p:["**Compre antes de levar Umbralma.** Deixe-a no acampamento, encontre Ferg Drogher entre os refugiados de Rivington e abra a troca. Procure o martelo Primazia dos Anões. Convide-a de volta depois.",
-   "**No circo**, separe um personagem que consiga sobreviver sozinho. Furte o anel de Akabi sem ser visto e pague para girar a roda. Se for enviado à selva, contorne os dinossauros, alcance o portal e destranque o baú ao lado dele para pegar Nyrulna antes de sair.",
+   "**No circo**, separe um personagem que consiga sobreviver sozinho. Furte o anel de Akabi sem ser visto e pague para girar a roda. Se for enviado à selva, entre em Furtividade e contorne os cones de visão dos dinossauros até o portal. Antes de atravessar, use ferramentas de ladrão no baú ao lado dele. Se não conseguir abri-lo e tiver capacidade de carga, recolha o baú pelo menu de contexto para destrancá-lo com o grupo. Confira se trouxe Nyrulna ou o baú antes de sair.",
    "**Cartas e Tara.** Aceite o pedido de Danzo no correio. Suba ao telhado do Templo da Mão Aberta pelas raízes, fale com Tara com Gale ou Falar com Animais, recolha as cartas e devolva-as fechadas a Danzo.",
    "**Brinquedos.** Entre no porão da mansão de Arfur, desarme os fios e leia a carta de chantagem. No celeiro das doações, peça autorização para investigar, desarme a caixa de ursos e confronte Arfur. Siga a pista até a loja de fogos na Cidade Baixa.",
    "**Investigue o templo.** Fale com a irmã Yannis. Desça pelo alçapão da cozinha, aperte os botões atrás das placas laterais e derrote os impostores na caverna. Use a chave florida no armário do sótão da hospedaria de Fraygo. Leve a lista de vítimas a Valeria para obter acesso à cidade.",
@@ -1347,12 +1673,14 @@ const ACTS=[
    "**Banco e Guilda.** Leve Jaheira ao salão da Guilda nos esgotos e pergunte a Keene Nove Dedos pelo Senhor da Pedra. Na Casa de Contagem, obtenha o passe no balcão e desça aos cofres. Desagrupe e pise nas placas 1 → 3 → 5 → 6, contando da esquerda para a direita, de cima para baixo.",
    "**Recrute Minsc.** Depois da cena do cofre, siga para a cisterna abandonada nos esgotos. Ative a válvula de água e depois a de temperatura para alinhar os dois indicadores na faixa ideal. Com Jaheira presente, derrote os aliados de Minsc e use Ataques não letais no último golpe corpo a corpo contra ele. Peça ao Imperador que o proteja e siga-o até Boo.",
    "**Casa do Pesar.** Entre com Umbralma e fale com o atendente para chegar à sala de avaliação. Use a passagem revelada e mantenha o grupo perto das escadas ao enfrentar Viconia. Tenha {s:remover_maldicao} no grimório."]},
-  {id:"a3-4",t:"Sortidos Encantados",alias:"Sorcerous Sundries",lv:"11",map:"b",find:"Sorcerous Sundries",p:["**Na loja Sortidos Encantados**, procure o balcão no térreo e negocie com Rolan ou a projeção de Lorroakan. Compre Direito de Nascença e o Anel de Regeneração.",
+  {id:"a3-4",t:"Sortidos Encantados",alias:"Sorcerous Sundries",lv:"11",map:"b",find:"Sorcerous Sundries",p:["**Faça as compras antes de enfrentar Lorroakan.** Entre em Sortidos Encantados na Cidade Baixa e fique no térreo. Procure Rolan atrás do balcão. Se ele morreu e Lorroakan ainda vive, negocie com a projeção do mago. Compre Direito de Nascença e o Anel de Regeneração antes de subir pelos portais.",
+   "**Se Lorroakan já morreu**, procure Rolan na Torre de Ramazith logo após a luta. O anel pode ainda estar com ele, mas pode desaparecer depois. Se ambos estão mortos ou ausentes, deixe a caixa do anel desmarcada.",
    "**Faça a troca.** Equipe o chapéu no protagonista, passe o Elmo Quebra-punhos para Umbralma se já o adquiriu e dê o anel a Karlach. Marque cada compra separadamente."],items:[["i3-3","birthright","vc",""],["i3-4","regen","ka",""]]},
-  {id:"a3-5",t:"Forja dos Nove e Dammon",alias:"Forge of the Nine (Dammon)",lv:"11",map:"b",find:"Forge of the Nine",p:["**Vá à Forja dos Nove**, na Cidade Baixa. Se Dammon sobreviveu aos atos anteriores, procure-o junto à forja e abra a troca.",
+  {id:"a3-5",t:"Forja dos Nove e Dammon",alias:"Forge of the Nine (Dammon)",lv:"11",map:"b",find:"Forge of the Nine",p:["**Vá à Forja dos Nove**, na Cidade Baixa (X 5, Y −7). Se Dammon sobreviveu aos atos anteriores, procure-o junto à forja e abra a troca.",
    "**Compre o Legado dos Mestres** para Lae'zel e as Botas da Persistência para Umbralma. Se faltar ouro, venda o saque guardado no acampamento. Deixe a caixa desmarcada até conseguir a peça."],items:[["i3-5","legacy","lz","2.100 po no Honra."],["i3-6","persistence","sh",""]]}]},
  {t:"House of Hope",steps:[
-  {id:"a3-6",t:"Entrar na Casa da Esperança e pegar o amuleto",alias:"Archive: Amuleto de Saúde Maior",wiki:"House_of_Hope",lv:"12",map:"b",find:"House of Hope",p:["**Para entrar na Casa da Esperança**, visite Helsik na loja de curiosidades infernais (Devil’s Fee). Negocie o ritual e peça a bolsa com os componentes. No andar superior, se a passagem estiver protegida, ofereça água à boca da parede.",
+  {id:"a3-6",t:"Entrar na Casa da Esperança e pegar o amuleto",alias:"Archive: Amuleto de Saúde Maior",wiki:"House_of_Hope",lv:"12",map:"b",find:"House of Hope",p:["**Revele o serviço de Helsik.** Entre na loja de curiosidades infernais (Devil’s Fee) com Karlach. Examine os crânios e as gemas infernais expostos. Sem Karlach, use um aliado com Arcanismo para reconhecer as peças.",
+   "**Peça acesso à Casa da Esperança.** Fale com Helsik sobre a origem dos objetos. Se aparecer a opção, use Persuasão (CD 18) para perguntar se ela trabalha com diabos. Negocie o ritual e peça a bolsa com os componentes. No andar superior, se a passagem estiver protegida, ofereça água à boca da parede.",
    "**De frente para o altar**, ponha o crânio na ponta mais próxima dele e a moeda na ponta seguinte à direita. Pule uma ponta, coloque o diamante, depois o incenso na próxima. Ponha o mármore infernal no centro. Entre pelo portal com o grupo reunido.",
    "**No Arquivo**, use o disfarce de devedor e fale com o Arquivista. Consiga o convite para o quarto de Raphael. O Amuleto de Saúde Maior fica no pedestal sul. Revele e desarme a placa com ferramentas antes de retirar a peça.",
    "**Equipe o amuleto** antes de refazer Constituição no Funestus. Se o campo do martelo estiver ativo, procure a senha no quarto de Haarlep no próximo passo."],items:[["i3-7","greaterhealth","vc","Só reduza a Constituição para 8 enquanto usar o amuleto. Consulte a segunda tabela de atributos na ficha de Você."]]},
@@ -1366,7 +1694,8 @@ const ACTS=[
   {id:"a3-9",t:"Cazador",wiki:"Szarr_Palace",lv:"12",map:"b",p:["**Entre no Palácio Szarr** pela muralha. Desça aos aposentos, procure o anel da família com Godey no canil e leia o dicionário no armário de mogno do quarto amaldiçoado. Remova a maldição do corpo ou use os turnos para entrar e sair.",
    "**Abra a porta selada** com o anel e as palavras do dicionário. Atravesse o salão e desça pelo elevador. Se Astarion estiver no grupo, desagrupe-o antes da plataforma central e deixe-o fora da conversa.",
    "**Se Astarion for capturado**, use Ajudar imediatamente junto ao círculo dele. Ocupe os símbolos do ritual para bloquear as ligações e use dano em área nos morcegos. Após vencer, abra o sarcófago no centro para concluir a missão."]},
-  {id:"a3-10",t:"Voss e o resgate no Trono de Ferro",alias:"Esgotos: o Duque, o Omeluum e a Silver Sword",wiki:"Iron_Throne",lv:"12",map:"b",p:["**Espada de Lae'zel.** Se já combinou o encontro com Voss, vá aos esgotos da Cidade Baixa (X −70, Y 828) com o Martelo Órfico e mostre-o a ele. Recolha a Espada de Prata do Plano Astral.",
+  {id:"a3-10",t:"Voss e o resgate no Trono de Ferro",alias:"Esgotos: o Duque, o Omeluum e a Silver Sword",wiki:"Iron_Throne",lv:"12",map:"b",p:["**Confirme o encontro com Voss.** Na Travessia do Draco, procure-o no estabelecimento de Sharess. Assista à conversa com Raphael e fale com Voss sobre libertar Orfeu. Se aceitou o contrato e recebeu o Martelo Órfico, mostre-o ali mesmo. Se recusou, combine o encontro nos esgotos e recupere o martelo na Casa da Esperança.",
+   "**Receba a espada de Lae'zel.** Se ainda não recebeu a recompensa, leve o Martelo Órfico ao ponto de rota das Ruínas da Cidade Baixa, nos esgotos. Procure Voss em X −70, Y 828, mostre o martelo e confira a Espada de Prata do Plano Astral na mochila. O resgate no submarino é uma missão separada.",
    "**Antes da fundição**, confirme a coroação e o encontro com Mizora. No armazém Flymm Cargo, mova as caixas para revelar o alçapão. Desça, procure Redhammer e peça a viagem ao Trono de Ferro. Continue apesar do aviso de Gortash se decidiu salvar os prisioneiros.",
    "**No Honra há cinco turnos.** Divida a equipe logo na escada. Abra as alavancas pelo caminho. Envie um aliado para a cela central da ala leste, onde fica o duque, e outro para o sudoeste, onde pode estar Omeluum.",
    "**Retire os reféns.** Cure o duque e use {s:porta} para levá-lo para perto da escada. Use Ajudar em Omeluum e a habilidade dele de teleporte ao submarino. Abra as demais celas e suba antes do fim da contagem."],items:[["i3-10","silversword","lz","Na Lae'zel, os bônus githyanki funcionam."]]},
@@ -1414,8 +1743,13 @@ const OWN=["vc","ka","lz","sh"];
 document.getElementById("partywhy").innerHTML=PARTYWHY.map(x=>`<li>${fmt(x)}</li>`).join("");
 
 const ck=(id)=>`<input type="checkbox" class="ck" id="c-${id}" data-k="${id}">`;
-const ruleItem=([id,t])=>`<li class="it">${ck(id)}<label for="c-${id}">${esc(t)}</label></li>`;
-const loot=([id,k,o,note],place)=>`<li class="it" data-o="${o}">${ck(id)}<span class="lt"><label for="c-${id}"><span class="chip ${o}">${esc(P[o])}</span></label>${chip("i",k,false)}<span class="item-tools">${wikiLink(k)}${place?`<button type="button" data-place="${place.id}">Ver no mapa</button>`:""}</span>${note?`<label for="c-${id}" class="nt">${fmt(note)}</label>`:""}</span></li>`;
+// Recorte o rótulo nos botões para que consultar detalhes não marque a tarefa.
+function linkedLabel(id,html){
+ return html.split(/(<button .*?<\/button>)/g).map(fragment=>
+  !fragment||fragment.startsWith("<button ")?fragment:`<label for="c-${id}">${fragment}</label>`).join("");
+}
+const ruleItem=([id,t])=>`<li class="it">${ck(id).replace("<input","<input aria-label=\""+esc(t)+"\"")}<span class="lt"><span>${linkedLabel(id,illustrated(esc(t)))}</span></span></li>`;
+const loot=([id,k,o,note],place)=>`<li class="it" data-o="${o}">${ck(id)}<span class="lt"><label for="c-${id}"><span class="chip ${o}">${esc(P[o])}</span></label>${chip("i",k,false)}<span class="item-tools"><button type="button" data-quest="${k}" aria-haspopup="dialog">Como conseguir</button>${wikiLink(k)}${place?`<button type="button" data-place="${place.id}">Ver no mapa</button>`:""}</span>${note?`<span class="nt">${linkedLabel(id,fmt(note))}</span>`:""}</span></li>`;
 const placeNames={
  "Everburn Blade": "Espada do Fogo Eterno",
  "Amulet of Lost Voices": "O Amuleto das Vozes Perdidas",
@@ -1548,7 +1882,10 @@ function actHtml(a){let n=0;const num={};{let k=0;a.parts.forEach(pt=>pt.steps.f
 const SLOTICON=["sword","helm","cloak","armor","gloves","boots","amulet","ring"];
 const AVC={vc:"var(--vc)",ka:"var(--ka)",lz:"var(--lz)",sh:"var(--sh)",ga:"#7fa7d9"};
 const NAMES={...P,ga:"Gale"};
-const av=k=>`<span class="av" style="background:${AVC[k]}">${NAMES[k][0]}</span>`;
+const portraits={vc:"shadow-magic",ka:"karlach",lz:"lae-zel",sh:"shadowheart",ga:"gale"};
+const av=k=>`<span aria-hidden="true" class="av" style="background:${AVC[k]};--face:${AVC[k]}">${NAMES[k][0]}${artwork(portraits[k],"face")}</span>`;
+for(const button of document.querySelectorAll("#who button[data-w]:not([data-w=''])"))
+ button.insertAdjacentHTML("afterbegin",av(button.dataset.w));
 // No início, mantenha o mago padrão. O passo da troca é independente do nível.
 const initialBuilds=[
  {k:"ga",cls:"Mago 12 · Evocação",tag:"Mago",role:"Mantenha a classe inicial. Se ficar com Gale após o passo 17, continue em Mago. Quando ele já souber uma magia pelo pergaminho, aprenda outra que ainda não conheça.",
@@ -1603,13 +1940,13 @@ function withersTeam(stage){
  return members.map(([key,advice])=>{
   const phase=key==="ga"||key==="ka"?key:stage;
   return `<button type="button" data-build="${phase}" data-start="${key}" aria-haspopup="dialog" style="--c:${AVC[key]}">
-   <span class="av" aria-hidden="true">${esc(NAMES[key][0])}</span>
+   ${av(key)}
    <strong>${esc(NAMES[key])}</strong><span class="advice">${esc(advice)}</span></button>`;
  }).join("");
 }
 function buildStepLink(id){
  if(id==="a1-9")return `<section class="respec-team" aria-labelledby="team-heading">
-   <h4 id="team-heading">Atributos e builds do grupo</h4>
+   <h4 id="team-heading">${artwork("withers","portrait")}Atributos e builds do grupo</h4>
    <small>Selecione um personagem para ver os pontos e as escolhas por nível.</small>
    <div class="respec-list"></div></section>`;
  if(id==="a1-12")return buildShortcut("ga","Troca da Shadowheart · 6/6","sh",3)+buildShortcut("ga","Build com Gale");
@@ -1654,7 +1991,7 @@ function classPath(key,limit){
  return `<div class="class-path">${paths[key].filter(([n])=>n<=limit).map(([n,title,en,cell])=>`<div>
  ${cell?`<span class="domain-grid" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="${i===cell-1?"picked":""}"></i>`).join("")}</span>`:""}
  <div><small>Nv ${n} · ${cell?"Escolher Domínio":"Subclasse"}</small>
- <strong>${title}</strong>${en!==title?`<small lang="en">${en}</small>`:""}</div></div>`).join("")}</div>`;
+ <strong>${illustrated(title)}</strong>${en!==title?`<small lang="en">${en}</small>`:""}</div></div>`).join("")}</div>`;
 }
 const patrons=[["A Arquifada","The_Archfey"],["Ínfero","The_Fiend"],["O Grandioso e Antigo","The_Great_Old_One"],["Lâmina da Danação","The_Hexblade"]];
 function buildLine(str){
@@ -1791,12 +2128,12 @@ function displayBuild(root,stage,key=stage){
    <div class="member-picker" role="group" aria-label="Escolha o personagem">${group.map(m=>`<button type="button" aria-pressed="${p.k===m.k}" data-member-key="${m.k}" style="--c:${AVC[m.k]}">${av(m.k)}<span>${esc(NAMES[m.k])}<small>${esc(m.tag||({vc:"Feiticeiro",ka:"Bárbara",lz:"Guerreira",sh:"Clériga"})[m.k])}</small></span></button>`).join("")}</div>
    <article class="build-sheet" style="--c:${AVC[p.k]}">
    <div class="build-description">
-    <h3>${esc(NAMES[p.k])}</h3><strong>${esc(p.cls)}</strong>
+    <h3>${av(p.k)}${esc(NAMES[p.k])}</h3><strong>${esc(p.cls)}</strong>
     ${classPath(p.k,p.lv.length)}
     <p>${esc(p.role)}</p>
     ${pointsTable(p.k)}
     ${p.k==="vc"&&!fromGale?`<details class="amulet-points"><summary>Ato 3 · Com Amuleto de Saúde Maior</summary><p>Refaça os atributos só depois de equipar o amuleto. Ele fixa Constituição em 23. Sem ele, o valor volta a 8.</p>${pointsTable("amulet")}</details>`:""}
-    ${p.equipment?`<h4>Equipamento inicial</h4><p>${esc(p.equipment)}</p>`:""}
+    ${p.equipment?`<h4>Equipamento inicial</h4><p>${fmt(p.equipment)}</p>`:""}
     ${p.note?`<p class="build-advice">${fmt(p.note)}</p>`:""}
     ${companionSource(p.k)}
     ${p.k==="ga"?'<a href="https://bg3.wiki/wiki/Evocation_School" rel="noopener noreferrer" target="_blank">Escola de Evocação ↗</a>':""}
@@ -2274,7 +2611,7 @@ const all=SECS.flatMap(s=>s.ids);
 document.getElementById("acts").innerHTML=SECS.map(s=>`<a class="act" href="#${s.id}"><span>${esc(s.t)}</span><span class="bar"><i data-b="${s.id}"></i></span><small data-n="${s.id}"></small></a>`).join("");
 
 const side=document.getElementById("side");
-side.innerHTML=`<a class="h" href="#grupo">Grupo e builds</a><a class="h" href="#regras">Regras de ouro</a>`+ACTS.map(a=>{let n=0;return `<a class="h" href="#${a.id}">${esc(a.t)}</a>`+a.parts.map(pt=>`<div class="pt">${esc(pt.t)}</div>`+pt.steps.map(s=>`<a class="s${s.warn?" warn":""}" href="#p-${s.id}" data-s="${s.id}"><b>${++n}</b><span>${esc(s.t)}</span></a>`).join("")).join("")+`<a class="s" href="#${a.id}-eq"><b>⚔</b><span>Equipamento atual</span></a>`}).join("");
+side.innerHTML=`<a class="h" href="#grupo">Grupo e builds</a><a class="h" href="#regras">Regras de ouro</a><button type="button" class="guide-index" aria-haspopup="dialog" onclick="closeIndex();document.getElementById('guide').showModal()">✧ Regras do guia</button>`+ACTS.map(a=>{let n=0;return `<a class="h" href="#${a.id}">${esc(a.t)}</a>`+a.parts.map(pt=>`<div class="pt">${esc(pt.t)}</div>`+pt.steps.map(s=>`<a class="s${s.warn?" warn":""}" href="#p-${s.id}" data-s="${s.id}"><b>${++n}</b><span>${esc(s.t)}</span></a>`).join("")).join("")+`<a class="s" href="#${a.id}-eq"><b>⚔</b><span>Equipamento atual</span></a>`}).join("");
 const buildEntry=document.createElement("div");
 buildEntry.innerHTML=buildShortcut("ga","Build do Gale") + buildShortcut("ka","Build da Karlach");
 side.firstElementChild.after(...buildEntry.children);
@@ -2293,6 +2630,10 @@ for(const a of ACTS)for(const [i,part] of a.parts.entries())for(const step of pa
  const partMap=PARTSHOT[a.id+":"+i],place=partMap?.p[step.id]?.[3];
  const nearbyNames=(partMap?.extras||[]).filter(d=>d.step===step.id).map(detailTitle);
  names.push(...nearbyNames,gameName(place),gameName(step.find));
+ for(const [word] of step.p.join(" ").matchAll(termRE)){
+  const key=terms.get(word);
+  if(ART[key])names.push(ART[key][1]);
+ }
  searchIndex.set(step.id,{names,text:normalize([step.t,step.alias,step.find,a.t,part.t,place,...names,...step.p.map(line=>line.replaceAll('**',''))].join(" "))});
 }
 side.insertAdjacentHTML("afterbegin",'<div class="finder"><div class="eyebrow">Índice da campanha<button id="dismiss" class="idx" aria-label="Fechar índice">×</button></div><input type="search" id="query" placeholder="Buscar passo, dica ou item…" aria-label="Buscar passo ou item"><div role="status" id="hits"></div></div>');
@@ -2533,6 +2874,7 @@ function setupViewer(fig){
    if(data.items.length>1)face.dataset.n=pin.dataset.count=data.items.length;
   }else if(data.type==="friend"){
    face.textContent=data.label==="Shadowheart"?"SH":data.label[0];
+   face.insertAdjacentHTML("beforeend",artwork(terms.get(data.label),"face"));
    const name=document.createElement("b");name.textContent=data.label;pin.append(name);
   }else face.textContent="◆";
   pin.append(face);layer.append(pin);
@@ -2560,7 +2902,7 @@ function setupViewer(fig){
   pin.setAttribute("aria-expanded","true");
   const step=byStep.get(d.step);
   card.innerHTML=`<button type="button" class="dismiss-poi" aria-label="Fechar detalhes">×</button>
-   <strong>${esc(d.label)}</strong>
+   <strong>${illustrated(esc(d.label),false)}</strong>
    ${d.info?`<p>${esc(d.info)}</p>`:""}
    ${d.items.map(k=>`<div class="poi-item"><img src="itens/${k}.png" alt=""><div>${wikiLink(k,IT[k][0])}<small>${esc(IT[k][2])}</small></div></div>`).join("")}
    <button type="button" class="poi-go">Ver passo · ${esc(step.t)}</button>`;
@@ -3042,22 +3384,106 @@ eqd.addEventListener("click",e=>{if(e.target===eqd)eqd.close()});
 eqd.addEventListener("close",()=>{hide();eqBody.replaceChildren();drawerStep=""});
 document.getElementById("eqfab").addEventListener("click",()=>openEq());
 /* pop-ups */
+// Cada trecho usa o texto original do passo. Índices opcionais começam em zero.
+const forgeRoute=[["a1-40",0,1],["a2-1",0,3,4,5]];
+const purchases=[["a1-30",0,1]];
+const itemRoutes={
+ stormy:[["a1-30",0,5,6],["a1-31",0,1,2,3,4,5],["a1-31",11,12,13,14]],
+ staffbless:[["a1-31",0,1,2,3,4,7,8,9,10]],
+ restoration:purchases,caustic:purchases,genial:purchases,
+ speed:[["a1-30",0,2,3,4]],
+ ringprot:[["a1-12"],["a1-14"],["a1-15"],["a1-23"],["a1-34"]],
+ hellrider:[["a1-15"],["a1-23"],["a1-34",0]],
+ blood:[["a1-43",0,1,2],["a1-45"],["a1-46"]],
+ flawed_helm:forgeRoute,flawed_gloves:forgeRoute,
+ potent:[["a2-1",2],["a2-3"],["a2-8"],["a2-11"]],
+ ketheric:[["a2-15"],["a2-16"]],
+ legacy:[["a2-3"],["a3-5"]],persistence:[["a2-3"],["a3-5"]],
+ helldusk_gloves:[["a3-6"],["a3-8",0]],
+ helldusk_armour:[["a3-6"],["a3-8"],["a3-7"]],
+ silversword:[["a3-2",2],["a3-6"],["a3-8"],["a3-7"],["a3-10",0,1]]
+};
+const questDialog=document.getElementById("quest");
+function questLine(line){
+ const lead=line.match(/^\*\*(.*?)\*\*/);
+ return lead?`<strong>${esc(plain(lead[1]))}</strong>${esc(plain(line.slice(lead[0].length)))}`:esc(plain(line));
+}
+function showQuest(key){
+ const step=allSteps.find(s=>s.items?.some(row=>row[1]===key));
+ const route=itemRoutes[key]||[[step.id]];
+ const headings=key==="stormy"?["Iniciar a investigação","Buscar os ingredientes","Voltar, beber a poção e comprar"]:null;
+ questDialog.querySelector("h2").textContent=IT[key][0];
+ questDialog.querySelector(".quest-body").innerHTML=route.map(([id,...indices],i)=>{
+  const s=byStep.get(id),lines=indices.length?indices.map(n=>s.p[n]):s.p;
+  const ref=s.wiki?`<a href="https://bg3.wiki/wiki/${s.wiki}" target="_blank" rel="noopener noreferrer">BG3 Wiki ↗</a>`:"";
+  return `<section><h3>${esc(headings?.[i]||s.t)}</h3><ol>${lines.map(line=>`<li>${questLine(line)}</li>`).join("")}</ol>${ref}</section>`;
+ }).join("");
+ questDialog.showModal();
+ questDialog.scrollTop=0;
+}
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-quest]");
+ if(!button)return;
+ const fromTip=tip.contains(button);
+ if(fromTip)cur?.focus({preventScroll:true});
+ hide();
+ showQuest(button.dataset.quest);
+});
 const tip=document.getElementById("tip");let cur=null,shownAt=0;
-function show(b){const t=b.dataset.t,d=(t==="i"?IT:SP)[b.dataset.tip];if(!d)return;
- (b.closest("dialog")||document.body).append(tip);tip.innerHTML=t==="i"?`${window.ICOK?.has(b.dataset.tip)?`<img class="big" src="itens/${b.dataset.tip}.png" alt="">`:""}<b>${esc(d[0])}</b><small lang="en">${esc(d[5])}</small><small>${esc(d[1])}</small><p>${esc(d[2])}</p><p class="w"><span>Onde:</span> ${esc(d[3])}</p>`:`<b>${esc(d[0])}</b><small>Em inglês: ${esc(d[1])}</small><p>${esc(d[2])}</p>`;
- if(cur&&cur!==b)cur.setAttribute("aria-expanded","false");
- tip.hidden=false;const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+let dismissTip;
+function show(b){
+ clearTimeout(dismissTip);
+ const {t,tip:key}=b.dataset;
+ const d=({i:IT,s:SP,a:ART})[t]?.[key];
+ if(!d)return;
+ const item=t==="i",extra=t==="a",en=item?d[5]:d[1];
+ const url=item?"https://gamestegy.com/bg3/wiki/"+wikiPages[key]:"https://bg3.wiki/wiki/"+encodeURIComponent(en.replaceAll(" ","_"));
+ const step=item?allSteps.find(s=>s.items?.some(row=>row[1]===key)):null;
+ const row=step?.items?.find(r=>r[1]===key);
+ const localStep=byStep.get(b.closest(".st")?.id.slice(2));
+ const picture=b.querySelector("img")?.getAttribute("src");
+ const context=b.closest("[data-level]");
+ const advice=extra?extraInfo[key]:d[2];
+ (b.closest("dialog")||document.body).append(tip);
+ tip.style.setProperty("--rarity",item?rarity(d[1]):"var(--gold)");
+ tip.innerHTML=`<button type="button" class="close" aria-label="Fechar detalhes">×</button>
+ ${picture?`<img class="big" src="${picture}" alt="" onerror="this.remove()">`:""}
+ <b>${esc(d[0])}</b><small lang="en">${esc(en)}</small>
+ ${item||extra?`<small>${esc(item?d[1]:d[2])}</small>`:""}
+ ${advice?`<p>${illustrated(esc(advice),false)}</p>`:""}
+ ${item?`<p class="w"><span>Onde</span> · ${esc(d[3])}</p>`:""}
+ ${row?`<button class="btn" type="button" data-quest="${key}" aria-haspopup="dialog">Como conseguir</button><p>Registro · ${esc(step.t)} · ${esc(P[row[2]])}</p>${row[3]?`<p>${esc(plain(row[3]))}</p>`:""}`:""}
+ ${!row&&localStep?`<small>${esc(localStep.t)} · Nv. ${esc(localStep.lv)}</small>`:""}
+ ${context?`<small>${esc(NAMES[b.closest("[data-member]")?.dataset.member]||"")} · Nível ${esc(context.dataset.level)}</small>`:""}
+ <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${item?"Gamestegy":"BG3 Wiki"} ↗</a>`;
+ tip.querySelector(".close").onclick=()=>{b.focus({preventScroll:true});hide()};
+ if(cur&&cur!==b){cur.setAttribute("aria-expanded","false");cur.removeAttribute("aria-describedby")}
+ // Mantenha a área de clique livre mesmo quando os detalhes forem longos.
+ const r=b.getBoundingClientRect();
+ tip.style.maxHeight=Math.min(innerHeight*.75,Math.max(r.top,innerHeight-r.bottom)-16)+"px";
+ tip.hidden=false;tip.scrollTop=0;const w=tip.offsetWidth,h=tip.offsetHeight;
  const x=Math.min(Math.max(8,r.left),innerWidth-w-8);let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
  tip.style.left=x+"px";tip.style.top=y+"px";cur=b;shownAt=performance.now();b.setAttribute("aria-expanded","true");b.setAttribute("aria-describedby","tip")}
-function hide(){tip.hidden=true;if(cur){cur.setAttribute("aria-expanded","false");cur.removeAttribute("aria-describedby")}cur=null}
-document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest?.(".tt");if(b)show(b)});
-document.addEventListener("pointerout",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest?.(".tt");if(b&&!b.contains(e.relatedTarget))hide()});
-document.addEventListener("focusin",e=>{const b=e.target.closest?.(".tt");if(b)show(b)});
-document.addEventListener("focusout",e=>{if(e.target.closest?.(".tt"))hide()});
+function hide(){clearTimeout(dismissTip);tip.hidden=true;if(cur){cur.setAttribute("aria-expanded","false");cur.removeAttribute("aria-describedby")}cur=null}
+document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest?.(".tt");if(b&&b!==cur)show(b)});
+document.addEventListener("pointerout",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest?.(".tt");if(b&&!b.contains(e.relatedTarget))dismissTip=setTimeout(hide,300)});
+document.addEventListener("focusin",e=>{const b=e.target.closest?.(".tt:focus-visible");if(b&&b!==cur)show(b)});
+tip.addEventListener("pointerenter",()=>clearTimeout(dismissTip));
+tip.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hide()});
+document.addEventListener("focusout",e=>{
+ if((e.target.closest?.(".tt")||tip.contains(e.target))&&!tip.contains(e.relatedTarget)&&e.relatedTarget!==cur)hide()
+});
+document.addEventListener("keydown",e=>{
+ if(cur&&e.target===cur&&e.key==="Tab"&&!e.shiftKey){e.preventDefault();tip.querySelector(".close").focus()}
+ if(cur&&e.key==="Tab"&&((e.shiftKey&&e.target===tip.querySelector(".close"))||(!e.shiftKey&&e.target===tip.querySelector("a")))){
+  e.preventDefault();cur.focus({preventScroll:true});hide();
+ }
+ if(cur&&e.key==="Escape"){e.preventDefault();const owner=cur;owner.focus({preventScroll:true});hide()}
+});
 document.addEventListener("click",e=>{const b=e.target.closest(".tt");
  if(b){e.preventDefault();if(cur===b&&performance.now()-shownAt>350)hide();else show(b);return}
  if(!tip.contains(e.target))hide()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+
 addEventListener("scroll",()=>{if(cur)hide()},{passive:true});
 for(const modal of [eqd,buildDialog])modal.addEventListener("scroll",hide,{passive:true});
 

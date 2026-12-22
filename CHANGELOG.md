@@ -1,0 +1,21 @@
+# Histórico do guia
+
+## Como conseguir os itens
+
+- A consulta dos 55 itens abre o roteiro de obtenção sem trocar de passo nem marcar a compra. O guia passou de 254 para 283 instruções nos mesmos 82 passos.
+- Detalhadas a investigação de [Omeluum](https://bg3.wiki/wiki/Help_Omeluum_Investigate_the_Parasite), a [Torre Arcana](https://bg3.wiki/wiki/Arcane_Tower), a [compra das botas](https://bg3.wiki/wiki/Boots_of_Stormy_Clamour) e a [cura de Thulla](https://bg3.wiki/wiki/Cure_the_Poisoned_Gnome).
+- Revisados os acessos à [Armadura Luminosa](https://bg3.wiki/wiki/Luminous_Armour) e ao [Anel de Fulgor](https://bg3.wiki/wiki/Coruscation_Ring), o uso da [liga de Kith](https://bg3.wiki/wiki/Infernal_Alloy) e do [Ferro Infernal](https://bg3.wiki/wiki/Infernal_Iron), o [resgate de Lakrissa](https://bg3.wiki/wiki/Rescue_the_Tieflings) e o saque do [escudo](https://bg3.wiki/wiki/Ketheric%27s_Shield).
+- Esclarecidos o momento de compra do [Anel de Regeneração](https://bg3.wiki/wiki/Ring_of_Regeneration), o acesso a Helsik e a apresentação do [Martelo Órfico a Voss](https://bg3.wiki/wiki/Free_Orpheus) como prova de que foi obtido. O jogador conserva o martelo.
+
+## Em revisão sobre 4bf2454
+
+- Incluídos 33 retratos e 77 ícones locais com inventário, fontes e atualização por Python.
+- Adicionadas Regras do guia ao índice e ao cabeçalho. As Regras de ouro continuam com marcações independentes.
+- Atualizados filtros, fichas, marcadores, diálogos e detalhes de itens e habilidades. A busca reconhece nomes em inglês do catálogo complementar nas instruções.
+- Detalhadas as instruções de revivificação, da Gema Umbral e do baú da selva de Akabi.
+- Adicionados testes de imagem, persistência de nível, toque e teclado nas cinco larguras.
+- Preservados IDs, chaves de armazenamento, cinco builds, 82 passos, 254 instruções e trajetos originais.
+
+## 4bf2454
+
+Preparação para manutenção no Codex Cloud, com regras do repositório e testes portáteis.

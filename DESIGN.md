@@ -1,0 +1,33 @@
+# Interface do Guia do Modo Honra
+
+O guia deve funcionar com index.html aberto diretamente e no GitHub Pages. A prioridade é encontrar o próximo passo com uma mão, mesmo durante uma partida.
+
+## Paleta e tipografia
+
+| Uso | Valor |
+|---|---|
+| Fundo e superfícies | #111318 e #202126 |
+| Divisores | #504638 |
+| Texto e apoio | #f2e9d9 e #ccc2b1 |
+| Ouro e títulos | #eac185 e #f9e8c8 |
+| Pronto e atenção | #88e2ca e #ff9787 |
+| Você, Karlach, Lae’zel, Shadowheart e Gale | #d9a94e, #e5553e, #9fc35a, #ad8fe3 e #7fa7d9 |
+| Incomum, raro, muito raro e lendário | #a8db8e, #86ccff, #ddabff e #ffc46b |
+
+Georgia com alternativa serifada nos títulos. Segoe UI com alternativa sem serifa no texto, base de 16 px, entrelinha de 1,5 e 1,65 nas instruções. Use a escala de 4, 8, 12, 16 e 24 px para os espaços. Reserve o brilho para foco, seleção e pontos de orientação.
+
+## Componentes e estados
+
+- O d20 e a contagem mostram o progresso. A barra de ferramentas reúne nível, filtros e próximo passo. O índice contém a busca e as duas áreas de regras.
+- Cada passo separa conclusão, instruções, localização e itens obtidos. Mostre o nível em texto e preserve o estado expandido dos controles.
+- Use o marcador de cor e o nome ao lado dos retratos. O protagonista usa a insígnia de Magia das Trevas. Em falha de imagem, mantenha a inicial. Nas fichas, use 52 px no título e 24 a 32 px nos seletores.
+- Ícones de consulta usam 28 px, proporção preservada e texto visível. A raridade segue a descrição do item. Mostre a classificação por escrito nos detalhes.
+- Nos mapas, preserve números, posição dos pontos, direção e trechos independentes. O retrato ocupa o interior do marcador de aliado. A ficha do ponto pode identificar outras pessoas.
+
+## Interação e acessibilidade
+
+Os detalhes abrem por foco, mouse ou toque. Mantenha o ponteiro livre para alcançar a referência e o botão de fechar. Tab entra nos controles do painel. Escape retorna ao conteúdo. Limite a altura a 75dvh e permita rolagem. Não mostre campos desconhecidos.
+
+Dê nome acessível aos controles. Imagens que repetem o texto usam alt vazio. Use foco de 3 px em #ffdc99, texto ou símbolo além da cor e áreas de toque amplas. Respeite prefers-reduced-motion. As transições de cor duram 140 ms.
+
+Até 850 px, o índice vira menu e os filtros ganham uma linha. Até 450 px, mantenha texto nos filtros compactos e retratos na seleção da ficha. Use consultas de contêiner nas fichas. Verifique 320, 390, 768, 1366 e 1920 px, inclusive nomes longos e diálogos rolados.

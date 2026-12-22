@@ -1,0 +1,138 @@
+# Retrato
+Shadowheart|Shadowheart|Umbralma
+Lae'zel|Lae'zel
+Karlach|Karlach
+Gale|Gale
+Astarion|Astarion
+Wyll|Wyll
+Withers|Withers|Funestus
+Volo|Volo
+Dammon|Dammon
+Arron|Arron
+Tia Ethel|Auntie Ethel
+Minthara|Minthara
+Dror Ragzlin|Dror Ragzlin
+Alfira|Alfira
+Isobel|Isobel
+Ketheric Thorm|Ketheric Thorm|Ketheric
+Orin|Orin
+Gortash|Enver Gortash
+# Consumível
+Poção de Velocidade|Potion of Speed
+Elixir de Força do Gigante da Colina|Elixir of Hill Giant Strength
+Elixir de Sede de Sangue|Elixir of Bloodlust
+Pergaminho de Revivificação|Scroll of Revivify|Pergaminhos de Revivificação|Pergaminho de Revivificar
+# Missão
+Ametista Escura|Dark Amethyst
+Runa Preternatural|Eldritch Rune
+Ferro Infernal|Infernal Iron
+Lanterna da Lua|Moonlantern
+Martelo Órfico|Orphic Hammer
+Brasão do Mestre da Aurora|Dawnmaster's Crest
+bomba de pólvora rúnica|Runepowder Bomb
+# Subclasse
+Magia das Trevas|Shadow Magic
+Lâmina da Danação|The Hexblade
+Mestre de Batalha|Battle Master
+Domínio da Guerra|War Domain
+Domínio da Enganação|Trickery Domain
+Escola de Evocação|Evocation School
+Berserker|Berserker
+# Talento
+Aprimoramento de Habilidade|Ability Improvement
+# Classe
+Esculpir Magias|Sculpt Spells
+Truque Potente|Potent Cantrip
+Evocação Fortalecida|Empowered Evocation
+Senso de Perigo|Danger Sense
+Movimentação Rápida|Fast Movement
+Crítico Brutal|Brutal Critical
+Presença Intimidante|Intimidating Presence
+Canalizar Divindade|Channel Divinity
+Expulsar Mortos-vivos|Turn Undead
+Destruir Mortos-vivos|Destroy Undead
+Manto da Sombra|Cloak of Shadows
+Golpe Divino: Veneno|Divine Strike: Poison
+Intervenção Divina|Divine Intervention
+# Raça
+Destruição Cauterizante|Searing Smite
+Marca da Punição|Branding Smite
+Psionismo Githyanki: Saltar|Githyanki Psionics: Jump
+# Magia
+Névoa Obscurecente|Fog Cloud
+Lançar Maldição|Bestow Curse
+Medo|Fear
+Polimorfia|Polymorph
+Dominar Pessoa|Dominate Person
+Aparentando|Seeming
+# Ação
+Disparada|Dash
+Golpe Frenético|Frenzied Strike
+Arremesso Furioso|Enraged Throw
+Fugir|Flee Combat
+# Efeito
+Bênção da Pixie|Pixie Blessing (Condition)
+Cargas Elétricas|Lightning Charges (Condition)
+Imparável|Unstoppable (Condition)
+# Missão
+Trombeta de Guerra do Grumo|Lump's War Horn
+Necromancia de Thay|Necromancy of Thay
+# Recompensa
+Olho Postiço do Volo|Volo's Ersatz Eye
+Amor de Loviatar|Loviatar's Love (Condition)
+# Magia
+Revelar Invisibilidade|See Invisibility
+Liberdade de Movimento|Freedom of Movement
+# Ação
+Golpe de Pomo|Pommel Strike
+Golpe de Escudo|Shield Bash
+Lacerar|Lacerate
+Golpe Amplo|Cleave
+# Missão
+flor de sussur|Sussur Bloom
+Língua-da-Loucura|Tongue of Madness
+Esporos de Timmask|Timmask Spores
+# Equipamento
+Luz Guia|Guiding Light
+Clava da Força do Gigante da Colina|Club of Hill Giant Strength
+Anel Perigoso|Risky Ring
+Meia Armadura Githyanki|Githyanki Half Plate
+anel de Akabi|Djinni Ring
+# Missão
+Amuleto de Bhaal|Amulet of Bhaal
+Gema Umbral|Umbral Gem
+# Efeito
+Reverberando|Reverberation (Condition)
+# Equipamento
+Primazia dos Anões|Dwarven Thrower
+Nyrulna|Nyrulna
+# Magia
+Produzir Chama|Produce Flame
+# Ação
+Ajudar|Help
+# Efeito
+sangramento|Bleeding (Condition)
+# Missão
+Mithral|Mithral Ore
+Molde de tala|Splint Mould
+Molde de escamas|Scale Mail Mould
+fragmento githyanki|Gith Shard
+# Consumível
+barris de pólvora|Smokepowder Barrel
+frasco de pólvora rúnica|Runepowder Vial
+# Retrato
+Aylin|Dame Aylin
+Omeluum|Omeluum
+Raphael|Raphael
+Cazador|Cazador Szarr
+Sarevok|Sarevok Anchev
+Halsin|Halsin
+Jaheira|Jaheira
+Minsc|Minsc
+Zhalk|Commander Zhalk
+Anders|Anders
+Roah Moonglow|Roah Moonglow
+Blurg|Blurg
+Derryth|Derryth Bonecloak
+Entharl Danthelon|Entharl Danthelon
+Ferg Drogher|Ferg Drogher
