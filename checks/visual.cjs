@@ -21,8 +21,63 @@ require('fs').mkdirSync('checks/output',{recursive:true});
   await page.goto(pathToFileURL('index.html').href);
   const click=async selector=>mobile?page.locator(selector).first().tap():page.locator(selector).first().click();
   console.log(width,await page.evaluate(()=>[Math.round(performance.now()),document.querySelectorAll('.step-how li').length,document.querySelectorAll('.tt.extra').length]));
-  assert.equal(await page.locator('.step-how li').count(),283);
+  assert.equal(await page.locator('.step-how li').count(),289);
   await shot('guia');
+  if(mobile){
+   await click('#nav-search');
+   await page.waitForSelector('#side input');
+   await click('#dismiss');
+   await click('#nav-team');
+   await page.waitForSelector('#build-dialog[open]');
+   await page.keyboard.press('Escape');
+  }
+  assert.equal(await page.locator('.map-log').count(),23);
+  assert.equal(await page.locator('#facets polygon').count(),20);
+  await click('#hide');
+  await page.reload();
+  assert.ok(await page.isChecked('#hide'));
+  assert.ok(await page.locator('body').evaluate(b=>b.classList.contains('hide')));
+  await page.evaluate(()=>{
+   const boxes=[...document.querySelectorAll('input[data-k]')];
+   const saved=Object.fromEntries(boxes.slice(0,Math.floor(boxes.length/2)).map(b=>[b.dataset.k,true]));
+   localStorage.setItem('bg3-honra-checklist',JSON.stringify(saved));
+  });
+  await page.reload();
+  await page.evaluate(()=>scrollTo(0,0));
+  await shot('dado');
+  assert.equal(await page.innerText('#pct'),'50%');
+  assert.equal(await page.locator('#facets stop:first-child[offset="1"]').count(),10);
+  await page.evaluate(()=>openStep('s1-1'));
+  assert.ok(await page.isChecked('#hide'));
+  await page.evaluate(()=>localStorage.removeItem('bg3-honra-checklist'));
+  await page.reload();
+  for(const id of ['ato-1','ato-2','ato-3']){
+   await page.locator('#'+id).evaluate(el=>el.scrollIntoView());
+   await shot(id);
+   assert.equal(await page.getAttribute('body','data-region'),id);
+  }
+  await page.evaluate(()=>openStep('a1-31'));
+  await page.locator('#p-a1-31').evaluate(el=>el.scrollIntoView());
+  await shot('torre');
+  if(mobile)await click('#nav-map');
+  else await click('#p-a1-31 [data-locate]');
+  const map=page.locator('#map-dialog[open]');
+  await map.waitFor();
+  await map.locator('.map-status').waitFor({state:'hidden',timeout:12000});
+  await click('#map-dialog .map-log summary');
+  await shot('destinos');
+  const vendor=map.locator('.destinations button').filter({hasText:'Botas de Tempestade Estrondosa'}).first();
+  await vendor.click();
+  await map.locator('.poi-card:not([hidden])').waitFor();
+  await shot('vendedor');
+  await click('#map-dialog [data-quest="stormy"]');
+  await page.waitForSelector('#quest[open]');
+  await click('#quest button');
+  await click('#map-dialog [data-view=close]');
+  await click('#hide');
+  await page.reload();
+  assert.equal(await page.isChecked('#hide'),false);
+
   assert.equal(await page.locator('.loot [data-quest]').count(),55);
   await page.evaluate(()=>openStep('a1-30'));
   await click('.loot [data-quest="stormy"]');
