@@ -293,8 +293,25 @@ body[data-w=vc] .part:not(:has(.it[data-o=vc])),body[data-w=ka] .part:not(:has(.
 @media(max-width:1000px){.pgrid{grid-template-columns:1fr}}
 .inv{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.slot{overflow:hidden}.slot .now{overflow-wrap:anywhere;hyphens:auto}
 
-.route path.trail{fill:none;stroke:#f3d189;stroke-linecap:round;opacity:.95;animation:march 1.2s linear infinite}
-.route path.halo{fill:none;stroke:#120a07;stroke-linecap:round;opacity:.7}
+.route path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route path.trail{stroke:#ffdf91;stroke-width:2.7;stroke-dasharray:6 7;animation:march 2s linear infinite;--d:13}
+.route path.halo{stroke:#1a1009;stroke-width:5.7;opacity:.8}
+.route path.direction{stroke:#fff0b0;stroke-width:3}
+.route path.edge{stroke:#201305;stroke-width:6}
+.route .ends{fill:var(--mint);stroke:#17100d;stroke-width:2}
+.walk-bar{display:flex;align-items:center;gap:5px;padding:4px 9px;border-top:1px solid var(--line);background:#191a1b}
+.walk-bar .walk-symbol{flex:none;color:#ffdf91;width:28px}
+.walk-bar select{min-width:0;flex:1;border:0;color:var(--ink);font:inherit;font-size:14px;background:#191a1b;padding:5px 0;text-overflow:ellipsis;cursor:pointer}
+.walk-bar button{justify-content:center;color:var(--gold);padding:0;min-width:35px;min-height:34px;font-size:21px}
+.vw .walk-bar button:hover{background:#3b3328}
+.vw .walk-bar [data-dir="-1"] svg{transform:rotate(180deg)}
+.walk-note{color:var(--dim);font-size:12px;line-height:1.4;padding:3px 10px 6px;background:#191a1b;margin:0}
+.walk-bar select:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.map-link .walk-open{background:#172822;border-color:#436558;color:var(--mint)}
+.map-link .walk-open:hover{background:#203e35}
+@container(max-width:370px){.walk-bar{padding:2px 5px;gap:2px}.walk-bar select{font-size:13px}.walk-bar .walk-symbol{width:20px}}
+@media(min-width:851px){.vw:not(#map-dialog .vw) .vport{height:clamp(245px,min(34vw,100dvh - 277px),560px)}}
+@media(max-height:480px){#map-dialog .vw figcaption,#map-dialog .vw .walk-note{display:none}}
 @keyframes march{to{stroke-dashoffset:calc(var(--d) * -1px)}}
 @media (prefers-reduced-motion:reduce){.route path.trail{animation:none}}
 #eqd{position:fixed;inset:0 0 0 auto;width:min(1100px,96vw);max-width:none;max-height:none;height:100vh;margin:0;padding:0;border:0;border-left:2px solid var(--gold);background:var(--bg);color:var(--ink)}
@@ -1819,6 +1836,18 @@ function openBuild(stage,key=stage,level){
  }
 }
 function followBuildLink(){
+ if(location.hash==="#caminho-volo"||location.hash==="#caminho-praia"){
+  const volo=location.hash==="#caminho-volo";
+  const fig=document.querySelector(volo?'[data-key="ato-1:6"]':'[data-key="ato-1:1"]');
+  if(!fig)return;
+  openStep(volo?"a1-25":"a1-4");
+  fig.scrollIntoView({block:"center"});
+  fig.querySelector('[data-view="expand"]').click();
+  const picker=fig.querySelector(".walk-pick");
+  picker.value=volo?"1":"0";
+  picker.dispatchEvent(new Event("change"));
+  return;
+ }
  if(location.hash==="#equipamento"){openEq();return}
  if(location.hash==="#withers"||location.hash==="#volo"){
   const id=location.hash==="#volo"?"a1-25":"a1-9";
@@ -2081,6 +2110,102 @@ const atlas={
  "baldurs-gate":{file:"Baldur's Gate _ Baldur's Gate 3 Interactive Map _ MapGenie (whole) (1).png",width:7488,height:6912},
  "shadow-cursed":{file:"Shadow-Cursed Lands _ Baldur's Gate 3 Interactive Map _ MapGenie (whole).png",width:5696,height:6976}
 };
+// Trilhas em pixels do mapa original. Cada lista é uma seção contínua.
+// O terceiro campo identifica os trechos desenhados à mão.
+const WALKS={
+ "ato-1:0":[
+  ["Cápsula → runa",[[2143,444,2143,454,2153,464,2153,535,2183,566,2234,566,2306,637,2418,637,2448,668,2469,668,2489,688,2571,688,2581,678,2632,678,2642,668,2968,668,3049,586,3131,586,3172,627,3274,627,3304,607,3325,607,3335,597,3345,597,3386,637,3386,658,3376,668]]],
+  ["Cápsula → leme",[[2143,444,2143,454,2153,464,2153,770,2132,790,2132,841,2081,892,2081,963,2051,994,2051,1249,2041,1259,2041,1289,1969,1361,1745,1361]]],
+  ["Leme → Zhalk",[[1745,1361,1694,1361,1684,1351,1653,1351,1643,1361,1562,1361],[1552,1361,1225,1361,1185,1402]]],
+  ["Zhalk → transponder",[[1185,1402,1093,1402,1073,1381,940,1381,930,1371,838,1371,828,1381,614,1381,594,1361,482,1361]]]
+ ],
+ "ato-1:1":[
+  ["Praia → Gale",[[3307,1565,3311,1570,3314,1570,3318,1572,3331,1558,3333,1558,3338,1553,3338,1530,3361,1510,3361,1497,3363,1495,3363,1485,3358,1477,3359,1467,3356,1463,3356,1456,3352,1452,3352,1445,3327,1423,3317,1412,3298,1412,3286,1421,3279,1421,3258,1440,3203,1438,3199,1435,3197,1435,3184,1422,3186,1417,3183,1416,3182,1411,3176,1405,3169,1406,3167,1403,3163,1403,3157,1397,3149,1397,3119,1367,3102,1367,3097,1362,3097,1353,3094,1351,3094,1341,3089,1335,3089,1330,3086,1326,3086,1305,3099,1291,3099,1288,3106,1282,3107,1283],[3109,1286,3121,1287,3133,1300,3148,1300,3151,1302,3153,1302,3162,1311,3177,1311,3182,1313,3184,1311]]],
+  ["Gale → Lae’zel",[[3184,1311,3204,1330,3219,1330,3226,1323,3227,1286,3224,1283,3224,1281,3216,1272,3198,1271,3187,1260,3172,1260,3167,1255,3163,1255,3151,1241,3151,1231,3186,1196,3191,1197,3196,1196,3197,1198,3208,1200,3222,1200,3224,1197,3226,1192,3229,1195]]],
+  ["Portal → Astarion",[[3184,1311,3183,1313,3163,1313,3153,1303,3129,1303,3113,1287,3109,1286],[3107,1283,3106,1282,3099,1288,3099,1292,3068,1323,3068,1328,3036,1361,3036,1373,3033,1376,3033,1387,3051,1405]]],
+  ["Praia → porta das ruínas",[[3307,1565,3311,1570,3314,1570,3318,1572,3331,1558,3333,1558,3338,1553,3338,1530,3361,1510,3361,1497,3363,1495,3363,1485,3358,1476,3359,1475,3359,1467,3356,1463,3356,1456,3352,1452,3352,1420,3343,1411,3342,1381,3339,1378],[3339,1377,3339,1367]]]
+ ],
+ "ato-1:10":[
+  ["Criadouro → Jeera",[[4849,2250,4844,2253,4844,2265,4831,2278,4831,2300],[4831,2303,4831,2325,4836,2333,4836,2348,4869,2380,4869,2390,4874,2393,4889,2378]]],
+  ["Jeera → enfermaria",[[4889,2378,4874,2393,4869,2390,4866,2363,4834,2330,4831,2303],[4831,2300,4831,2295,4811,2278,4794,2275,4794,2248,4791,2248,4791,2260,4786,2265,4779,2265,4771,2258,4729,2258,4726,2255,4674,2258,4656,2265],[4651,2265,4631,2265,4584,2313,4579,2313,4564,2328,4556,2328,4549,2335,4406,2335,4369,2298,4369,2288,4364,2283]]],
+  ["Criadouro → inquisidor",[[4849,2250,4846,2243,4891,2198,4896,2178,4896,2080,4894,2070,4899,2065,4899,2058,4884,2043,4864,2043,4854,2028,4846,2028,4841,2023,4824,2023,4791,1990,4771,1990,4734,1958,4734,1930,4719,1913,4719,1813,4736,1795,4731,1758,4731,1725],[4731,1720,4726,1713,4726,1688,4734,1680,4736,1668],[4736,1665,4734,1650,4729,1645,4726,1615],[4726,1613,4726,1585,4724,1583]]]
+ ],
+ "ato-1:2":[
+  ["Sarcófago → Jergal",[[3687,1360,3686,1358,3688,1356,3688,1311,3683,1306,3678,1305],[3674,1305,3672,1302,3672,1290,3671,1288,3671,1281,3674,1278],[3678,1278,3682,1272,3682,1266,3692,1256,3692,1240],[3692,1237,3692,1200,3686,1192],[3686,1186,3687,1185,3687,1175,3699,1162,3694,1157,3689,1158,3687,1156]]],
+  ["Jergal → Funestus",[[3687,1142,3688,1136,3694,1130]]]
+ ],
+ "ato-1:3":[
+  ["Portão → Arron",[[3246,1073,3247,1078,3241,1085,3182,1083,3166,1067,3166,1060,3163,1056,3163,1052,3156,1045,3156,1031,3153,1027,3153,998,3148,993,3148,923,3147,912,3143,908,3143,872,3142,862,3139,860,3139,835,3138,833]]],
+  ["Arron → Dammon",[[3138,833,3129,833,3126,837,3104,837,3092,825,3089,820,3076,807,3074,795],[3073,793,3073,782,3077,778,3078,751,3087,742,3087,733,3078,725,3074,726]]],
+  ["Dammon → harpias",[[3074,726,3078,725,3084,730,3112,700,3134,700,3153,716,3153,718,3164,730,3164,737,3173,745],[3177,747,3184,755,3222,755],[3224,753,3227,751,3241,751,3248,758],[3249,758,3253,762,3263,762],[3264,762,3266,768,3277,780],[3277,781,3277,785,3281,788],[3281,790,3282,800],[3282,801,3282,806],[3281,806,3281,808,3297,826,3298,825,3324,825,3367,782],[3367,781,3367,778,3384,761],[3381,761,3376,753,3376,746,3371,741,3369,735,3373,731,3397,731,3403,737,3403,742,3411,750,3419,750,3427,757,3437,757,3439,760]]],
+  ["Volo → pais de Arabella",[[3282,845,3282,817,3279,815,3281,806],[3282,806,3282,801],[3282,800,3281,790],[3281,788,3279,782],[3279,781,3279,766]]]
+ ],
+ "ato-1:4":[
+  ["Karlach → posto de pedágio",[[2903,868,2906,868,2908,866,2908,853,2909,852,2906,848],[2904,847,2896,838,2891,838,2831,778,2831,768,2819,757,2819,753,2811,743,2811,725,2843,692,2849,692,2852,690,2858,688,2883,712,2883,715,2887,718],[2891,722,2894,725]]],
+  ["Posto → Repouso de Waukeen",[[2894,725,2891,722],[2887,718,2886,715,2879,708,2871,708,2853,726],[2853,727,2853,731,2844,740,2838,740,2836,742],[2833,746,2829,747,2801,776,2794,777],[2792,780,2792,782,2782,790,2733,790,2704,758,2694,758,2691,755,2643,755,2641,757,2631,757,2623,752,2612,752,2598,738,2591,738,2533,682,2453,683,2439,697,2439,700]]],
+  ["Portal → Florrick",[[2439,700,2439,697,2461,676,2462,670,2473,658,2473,647,2481,640,2481,632,2477,628,2477,620,2493,603,2493,600],[2493,595,2493,585,2499,578]]]
+ ],
+ "ato-1:5":[
+  ["Entrada norte → moinho",[[2724,1050,2699,1073,2686,1075,2678,1082,2673,1082,2667,1085,2666,1083],[2661,1081,2652,1081,2648,1077,2637,1077,2624,1065]]],
+  ["Moinho → ogros",[[2624,1065,2636,1076,2652,1076,2657,1081,2661,1081],[2666,1083,2686,1102,2689,1107,2689,1111,2698,1120,2698,1122,2676,1142,2674,1146,2654,1166,2654,1168,2644,1180],[2646,1185,2646,1187,2648,1190,2648,1195,2652,1200]]],
+  ["Ogros → baú",[[2652,1200,2651,1193,2646,1187,2646,1185],[2644,1180,2644,1177,2674,1146,2676,1142,2698,1122,2699,1117,2698,1113,2701,1107]]]
+ ],
+ "ato-1:6":[
+  ["Portal → Volo no pátio",[[2446,1007,2447,1007,2447,1005,2428,1005,2424,1002,2422,1005,2422,1027,2409,1041,2403,1043,2398,1042,2391,1048],[2386,1047,2384,1050,2382,1047],[2378,1047,2368,1048]]],
+  ["Entrada da capela → cela de Volo",[[1651,911,1651,878],[1651,877,1651,864,1653,863],[1653,862,1653,814,1651,813],[1651,812,1651,796,1658,789,1685,789,1686,788],[1690,784,1694,782],[1698,781,1699,779,1699,766,1710,753,1710,749,1720,739,1729,739,1740,728,1745,728]]],
+  ["Cela → Abdirak",[[1745,728,1735,729,1725,739,1720,739,1718,742,1718,744,1711,751,1706,762,1713,768,1749,768,1751,766]]]
+ ],
+ "ato-1:7":[
+  ["Posto selûnita → minotauros",[[1356,966,1351,965,1347,961,1341,961,1331,951,1324,951,1307,935,1307,924,1301,917,1302,914],[1302,907,1301,906,1302,905],[1301,904,1297,900,1297,891,1296,890],[1296,889,1296,884,1299,880],[1295,879,1297,879,1297,862,1295,861],[1292,857,1290,856,1290,852],[1290,850,1289,847,1286,849,1284,846,1282,847],[1277,846,1266,846,1262,844],[1261,845,1255,846,1246,854,1239,852,1230,854,1229,852,1230,845,1232,846,1235,844,1235,836,1230,831,1230,837,1229,837,1227,834,1217,822,1217,795,1216,794]]],
+  ["Minotauros → colônia",[[1216,794,1222,787,1222,780,1215,772],[1215,771,1214,771,1214,767,1220,761,1222,749],[1222,745,1224,735,1211,724],[1210,722,1210,700,1182,672],[1181,671,1181,659,1175,652,1171,652,1169,650],[1171,645,1166,641,1165,635,1165,622,1162,620,1162,614,1165,611]]],
+  ["Derryth → Blurg",[[1045,589,1069,589,1091,566,1095,566,1102,559,1121,559,1124,556,1127,557,1131,556],[1135,556,1135,560,1139,565,1152,579,1191,580]]]
+ ],
+ "ato-1:8":[
+  ["Víscera → Minthara",[[1651,736,1651,716,1654,713],[1654,707,1659,706,1695,667,1699,667,1715,651],[1719,649,1719,646,1721,643,1721,639,1718,638,1720,636,1720,621],[1720,618,1720,611,1723,607,1718,606,1716,603,1728,602,1730,604,1734,604,1740,601,1746,599]]],
+  ["Minthara → Dror Ragzlin",[[1746,599,1739,599,1733,604,1726,604,1720,602,1716,603,1718,606,1723,607,1723,609,1720,612,1720,618],[1720,621,1720,636,1718,638,1721,639,1721,644,1719,647,1719,649],[1715,651,1700,664,1693,664,1688,659,1688,657,1669,638,1669,634,1654,619],[1653,614,1651,612]]]
+ ],
+ "ato-1:9":[
+  ["Escadas do cais → Brithvar",[[241,710,242,711,242,852,244,853]]],
+  ["Brithvar → escombros",[[244,853,241,855,241,870,249,877,249,882,251,885],[252,888,254,897,256,900,256,930,250,936,246,936,226,956]]],
+  ["Molde de tala → escamas",[[327,960,329,961,329,976,324,981],[321,986,321,988,309,1001,309,1017,306,1020],[306,1021,306,1028,282,1055],[281,1055,277,1058,275,1067]]]
+ ],
+ "ato-2:0":[
+  ["Portal → Talli",[[2313,3254,2298,3252,2263,3289,2253,3289,2248,3284]]],
+  ["Talli → Jaheira",[[2248,3284,2243,3287,2235,3274,2198,3274,2188,3279,2145,3279,2140,3274],[2133,3274,2120,3274,2113,3267,2083,3267,2065,3249]]],
+  ["Jaheira → Dammon",[[2065,3249,2083,3232,2083,3199,2118,3164,2133,3162],[2140,3162,2168,3162,2200,3129,2223,3129,2243,3109]]]
+ ],
+ "ato-2:1":[
+  ["Olaria → emboscada",[[2145,3874,2160,3879],[2163,3882,2170,3889,2183,3887,2188,3892,2188,3904,2193,3909,2193,3929,2195,3932],[2195,3934,2213,3939],[2223,3947,2225,3949,2253,3949,2258,3954,2263,3962,2260,4009,2300,4054],[2308,4069,2318,4079,2320,4109],[2318,4114,2308,4124,2308,4157],[2305,4162,2303,4164,2303,4184,2308,4189,2308,4252,2295,4267,2298,4284,2288,4292,2285,4302,2238,4304],[2233,4304,2213,4304,2208,4309,2188,4309,2180,4314,2175,4312,2173,4304]]]
+ ],
+ "ato-2:2":[
+  ["Entrada da prisão → Wulbren",[[997,4886,1000,4908,987,4918],[987,4921,1002,4923,1007,4928],[1007,4936,1000,4941,1000,4951,1020,4971,1040,4971,1075,5006,1085,5008,1100,5023,1100,5043,1115,5063,1115,5106,1060,5161,1060,5168,1055,5173,985,5173,977,5176,965,5163,965,5158,960,5153,960,5143,955,5138]]]
+ ],
+ "ato-2:3":[
+  ["Portal → Thisobald",[[1985,4169,1985,4142],[1988,4139,1983,4139],[1983,4137,1968,4134,1960,4127,1943,4127,1930,4114,1895,4112,1883,4104,1800,4104,1770,4074,1648,4072,1630,4089,1620,4089,1600,4109,1600,4132,1580,4152,1565,4152,1555,4147,1523,4147,1513,4139,1508,4144,1485,4144,1465,4167],[1468,4169,1463,4177,1463,4214,1440,4232],[1433,4232,1430,4234,1430,4279,1428,4282],[1428,4284,1410,4299,1288,4299,1280,4302,1275,4294]]],
+  ["Taverna → pedágio",[[1270,4292,1265,4289,1260,4294,1260,4332,1280,4352,1293,4352,1313,4372,1433,4369],[1440,4369,1463,4347],[1473,4339,1475,4334,1513,4334],[1520,4339,1580,4339,1600,4359,1610,4349,1678,4349,1690,4337,1740,4337,1745,4332,1755,4332,1760,4337],[1765,4342,1773,4349,1828,4349,1855,4377]]],
+  ["Pedágio → Casa de Cura",[[1855,4377,1788,4309,1788,4304,1775,4297],[1773,4292,1753,4272,1753,4227,1730,4204],[1723,4204,1695,4204,1688,4197,1688,4184,1675,4172,1675,4167,1663,4149,1653,4147,1585,4147,1580,4152,1565,4152,1560,4147,1548,4147,1520,4119,1510,4119,1490,4099,1490,4092,1473,4072,1475,4042],[1470,4037,1463,4029,1440,4029,1435,4022,1428,4027,1410,4027,1398,4012],[1398,4009,1400,3832],[1400,3827,1400,3682,1403,3679]]]
+ ],
+ "ato-2:4":[
+  ["Portal → Art Cullagh",[[2313,3254,2298,3252,2268,3222,2260,3212,2260,3199,2250,3189,2218,3189,2190,3164,2145,3164,2140,3162],[2133,3162,2118,3162,2085,3127,2070,3127,2058,3114,2058,3109,2053,3104]]]
+ ],
+ "ato-2:5":[
+  ["Balthazar → cofre",[[771,1467,786,1465,788,1467,806,1467,813,1475,828,1472],[831,1472,833,1470,833,1452,848,1437,848,1430,911,1367,911,1360,933,1337,933,1330,928,1325,931,1312,928,1297]]]
+ ],
+ "ato-2:6":[
+  ["Ponte → salão de entrada",[[1600,4420,1625,4420,1627,4540,1631,4598,1631,4690,1631,4760,1634,4831,1634,4873]],1]
+ ],
+ "ato-3:0":[
+  ["Portal → Ferg",[[5592,5220,5589,5210,5597,5203,5594,5201,5587,5203,5582,5198,5587,5191,5670,5191,5682,5203,5695,5203,5699,5208,5783,5210,5859,5135,5856,5130,5844,5125]]],
+  ["Portal → circo",[[5592,5220,5589,5210,5597,5203,5594,5201,5587,5203,5582,5198,5582,5169,5587,5164,5587,5154,5599,5142,5599,5137,5592,5130,5592,5081,5533,5022,5430,5022,5420,5012,5413,5012,5403,5002,5303,5002,5283,4980,5281,4980,5278,4997,5271,5000]]]
+ ],
+ "ato-3:1":[
+  ["Sortidos Encantados → Dammon",[[2917,3396,2917,3391,2840,3314],[2835,3309,2832,3306,2832,3281,2870,3244,2870,3239,2882,3226,2885,3211,2880,3209],[2880,3206,2877,3204,2882,3204,2890,3196,2892,3166,2900,3156,2877,3134,2877,3119],[2877,3116,2877,3099,2917,3059,2917,3054],[2917,3044,2917,3041,2927,3041,2932,3036]]]
+ ],
+ "ato-3:2":[
+  ["Arquivo → quarto de Haarlep",[[2445,1791,2503,1754,2560,1754,2600,1754,2624,1710,2624,1643,2678,1587,2740,1556,2784,1545,2784,1498,2751,1460,2750,1426,2785,1373,2783,1326]],1],
+  ["Quarto → portal de saída",[[2783,1326,2783,1368,2829,1419,2829,1468,2785,1500,2785,1540,2854,1561,2910,1587,2942,1646,2942,1716,2911,1770,2862,1792,2786,1810,2781,1870]],1]
+ ],
+};
 const mapSymbols={
  expand:"M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6",
  close:"M5 5l14 14M5 19L19 5",
@@ -2091,6 +2216,19 @@ const mapSymbols={
  off:"M3 3l18 18M10 5q6-1 12 7l-3 4M6 7l-4 5q5 8 13 7"
 };
 const mapIcon=k=>`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${mapSymbols[k]}"/></svg>`;
+function walkControls(key){
+ const legs=WALKS[key];
+ if(!legs)return key==="ato-3:3"?'<p class="walk-note">Destinos em áreas separadas. Use os pinos e consulte as entradas em cada passo.</p>':"";
+ const arrow=(n,label)=>`<button type="button" data-dir="${n}" aria-label="${label}" title="${label}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+ return `<div class="walk-bar">
+ <svg class="walk-symbol" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="15" r="2.5"/><path d="M9 15c8 0 1-10 10-10h6" stroke-dasharray="3 4"/><path d="m22 1 5 4-5 4"/></svg>
+ <select class="walk-pick" aria-label="Escolher trecho a pé">
+ <option value="">${legs.length===1?"Ver caminho a pé":"Todos os trechos a pé ("+legs.length+")"}</option>
+ ${legs.map(([title],i)=>`<option value="${i}">${i+1}. ${esc(title)}</option>`).join("")}
+ </select>
+ ${legs.length>1?arrow(-1,"Trecho anterior"):""}${arrow(1,legs.length>1?"Próximo trecho":"Enquadrar caminho")}
+ </div><p class="walk-note" aria-live="polite"></p>`;
+}
 function partShot(a,pi,num){
  const key=a.id+":"+pi,s=PARTSHOT[key];
  if(!s)return "";
@@ -2116,6 +2254,7 @@ function partShot(a,pi,num){
    <div class="ptip" hidden></div><div class="poi-card" role="group" aria-label="Detalhes do marcador" hidden></div>
    <div class="map-status" role="status">Carregando mapa…</div>
   </div>
+  ${walkControls(key)}
   <div class="map-tools">
    <div class="scale-tools">${btn("minus","Afastar")}<button type="button" data-view="native" title="Ver em tamanho original" aria-label="Ver em tamanho original">100%</button>${btn("plus","Aproximar")}</div>
    ${btn("center","Enquadrar a rota","Rota")}${btn("map","Ver mapa inteiro","Mapa")}${btn("eye","Ocultar pinos e trilha")}
@@ -2317,6 +2456,55 @@ function getMap(source){
  }
  return source.request;
 }
+// A câmera do mapa e a da trilha compartilham os pixels da imagem original.
+function drawWalks(svg,legs,x,y,z,w,h,isolated){
+ let line="",heads="",ends="";
+ const fmt=n=>Math.round(n*10)/10;
+ for(const [,sections] of legs){
+  for(const data of sections){
+   let length=0;
+   const pts=[];
+   for(let i=0;i<data.length;i+=2){
+    const u=x+data[i]*z,v=y+data[i+1]*z;
+    const prev=pts.at(-1);
+    if(prev)length+=Math.hypot(u-prev.u,v-prev.v);
+    pts.push({u,v,d:length});
+   }
+   if(length<1)continue;
+   const first=pts[0],last=pts.at(-1);
+   line+='M'+fmt(first.u)+' '+fmt(first.v);
+   for(let j=1;j<pts.length-1;j++){
+    const p=pts[j],q=pts[j+1],r=pts[j-1];
+    const radius=Math.min(6,z*3,(p.d-r.d)*.48,(q.d-p.d)*.48);
+    if(radius<.5){line+='L'+fmt(p.u)+' '+fmt(p.v);continue}
+    const left=radius/(p.d-r.d),right=radius/(q.d-p.d);
+    line+='L'+fmt(p.u+(r.u-p.u)*left)+' '+fmt(p.v+(r.v-p.v)*left)+'Q'+fmt(p.u)+' '+fmt(p.v)+' '+fmt(p.u+(q.u-p.u)*right)+' '+fmt(p.v+(q.v-p.v)*right);
+   }
+   line+='L'+fmt(last.u)+' '+fmt(last.v);
+   const count=length<54?0:Math.max(1,Math.round(length/(isolated?100:140)));
+   let cursor=1;
+   function along(d){
+    while(cursor<pts.length-1&&pts[cursor].d<d)cursor++;
+    const p=pts[cursor-1],q=pts[cursor],t=(d-p.d)/(q.d-p.d||1);
+    return [p.u+t*(q.u-p.u),p.v+t*(q.v-p.v)];
+   }
+   for(let i=0;i<count;i++){
+    const d=length*(i+.5)/count;
+    const [a,b]=along(d-6),[u,v]=along(d),[c,e]=along(d+6);
+    const n=Math.hypot(c-a,e-b);
+    if(n<7||u<-12||v<-12||u>w+12||v>h+12)continue;
+    const dx=(c-a)/n,dy=(e-b)/n;
+    heads+='M'+fmt(u-4*dx-5*dy)+' '+fmt(v-4*dy+5*dx)+'L'+fmt(u+3*dx)+' '+fmt(v+3*dy)+'L'+fmt(u-4*dx+5*dy)+' '+fmt(v-4*dy-5*dx);
+   }
+  }
+  if(isolated){
+   const start=sections[0],end=sections.at(-1),a=x+start[0]*z,b=y+start[1]*z,c=x+end.at(-2)*z,d=y+end.at(-1)*z;
+   ends='M'+(a-5)+' '+b+'a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M'+c+' '+(d-7)+'l7 7-7 7-7-7Z'
+  }
+ }
+ const paths=svg.children;
+ for(const [i,d] of [line,line,heads,heads,ends].entries())paths[i].setAttribute("d",d)
+}
 function setupViewer(fig){
  const key=fig.dataset.key,entry=PARTSHOT[key],source=atlas[entry.f];
  const {width:iw,height:ih}=source;
@@ -2324,7 +2512,7 @@ function setupViewer(fig){
  const ctx=canvas.getContext("2d",{alpha:false});
  const layer=port.querySelector(".vin"),svg=layer.querySelector("svg.route");
  const tip=port.querySelector(".ptip"),status=port.querySelector(".map-status");
- const select=fig.querySelector("select"),btn=name=>fig.querySelector('[data-view="'+name+'"]');
+ const select=fig.querySelector(".map-top select"),btn=name=>fig.querySelector('[data-view="'+name+'"]');
  const points=[...layer.querySelectorAll(".pin")].map(pin=>{
   const [u,v]=entry.p[pin.dataset.id];
   return {pin,x:u*iw/100,y:v*ih/100};
@@ -2412,14 +2600,39 @@ function setupViewer(fig){
  fig.addEventListener("focusout",e=>{if(!fig.contains(e.relatedTarget))closeCard()});
 
 
- const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x));
- const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
+ const walks=WALKS[key]||[],picker=fig.querySelector(".walk-pick"),note=fig.querySelector(".walk-note");
+ function routeBounds(legs,includePins){
+  const xs=includePins?points.map(p=>p.x):[],ys=includePins?points.map(p=>p.y):[];
+  for(const [,sections] of legs)for(const coords of sections)for(let j=0;j<coords.length;j+=2){xs.push(coords[j]);ys.push(coords[j+1])}
+  return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
+ }
+ const [minX,minY,maxX,maxY]=routeBounds(walks,true);
  const clamp=(a,b,c)=>Math.min(c,Math.max(a,b));
- const arrow="heading-"+key.replace(":","-");
- svg.innerHTML=`<defs><marker id="${arrow}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
- <path d="M0 0L10 5L0 10L3 5Z" fill="#ffdc94" stroke="#291805" stroke-width=".9"/></marker></defs>
- <path class="halo" stroke-width="5"/><path class="trail" stroke-width="2.25" stroke-dasharray="8 6" style="--d:14" marker-mid="url(#${arrow})"/>`;
- const trail=svg.querySelector(".trail"),halo=svg.querySelector(".halo");
+ svg.innerHTML='<path class="halo"/><path class="trail"/><path class="edge"/><path class="direction"/><path class="ends"/>';
+ const selectedWalk=()=>picker?.value?walks[Number(picker.value)]:null;
+ function walkNote(){
+  if(!picker)return;
+  const leg=selectedWalk();
+  note.textContent=(leg?leg[2]:walks[0][2])?"Traçado manual aproximado. Confira as passagens no jogo.":"Caminho sugerido. Pode exigir abrir portas, subir ou saltar.";
+ }
+ function chooseWalk(){
+  const leg=selectedWalk();
+  markers(true);
+  if(!leg)return fit();
+  select.value="";
+  points.forEach(p=>p.pin.classList.remove("on"));
+  walkNote();
+  const [a,b,c,d]=routeBounds([leg],false);
+  const pad=Math.min(66,w*.16,h*.18);
+  setCamera((a+c)/2,(b+d)/2,Math.min((w-2*pad)/Math.max(1,c-a),(h-2*pad)/Math.max(1,d-b),2.5),"walk");
+ }
+ picker?.addEventListener("change",chooseWalk);
+ for(const el of fig.querySelectorAll("[data-dir]"))el.addEventListener("click",()=>{
+  const dir=Number(el.dataset.dir);
+  picker.value=String(picker.value===""?(dir===1?0:walks.length-1):(Number(picker.value)+walks.length+dir)%walks.length);
+  chooseWalk()
+ });
+ function resetWalk(){if(picker){picker.value="";walkNote()}}
  let w=0,h=0,dpr=1,z=1,cx=0,cy=0,mode="route",frame=0,active=false,image=null;
  const minimum=()=>Math.min(w/iw,h/ih);
  const maximum=()=>Math.max(3,minimum());
@@ -2437,6 +2650,7 @@ function setupViewer(fig){
   if(!frame)frame=requestAnimationFrame(renderView);
  }
  function fit(){
+  resetWalk();
   select.value="";
   points.forEach(p=>p.pin.classList.remove("on"));
   const spanX=maxX-minX,spanY=maxY-minY;
@@ -2446,6 +2660,7 @@ function setupViewer(fig){
   setCamera((minX+maxX)/2,(minY+maxY)/2,zoom,"route");
  }
  function overview(){
+  resetWalk();
   select.value="";points.forEach(p=>p.pin.classList.remove("on"));
   setCamera(iw/2,ih/2,minimum(),"all");
  }
@@ -2457,6 +2672,7 @@ function setupViewer(fig){
   if(!port.clientWidth||!port.clientHeight)return;
   w=port.clientWidth;h=port.clientHeight;dpr=window.devicePixelRatio||1;
   if(mode==="route")fit();
+  else if(mode==="walk")chooseWalk();
   else if(mode==="all")overview();
   else setCamera(cx,cy,z,mode);
  }
@@ -2528,15 +2744,8 @@ function setupViewer(fig){
   }
   const coords=points.map(p=>[x+p.x*z,y+p.y*z]);
   layoutMarkers(coords);
-  let path="";
-  for(let i=1;i<routeCount;i++){
-   const [a,b]=coords[i-1],[c,d]=coords[i],len=Math.hypot(c-a,d-b);
-   if(len<42)continue;
-   const bend=Math.min(.12,60/len);
-   const mx=(a+c)/2-(d-b)*bend,my=(b+d)/2+(c-a)*bend;
-   path+=`M${a},${b} Q${(a+mx)/2},${(b+my)/2} ${(a+2*mx+c)/4},${(b+2*my+d)/4} T${c},${d}`;
-  }
-  halo.setAttribute("d",path);trail.setAttribute("d",path);
+  const walk=selectedWalk();
+  drawWalks(svg,walk?[walk]:walks,x,y,z,w,h,!!walk);
   btn("native").textContent=Math.round(z*100)+"%";
   canvas.dataset.zoom=z.toFixed(4);
   btn("minus").disabled=z<=minimum()+.0001;
@@ -2551,6 +2760,7 @@ function setupViewer(fig){
   action.setAttribute("aria-label",action.title);
  }
  function focusStep(id){
+  resetWalk();
   const p=points.find(p=>(p.data?.id||p.pin.dataset.id)===id);
   if(!p)return fit();
   select.value=id;
@@ -2566,10 +2776,28 @@ function setupViewer(fig){
   link.addEventListener("click",()=>{
    expand(link);focusStep(link.dataset.place||link.dataset.locate);
   });
+  const target=points.find(p=>p.pin.dataset.id===link.dataset.locate);
+  if(!link.dataset.locate||!target)continue;
+  const leg=walks.findIndex(([,sections])=>{
+   const end=sections.at(-1);
+   return Math.hypot(end.at(-2)-target.x,end.at(-1)-target.y)<20;
+  });
+  if(leg<0)continue;
+  const go=document.createElement("button");
+  go.className="walk-open";go.type="button";go.setAttribute("aria-haspopup","dialog");
+  go.title=walks[leg][0];
+  go.innerHTML=fig.querySelector(".walk-symbol").outerHTML+"Como chegar";
+  go.querySelector("svg").setAttribute("width","21");
+  go.addEventListener("click",()=>{
+   viewedStep=link.dataset.locate;
+   expand(go);picker.value=String(leg);chooseWalk();
+  });
+  link.after(go);
  }
  function expand(trigger=btn("expand")){
+  if(isExpanded())return;
   opener=trigger;
-  prior={cx,cy,z,mode,selected:select.value,visible:!layer.hidden,chosen:points.find(p=>p.pin.classList.contains("on"))};
+  prior={cx,cy,z,mode,selected:select.value,walk:picker?.value,visible:!layer.hidden,chosen:points.find(p=>p.pin.classList.contains("on"))};
   slot=document.createElement("div");
   slot.style.height=fig.offsetHeight+"px";
   fig.replaceWith(slot);
@@ -2585,6 +2813,7 @@ function setupViewer(fig){
   opener.focus({preventScroll:true});
   ({cx,cy,z,mode}=prior);
   select.value=prior.selected;
+  if(picker){picker.value=prior.walk;walkNote()}
   points.forEach(p=>p.pin.classList.toggle("on",p===prior.chosen));
   markers(prior.visible);
   resize();
