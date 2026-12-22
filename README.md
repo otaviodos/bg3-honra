@@ -39,3 +39,14 @@ Após os testes principais, execute `node checks/visual.cjs` para gerar capturas
 ## Publicação
 
 Confira o diff e envie os commits diretamente para `main` após os testes. O GitHub Pages serve a raiz. Verifique o conteúdo publicado com `node checks/test-walk.cjs https://otaviodos.github.io/bg3-honra/` e `node checks/test-equip.cjs https://otaviodos.github.io/bg3-honra/` depois que o deploy terminar.
+
+### Verificar missões e transições
+
+Execute `node checks/temas.cjs` para verificar as duas divisas nos dois sentidos pelo menu e pela rolagem. O teste também verifica a preferência de movimento reduzido. Para repetir no site publicado, acrescente a URL do guia ao comando.
+
+A revisão das missões cruza os marcadores da Wand nos mapas [Ermos](https://wand.com/pt/maps/baldurs-gate-3/wilderness), [Terras Malsombradas](https://wand.com/pt/maps/baldurs-gate-3/shadow-cursed-lands) e [Baldur’s Gate](https://wand.com/pt/maps/baldurs-gate-3/baldurs-gate) com os locais e as interações da BG3 Wiki. Os pinos dos interiores devem indicar o piso ou o acesso quando o mapa não permite distingui-los. Consulte também as referências específicas de cada passo.
+
+- [Kagha](https://bg3.wiki/wiki/Investigate_Kagha), [Necromancia de Thay](https://bg3.wiki/wiki/Necromancy_of_Thay) e [Forja de Adamantina](https://bg3.wiki/wiki/The_Adamantine_Forge)
+- [Maldição das sombras](https://bg3.wiki/wiki/Lift_the_Shadow_Curse) e [Manopla de Shar](https://bg3.wiki/wiki/Gauntlet_of_Shar)
+- [Cartas](https://bg3.wiki/wiki/Find_the_Missing_Letters), [brinquedos](https://bg3.wiki/wiki/Investigate_the_Suspicious_Toys), [templo](https://bg3.wiki/wiki/Solve_the_Open_Hand_Temple_Murders) e [posto sul](https://bg3.wiki/wiki/South_Span_Checkpoint)
+- [Minsc](https://bg3.wiki/wiki/Aid_the_Underduke), [Esperança](https://bg3.wiki/wiki/Save_Hope), [Cazador](https://bg3.wiki/wiki/The_Pale_Elf), [assassinatos](https://bg3.wiki/wiki/Investigate_the_Murders) e [Orin](https://bg3.wiki/wiki/Get_Orin%27s_Netherstone)

@@ -1,5 +1,12 @@
 # Histórico do guia
 
+## Missões, locais de coleta e passagem entre atos
+
+- Revisados os 82 passos. Foram ampliados ou corrigidos 26 deles, com 329 instruções no total. A rota de Rivington distingue o posto sul da ponte da fortaleza.
+- Adicionados 41 marcadores, chegando a 223 nos 23 mapas. Os 55 itens têm atalhos em Como conseguir. O roteiro de Omeluum separa a conversa com Blurg, a estufa e a compra na colônia.
+- Preservados os 50 trajetos e os identificadores de progresso. Os dois limites entre atos ganharam degradês verticais e transições de cores e paisagens.
+- Novos testes verificam os destinos, o retorno ao roteiro e as mudanças de tema nos dois sentidos.
+
 ## Temas de página inteira
 
 - A rolagem entre atos muda a paleta da página, dos menus e dos diálogos. A troca acompanha também filtros e mudanças no tamanho da tela.

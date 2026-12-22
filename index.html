@@ -31,6 +31,7 @@ a{color:var(--gold)}
 </style>
 </head>
 <body>
+<div class="horizon" aria-hidden="true"><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-sword" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 4 9.5 14.5M6.5 11.5l6 6M8.5 15.5 4.5 19.5"/><circle cx="4" cy="20" r="1.2"/></g></symbol>
 <symbol id="ic-polearm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21 18 7M15 4c4 0 5 1 5 5l-2 2-4-4z"/></g></symbol>
@@ -501,7 +502,7 @@ dialog::backdrop{background:#040509c9}
   <li><b>Magias.</b> Aprender amplia a lista conhecida. Preparar define o que fica disponível. Substituir troca uma magia conhecida por outra. Espaços são gastos ao conjurar.</li>
   <li><b>Shadowheart.</b> No reset, confirme o nível 1 sem preparar. No 2, prepare cinco magias. Com a seleção cheia, retire a indicada antes de adicionar a nova. No 4, escolha Conjurador de Guerra.</li>
   <li><b>Equipamento.</b> Confira o passo selecionado e marque só o que obteve. Consulte a formação, as substituições e a reserva antes de vender peças.</li>
-  <li><b>Mapas.</b> Use Como chegar e selecione o trecho. Confira os caminhos aproximados no jogo antes de mover o grupo.</li>
+  <li><b>Mapas.</b> Em Como conseguir, use os atalhos para localizar o vendedor, o baú e as etapas da missão. Abra Onde ir e o que pegar para ver os destinos. Confira os caminhos aproximados e o andar indicado antes de mover o grupo.</li>
   <li><b>Consulta.</b> Use os nomes em português para localizar escolhas no jogo. Toque nos ícones destacados para ver detalhes e referências em inglês. As Regras de ouro reúnem as táticas de combate.</li>
  </ul>
 </dialog>
@@ -511,6 +512,8 @@ dialog::backdrop{background:#040509c9}
 #quest h2{font-size:clamp(19px,4vw,26px);overflow-wrap:anywhere}
 #quest h3,#quest li::marker{color:var(--gold)}
 #quest h3{font-size:21px;line-height:1.3}
+#quest .locate-list button{display:flex;gap:6px;align-items:center;text-align:left;font-size:15px;min-height:42px;padding:7px 10px;color:var(--accent);border-color:var(--line)}
+#quest .locate-list svg{flex:none}
 #quest section{padding:18px;border-bottom:1px solid var(--line)}
 #quest ol{padding-left:24px;margin-block:10px}
 #quest li{line-height:1.55;padding:5px 0}
@@ -906,39 +909,63 @@ body.hide .st.review .it:has(input:checked){display:flex}
 @media(max-width:355px){.tools #resume{font-size:11px}#dock button:not(#eqfab),#dock #eqfab{font-size:11px}.tools .tg{font-size:12px}.hero .wrap{padding:10px}}
 @media(max-height:550px){#map-dialog .destinations{max-height:23dvh}}
 /* A paleta acompanha o ato em leitura, inclusive nos diálogos. */
-body,[data-region="ato-1"]{
+body,[data-region="ato-1"],#ato-1>header,.horizon i:first-child{
  --vista:url("temas/ermos.svg");--bg:#091914;--deep:#0b211c;--panel:#122d25;--land:#204637;--sky:#30684c;
  --accent:#9be7be;--metal:#ffd391;--ink:#f2f5e6;--dim:#bdcebf;--line:#406451
 }
-[data-region="ato-2"]{
+[data-region="ato-2"],#ato-2>header,.horizon i:nth-child(2){
  --vista:url("temas/sombras.svg");--bg:#100e20;--deep:#19152e;--panel:#241e3b;--land:#3b305a;--sky:#554184;
  --accent:#d4baff;--metal:#c4dbff;--ink:#f6f2ff;--dim:#cac3e5;--line:#564970
 }
-[data-region="ato-3"]{
+[data-region="ato-3"],#ato-3>header,.horizon i:last-child{
  --vista:url("temas/cidade.svg");--bg:#1c0e11;--deep:#291419;--panel:#371f22;--land:#59292b;--sky:#883e36;
  --accent:#ffb09d;--metal:#ffd094;--ink:#fff1df;--dim:#e0c3b6;--line:#744440
 }
 body,#map-dialog{
  --mint:var(--accent);--gold:var(--metal);--rim:color-mix(in srgb,var(--metal) 45%,var(--line));
- --wash:linear-gradient(105deg,var(--panel),var(--deep));color:var(--ink);background:var(--bg)
+ --wash:linear-gradient(105deg,transparent,#0003) var(--panel);color:var(--ink);background:var(--bg)
 }
 body{isolation:isolate;scrollbar-color:var(--sky) var(--deep)}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(var(--bg) 15%,transparent 100%),var(--vista) center bottom / auto 45vh no-repeat,radial-gradient(ellipse at 65% 100%,var(--sky),var(--bg) 80%);opacity:.27}
+.horizon{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.27}
+.horizon i{position:absolute;inset:0;opacity:0;
+ background:linear-gradient(var(--bg) 15%,transparent),var(--vista) center bottom / auto 45vh no-repeat,radial-gradient(ellipse at 65% 100%,var(--sky),var(--bg) 80%)}
+body[data-region="ato-1"] .horizon i:first-child,body[data-region="ato-2"] .horizon i:nth-child(2),body[data-region="ato-3"] .horizon i:last-child{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ /* Anime as superfícies, sem recalcular variáveis herdadas em cada quadro. */
+ body,.tools,#dock,#side,#side .finder,#side #query,.actsec .st,.st .sn,.st>input.ck,.boss,
+ .vw,.vw .map-top,.vw .map-tools,.vw .walk-bar,.vw .walk-note,.vw .map-log,.vw figcaption,.vw select,
+ .tools button,.tools select,.tools #resume,#side a.s,.part>h3,#dock button{
+  transition:background-color .68s ease-in-out,border-color .55s ease,color .45s ease,box-shadow .55s ease
+ }
+ .horizon i{transition:opacity .72s ease-in-out}
+}
+/* A faixa pertence ao limite entre os atos e rola junto com o texto.
+   As pontas transparentes deixam aparecer o fundo da região em leitura. */
+.actsec.sec{border-bottom:0;position:relative}
+#ato-2{--from:#091914;--mist:#163d35;--twilight:#253043;--dawn:#302552;--to:#100e20}
+#ato-3{--from:#100e20;--mist:#2b2149;--twilight:#46233c;--dawn:#542624;--to:#1c0e11}
+#ato-2::before,#ato-3::before{
+ content:"";position:absolute;pointer-events:none;z-index:-2;
+ inset-inline:0;top:0;transform:translateY(-50%);height:210vh;height:210svh;
+ border-image:linear-gradient(180deg,transparent,var(--from) 23%,var(--mist) 39%,var(--twilight) 50%,var(--dawn) 61%,var(--to) 77%,transparent) 0 fill / 0 / 0 100vw;
+}
+
+.actsec .boss{background:linear-gradient(90deg,#0003,transparent);border-radius:8px;padding:10px 14px}
+.actsec>header{--gold:var(--metal);--rim:color-mix(in srgb,var(--metal) 45%,var(--line))}
 .hero{background:linear-gradient(100deg,var(--deep) 10%,transparent 58%,var(--deep) 77%),var(--vista) center bottom/cover,var(--sky)}
 .hero .wrap{text-shadow:0 1px 4px #000}
 .hero .die .num b,#player-level,.tools .btn,.tools .who button,.bar,.phase-picker,.level-tag{background:var(--bg);border-color:var(--line)}
 .hero .die .num b{border-color:var(--metal);color:var(--ink)}
-.tools,#dock{background:linear-gradient(115deg,var(--deep),var(--land));border-color:var(--rim)}
+.tools,#dock{background:linear-gradient(115deg,#0007,transparent) var(--land);border-color:var(--rim)}
 .tools .who button[aria-pressed=true],#side a.s.on,#side a.s:hover,.st summary:hover,.vw button:hover:not(:disabled){color:var(--accent);background:var(--land);border-color:var(--accent)}
 #side,#side .finder{background-color:var(--deep);scrollbar-color:var(--sky) var(--deep)}
-#side{border-color:var(--line);background-image:linear-gradient(var(--deep) 55%,color-mix(in srgb,var(--deep) 80%,transparent)),var(--vista);background-size:cover,auto 22%;background-position:center,70% bottom;background-repeat:no-repeat}
+#side{border-color:var(--line);background-image:linear-gradient(transparent 55%,#ffffff08)}
 #side #query,.gear-where select,.prep-content select,.map-top select,.walk-bar select{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .actsec>header{background:linear-gradient(90deg,var(--deep) 15%,transparent 62%,var(--deep) 90%),var(--vista) center bottom/cover,var(--sky);border-color:var(--rim);text-shadow:0 2px 4px #000}
 .actsec>header a,.actsec .tally{color:var(--ink)}
 .actsec .st,.notice,.grp,.boss,.doll,.build-sheet,.claim,.prep-book,.build-choice.feat,.vw,.vw .map-log,.vw figcaption,.vw .walk-note,.vw .walk-bar,.vw .poi-card,.vw .ptip,.vw .map-status{background:var(--deep);border-color:var(--line)}
 .actsec .st:has(details[open]),.actsec .st:hover{background:var(--panel);border-color:var(--rim)}
-.actsec .st.upcoming,.build-levels li[aria-current],.claim:has(:checked){background:linear-gradient(110deg,var(--land),var(--deep));border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.actsec .st.upcoming,.build-levels li[aria-current],.claim:has(:checked){background:linear-gradient(110deg,transparent,#0005) var(--land);border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
 .st .sn{background:var(--bg);color:var(--metal);box-shadow:inset 0 0 0 1px var(--rim)}
 .st.upcoming .sn{color:#101519;background:var(--accent);box-shadow:none}
 .st>input.ck:not(:checked){background:var(--bg);border-color:var(--dim)}
@@ -1548,6 +1575,7 @@ const ACTS=[
    "**Depois da luta**, atravesse o portão quando o guincho subir. Procure Wyll na área de treinamento das crianças, converse sobre a caça dele e convide-o para o acampamento."]},
   {id:"a1-11",t:"Compras e missões no Santuário Esmeralda",alias:"Compras e missões dentro do Santuário Esmeralda",wiki:"The_Whispering_Promise",lv:"2",map:"w",find:"Dammon",p:["**Comece pela forja.** Na área dos refugiados, procure Dammon junto à bigorna. Abra a troca, venda o saque e compre o Escudo de Defesa para Umbralma.",
    "**Negocie com Volo** perto do círculo dos druidas. Durante a conversa, clique no ícone de comércio no canto inferior esquerdo e procure {i:whisper}. Se ele já foi capturado, confira o inventário de Grat no pátio goblin antes de iniciar a luta.",
+   "**Se Volo já fugiu da jaula**, procure-o no acampamento antes da cirurgia. Inicie uma conversa e abra o comércio sem escolher o exame. Confira se o anel está no estoque antes de avançar. A disponibilidade depende de onde ele apareceu à venda.",
    "**Abra as missões.** Fale com Zevlor sobre os refugiados, desça até os pais de Arabella e entre pela porta de pedra para falar com Kagha. Siga Nettie até a biblioteca se quiser investigar o parasita."],items:[["i1-3","safeguard","sh","Equipe com a maça dela."],["i1-4","whisper","sh","Toda cura dela vira +1d4 para o aliado."]]},
   {id:"a1-12",t:"Harpias na Enseada Isolada",alias:"Harpias na Secluded Cove",wiki:"Investigate_the_Beach",lv:"2–3",map:"w",find:"Secluded Cove",p:["**Antes de descer à praia**, prefira esperar o nível 3. Pegue a trilha a nordeste do círculo dos druidas. Com Umbralma, selecione {s:calmaria} pelo atalho acima e lance no grupo para resistir ao canto.",
    "**Ao ouvir Mirkon**, avance até o menino. Mantenha a concentração, evite trocar para {s:bencao} e direcione os {s:misseis} de Gale à harpia que estiver cantando. Se começou no nível 2, proteja o menino e ataque a cantora primeiro.",
@@ -1555,8 +1583,9 @@ const ACTS=[
   {id:"a1-13",t:"Salvar a Arabella",lv:"2",map:"w",find:"Arabella",p:["**Entre pela porta de pedra** perto do círculo dos druidas e aproxime-se de Kagha. Antes da conversa, escolha o personagem com maior Persuasão.",
    "**Peça que poupe Arabella.** Use a opção de Persuasão e adicione {s:orientacao} na tela dos dados. Depois que a menina sair, volte aos pais, Komira e Locke, do lado de fora."]},
   {id:"a1-14",t:"Mol e o ídolo de Silvanus",alias:"Mol: aceitar Steal the Sacred Idol",wiki:"Steal_the_Sacred_Idol",lv:"2",map:"w",find:"Mol",p:["**No esconderijo das crianças**, conte a Mol que ajudou Mirkon e pergunte se ela precisa de um favor. Aceite buscar o ídolo e confira se a missão entrou no diário.",
+   "**Se a passagem estiver fechada**, volte à enseada e confirme que falou com Mirkon depois de vencer as harpias. Procure Doni na área das crianças e peça para ver o esconderijo. Se Mol mandar sair, recue antes do fim da contagem.",
    "**Espere para roubar.** O ídolo fica no pedestal do círculo ao ar livre. Enquanto os druidas estiverem cantando, deixe-o lá. Exponha Kagha e volte no passo 35 para obter o Anel de Proteção."]},
-  {id:"a1-15",t:"Investigue a Kagha e leia o bilhete",alias:"Investigate Kagha: o bilhete no baú",wiki:"Investigate_Kagha",lv:"2–3",map:"w",find:"Kagha",p:["**A partir da sala de Kagha**, entre nos aposentos dos druidas e passe por trás das estantes. Procure o baú de Kagha escondido junto à parede.",
+  {id:"a1-15",t:"Investigue a Kagha e leia o bilhete",alias:"Investigate Kagha: o bilhete no baú",wiki:"Investigate_Kagha",lv:"2–3",map:"w",find:"Kagha",p:["**Localize o baú particular.** Na sala onde Kagha julgou Arabella, entre nos aposentos dos druidas. Contorne as estantes até X −484, Y −7. Gire a câmera para ver o baú encostado à parede. Abrir o baú conta como crime.",
    "**Desagrupe quem abre fechaduras.** Fora dos cones vermelhos de visão, esconda-se, ative os turnos e use as ferramentas de ladrão. Abra e leia o bilhete rasgado para registrar a pista do pântano."]}]},
  {t:"Risen Road e Waukeen's Rest",steps:[
   {id:"a1-16",t:"Anders, Karlach e a troca no grupo",lv:"3",map:"w",find:"Karlach",p:["**No posto de pedágio**, ouça a proposta de Anders para caçar Karlach. Saia sem iniciar combate. Desça até o riacho a sudeste do posto, atravesse e fale com a tiefling na margem.",
@@ -1565,6 +1594,7 @@ const ACTS=[
    "**No nível 3**, mantenha Bárbaro e escolha Berserker. Equipe uma arma de duas mãos, dispense a armadura pesada e ative {s:frenesi} no primeiro turno de combate. Volte para enfrentar os paladinos no nível 4 ou 5."],roster:{in:["vc","ka","lz","sh"],out:["ga"],note:"grupo fixo até o fim"}},
   {id:"a1-17",t:"Incêndio no Repouso de Waukeen",alias:"Waukeen's Rest: o incêndio",lv:"3",map:"w",find:"Waukeen's Rest",p:["**Ao ver o incêndio**, não descanse nem viaje. Ajude os soldados a romper a porta da estalagem ou ataque a madeira. Suba atrás deles e destrua a porta que prende Florrick, mantendo o grupo longe da abertura.",
    "**Escolte Florrick até o pátio** e fale com ela. Escolha o cajado Magifaísca entre as três armas.",
+   "**Confira a recompensa antes de confirmar.** Selecione Magifaísca na janela de recompensa, aceite e abra a mochila de quem falou com Florrick. Se escolheu outra arma, deixe o cajado desmarcado. A conversa não oferece uma segunda escolha.",
    "**Para salvar Benryn**, entre no quarto em chamas pelo prédio vizinho, retire a viga que o prende e abra uma rota de saída. Use {s:criar_agua} nas chamas e acompanhe-o para fora."],items:[["i1-5","spellsparkler","vc","Equipe na mão principal, com escudo na outra."]]}]},
  {t:"Blighted Village e pântanos",steps:[
   {id:"a1-18",t:"Entrar na vila pelo norte",lv:"3",map:"w",find:"Blighted Village",p:["**Contorne a vila** por fora da muralha até avistar as pás do moinho ao norte. Pare o grupo antes da entrada. No PC, pressione G para separar os retratos e selecione quem tem mais Furtividade.",
@@ -1580,9 +1610,11 @@ const ACTS=[
    "**Pegue o capacete.** Do outro lado do portal da vila, abra o baú junto à carroça com a chave ou após destrancar a fechadura. Equipe o Capacete de Celeridade no personagem indicado abaixo."],items:[["i1-6","haste","ka","Equipe na Karlach: o deslocamento extra leva ela até os conjuradores inimigos no primeiro turno."]]},
   {id:"a1-22",t:"Porão do boticário e o espelho",alias:"Porão da Apothecary: Braçadeiras de Defesa",wiki:"Search_the_Cellar",lv:"3",map:"w",find:"Apothecary",p:["**Desça pelo alçapão** atrás do balcão do boticário. Afaste as caixas encostadas na parede e puxe a alavanca para mover a estante. Atravesse a sala sem abrir os caixões.",
    "**No espelho**, diga seu nome, declare-se aliado do mestre, condene Szass Tam, diga que o bálsamo limpa feridas e escolha procurar uma cura para o parasita. Se preferir, use Intimidação para forçar a passagem.",
-   "**No laboratório**, abra o baú dourado para pegar as Braçadeiras de Defesa. Antes de retirar o livro atrás da grade, desarme a placa sob ele. Guarde-o até obter a Ametista Escura."],items:[["i1-7","bracers","ka","Equipe na Karlach enquanto ela lutar sem armadura: +2 de CA."]]},
+   "**Separe o saque do enigma.** Depois do espelho, abra o baú dourado do laboratório. As Braçadeiras de Defesa já podem ser usadas. Não é preciso mexer no livro para obtê-las.",
+   "**Para levar a Necromancia de Thay**, separe o especialista em Prestidigitação. Examine a grade antes de destrancá-la e desarme a placa do altar em X −648, Y −362 antes de retirar o livro. Guarde-o fechado. A pedra para abri-lo fica em outra área, acessível pelo poço da vila."],items:[["i1-7","bracers","ka","Equipe na Karlach enquanto ela lutar sem armadura: +2 de CA."]]},
   {id:"a1-23",t:"Brejo Pútrido e a carta de Kagha",alias:"Putrid Bog: o resto da carta da Kagha",wiki:"Investigate_Kagha",lv:"3–4",map:"w",find:"Putrid Bog",p:["**No Brejo Pútrido**, siga até a sequência de pedras e salte para a ilha com uma árvore grande. Mantenha distância entre os aliados, elimine os mephits que criam cópias e use fogo contra os guardiões de madeira.",
-   "**Contorne o tronco** até revelar uma fenda com Percepção. Pegue e leia a carta para Kagha. Confirme no diário a tarefa de confrontá-la e guarde a carta. Deixe a casa de chá para mais tarde."]}]},
+   "**Ache a fenda na árvore.** No centro da ilha (X 86, Y 220), faça o grupo contornar o tronco. Se ninguém passar em Percepção CD 5, traga um companheiro que ainda não tentou. Abra a fenda, recolha a carta para Kagha e leia-a pelo inventário.",
+   "**Confirme a prova.** O diário deve pedir que confronte Kagha. O bilhete rasgado do baú só indicava o encontro. Guarde a carta da árvore e volte ao santuário antes de matar os três líderes goblins. A casa de chá pode esperar."]}]},
  {t:"Acampamento Goblin, sem os líderes",steps:[
   {id:"a1-24",t:"Entrar no Acampamento Goblin",alias:"Entrar no acampamento como True Soul",lv:"3–4",map:"w",find:"Goblin Camp",p:["**Passe pelo posto de Olak** na estrada a oeste da Vila Arruinada. Fale com a personagem de maior Carisma e use a autoridade ilitide se a opção aparecer. Se estiver indisponível, tente convencer os guardas pelo diálogo.",
    "**Antes de arrumar briga**, use o ponto de rota, negocie com Grat e fale com Volo no palco. Ele precisa sair do pátio com a guarda. Deixe os líderes para o nível 5."]},
@@ -1595,7 +1627,8 @@ const ACTS=[
    "**Abdirak.** Na sala próxima, aceite o ritual com um personagem saudável. Escolha Apresentação ou Intimidação nas três rodadas e passe nos testes. Confira Amor de Loviatar na ficha.",
    "**Esmagador (Crusher).** Procure o goblin no pátio. Se não quiser furtar o Anel do Esmagador, espere resolver os líderes no passo 37, derrote-o e saqueie o corpo."]},
   {id:"a1-26",t:"Templo Profanado e o Amuleto do Passo Nebuloso",alias:"Defiled Temple: Amuleto do Passo Nebuloso",wiki:"Defiled_Temple",lv:"3–4",map:"w",find:"Defiled Temple",p:["**Procure a sacerdotisa Víscera (Gut)** na capela. A porta dos aposentos dela leva ao Templo Profanado. Use a chave dela ou abra a fechadura fora do campo de visão dos guardas.",
-   "**Separe um personagem** e suba pela escada de mão lateral para contornar a ogra Polma. Espere ela olhar para o outro lado. O Amuleto do Passo Nebuloso fica no baú dourado perto da cama (X 386, Y 8)."],items:[["i1-8","mistystep","ka","Equipe na Karlach: é o jeito de ela chegar em arqueiros no alto."]]},
+   "**Passe por Polma.** Desagrupe o personagem com ferramentas de ladrão. Ao entrar nos aposentos, ative o modo por turnos e verifique o cone de visão da ogra. Suba pela escada de mão lateral e atravesse quando ela estiver de costas.",
+   "**Procure a cama antes dos discos da lua.** Desça junto à cama e abra o baú dourado em X 386, Y 8. Transfira o Amuleto do Passo Nebuloso para a mochila e reúna os aliados antes de seguir ao enigma."],items:[["i1-8","mistystep","ka","Equipe na Karlach: é o jeito de ela chegar em arqueiros no alto."]]},
   {id:"a1-27",t:"Enigma das luas e descida à Umbreterna",alias:"Descer para o Subterrâneo pelo piso da lua",wiki:"Defiled_Temple",lv:"4",map:"w",p:["**Nos quatro discos da lua**, gire os ladrilhos a partir da configuração inicial nesta ordem → norte, norte, leste, oeste, sul, sul, leste.",
    "**Se já girou algum**, reúna os quatro círculos pretos no disco iluminado ao sul. Outra opção é revelar a alavanca na parede com Percepção e destrancar o mecanismo com ferramentas de ladrão.",
    "**Atravesse a passagem** e desça a escada até o posto selûnita. Ative o ponto de rota antes de sair."]}]},
@@ -1637,7 +1670,8 @@ const ACTS=[
   {id:"a1-33",t:"Voltar à superfície antes de Forjatroz",alias:"Voltar à superfície sem pegar o barco para Grymforge",warn:true,lv:"5",p:["**Abra o mapa** fora de combate e selecione um ponto de rota já ativado na superfície, como o Santuário Esmeralda. Se a viagem estiver bloqueada, saia da zona vermelha ou volte pela escada do posto selûnita.",
    "**Confirme o destino.** Você deve estar a caminho de Kagha, com a carta da árvore. Deixe o barco da praia para o passo 41."]}]},
  {t:"Superfície, nível 5",steps:[
-  {id:"a1-34",t:"Expor a Kagha e roubar o ídolo para a Mol",wiki:"Steal_the_Sacred_Idol",lv:"4–5",map:"w",find:"Kagha",p:["**Mostre a carta a Kagha** no santuário interno. Denuncie os Druidas das Sombras e use Persuasão para que Kagha se volte contra eles. Termine a luta, converse outra vez e leve a notícia a Zevlor para receber as luvas.",
+  {id:"a1-34",t:"Expor a Kagha e roubar o ídolo para a Mol",wiki:"Steal_the_Sacred_Idol",lv:"4–5",map:"w",find:"Kagha",p:["**Confronte Kagha antes dos líderes.** Entre pela porta de pedra, fale com ela e mostre a carta da árvore. Denuncie os Druidas das Sombras. Use Persuasão para transformar Kagha em aliada. Se falhar, prepare-se para enfrentá-la também.",
+   "**Receba as luvas.** Termine a luta, fale com Kagha se ela sobreviveu e volte à área dos refugiados. Entre na câmara isolada de Zevlor e conte que interrompeu o ritual. Confira as luvas na mochila de quem encerrou o diálogo.",
    "**Confira se o ritual parou.** O círculo não pode estar cantando ao redor do ídolo. Se ainda estiver, não pegue nada. Confirme que a missão de Mol está ativa antes de seguir para os líderes.",
    "**Separe o ladrão.** Posicione-o junto ao pedestal ao ar livre. Use uma Névoa Obscurecente de pergaminho para bloquear a visão, ative os turnos e esconda-se. Pegue o ídolo e saia de vista. Se alguém investigar, evite iniciar combate.",
    "**Volte ao esconderijo** e entregue o ídolo a Mol antes da partida dos refugiados. Confira o Anel de Proteção na mochila."],items:[["i1-16","hellrider","sh","Quem ela cura fica resistente a dano físico por 2 turnos."],["i1-17","ringprot","sh",""]]},
@@ -1647,14 +1681,17 @@ const ACTS=[
    "**Víscera (Gut).** Peça ajuda com o girino e siga a sacerdotisa até a sala privada. Reúna os aliados, feche a porta e use {s:silencio} para impedir que ela chame reforços. Ataque sem beber a poção.",
    "**Minthara.** Vá à sala da mesa de guerra a nordeste. Destrua o tambor quando ninguém estiver olhando e elimine o olho espião. Imobilize Minthara e ataque. Para poupá-la, ative Passivas → Ataques Não Letais e finalize com golpe corpo a corpo.",
    "**Dror Ragzlin por último.** Suba nas vigas pela escada, espalhe os conjuradores e tire os goblins dos tambores. Se usar barris de pólvora, afaste os aliados antes de acender com {s:raio_fogo}. O acampamento ficará hostil.",
-   "**Confira os três objetivos** no diário. Pegue a chave de Ragzlin e abra a grade atrás do trono para saquear as luvas e o Ferro Infernal. Recolha o anel de Crusher no pátio. Volte a Halsin e fale com Zevlor no santuário."],items:[["i1-19","underdog","lz","Compensa o −5 de Maestria Superior em Armas."],["i1-20","crusher","ka","Do Crusher, na limpeza do acampamento."]]},
+   "**Abra o tesouro de Ragzlin.** Saqueie a chave do corpo e volte ao trono. Destranque a grade atrás dele, examine os recipientes da sala e recolha as luvas e o Ferro Infernal. Reserve o metal para Dammon.",
+   "**Procure Esmagador no pátio.** Se ele ainda estiver vivo e hostil, derrote-o em terra firme. Não o empurre no abismo. Abra o saque e recolha o anel se ainda não o pegou na primeira visita.",
+   "**Conclua o resgate.** Confira os três líderes no diário. Volte aos currais para avisar Halsin. Se ele já partiu, procure-o no santuário. Antes de aceitar a comemoração de Zevlor, confira a entrega do ídolo a Mol."],items:[["i1-19","underdog","lz","Compensa o −5 de Maestria Superior em Armas."],["i1-20","crusher","ka","Do Crusher, na limpeza do acampamento."]]},
   {id:"a1-37",t:"Tia Ethel",wiki:"Save_Mayrina",lv:"5–6",map:"w",find:"Riverside Teahouse",p:["**Na casa de chá**, apague o fogo da lareira e atravesse a parede ilusória. Na porta de raízes, converse e gire a câmera para clicar no chão do outro lado. Não equipe uma máscara sem proteção.",
    "**Na descida**, revele os respiros de gás e cubra-os com objetos pesados. Salte pelos trechos livres de veneno. Na arena, apague a jaula com {s:criar_agua} ou use o orbe de controle para baixá-la.",
    "**Para negociar**, deixe Ethel com menos de 20% da vida, retire Silêncio e passe o turno sem matá-la. Evite dano contínuo. Deixe o personagem de maior Carisma perto dela para a conversa.",
    "**Para salvar Mayrina e ficar com o cabelo**, exija as duas coisas com Intimidação ou Manipulação (CD 20). Se não quiser arriscar o teste, escolha quem salvar. Se receber o cabelo, escolha Carisma e consuma o item com o protagonista."],items:[["i1-21","hair","vc","Se aceitar: +1 Carisma (17 vira 18)."]]},
   {id:"a1-38",t:"Aranha Interplanar Matriarca",alias:"Phase Spider Matriarch",lv:"5–6",map:"w",find:"Whispering Depths",p:["**Desça pelo poço da vila**, entre furtivamente nas Profundezas dos Sussurros e localize as três posturas de ovos. Destrua as que conseguir sem alertar a matriarca.",
    "**Durante a luta**, espere que ela suba numa teia suspensa e queime a ponte com {s:raio_fogo}. Confira se nenhum aliado está sobre ela.",
-   "**Depois**, recolha a Ametista Escura no chão do covil. Abra a Necromancia de Thay no inventário e encaixe a pedra apenas com quem vai ler o livro. Guarde-o se não quiser fazer os testes agora."]},
+   "**Desça ao piso do covil.** A Ametista Escura está no chão em X −550, Y −350, fora do corpo da matriarca. Gire a câmera por baixo das pontes de teia e destaque os objetos. Recolha a pedra antes de voltar pelo poço.",
+   "**Escolha o leitor.** Transfira a pedra e a Necromancia de Thay para o mesmo inventário. Controle esse personagem, use o livro e encaixe a ametista. Guarde o livro fechado se ainda não quer fazer os testes de leitura."]},
   {id:"a1-39",t:"Conferir antes de Forjatroz",alias:"Conferir antes de Grymforge",lv:"6",p:["**Confira o diário.** Verifique o destino dos refugiados e de Halsin, o resgate de Barcus e a entrega do ídolo. Fale com Zevlor e faça a comemoração no acampamento se ela estiver pendente.",
    "**Prepare a travessia.** Venda o excesso, distribua poções e Pergaminhos de Revivificação e separe explosivos para o desabamento. Descanse antes de voltar ao barco da Umbreterna."]}]},
  {t:"Grymforge",steps:[
@@ -1662,18 +1699,22 @@ const ACTS=[
    "**Garanta o metal de Dammon antes de resolver o conflito.** Procure o pedreiro Kith (X −662, Y 375). Aceite examinar as ruínas e faça os testes de História, Investigação e Percepção. Com três sucessos, receba a liga infernal. Se falhar, abra a troca com Kith e compre a liga. Guarde-a para o Ato 2.",
    "**Atenção ao tempo.** Depois de receber o pedido de socorro de Nere, evite descansar ou sair até resolver o desabamento.",
    "**Recrute Brithvar** perto dos escombros. Pergunte sobre o pagamento, faça o acordo e atraia o olho espião para longe dos guardas. Use dano trovejante e informe Brithvar.",
-   "**Abra a passagem.** Se faltar pólvora, atravesse as portas duplas perto das docas, ache a passagem oculta e siga até Philomeen. Negocie um frasco de pólvora rúnica. Coloque a carga junto às pedras, espere os gnomos saírem e detone de longe.",
+   "**Se faltar pólvora**, volte às docas e passe pelas portas duplas próximas aos corpos de gnomos. Examine a parede da sala dos fundos para revelar o botão da passagem. Suba pelas ruínas, elimine os limos e salte a abertura para chegar ao esconderijo de Philomeen.",
+   "**Consiga uma dose.** Aproxime-se com o melhor interlocutor. Quando Philomeen ameaçar explodir o barril, tente acalmá-la e negocie o frasco de pólvora rúnica. Confira a mochila antes de voltar aos escombros. Se trouxe explosivos comuns, pule essa conversa.",
+   "**Abra a passagem.** Desagrupe, deixe o restante longe da lava e coloque a carga no chão junto às pedras. Afaste o portador e espere os gnomos correrem. Só então acerte a carga à distância com fogo. Confira se a passagem abriu antes de gastar outra carga.",
    "**Defenda os gnomos.** Na conversa, enfrente Nere ao lado dos rebeldes. Afaste-se da lava. Saqueie as botas, negocie a libertação dos escravizados com Brithvar e fale com Barcus antes de sair."],items:[["i1-22","nightwalkers","vc","Passe as Botas de Tempestade Estrondosa para a Shadowheart."]]},
   {id:"a1-41",t:"Forja de Adamantina e Troz",alias:"Forja Adamantina: dois minérios e o Grym",wiki:"The_Adamantine_Forge_(Quest)",lv:"6–7",map:"g",find:"Adamantine Forge",p:["**Chegue à forja.** Separe um aliado nas alavancas e mande outro atravessar na plataforma móvel. Ative o ponto de rota da Forja Antiga e reúna o grupo por viagem rápida.",
    "**Pegue dois minérios de Mithral.** Quebre o veio a sudoeste do ponto de rota, além das armaduras animadas. Para o outro, siga pelas rochas a leste dos degraus de acesso à forja. Recolha os pedaços no chão e traga os moldes de brunea e de cota de talas. O molde de brunea fica no chão a sudoeste do ponto de rota (X −616, Y 264), e o de talas junto ao esqueleto a leste (X −594, Y 310).",
    "**Inicie a fundição.** Insira um molde na câmara e um minério no cadinho central. Puxe a alavanca do martelo para descer. Espalhe o grupo nas plataformas e gire a válvula de lava para chamar Troz (Grym).",
    "**Use o martelo.** Mantenha o guardião superaquecido pela lava. Ataque com quem estiver do lado oposto para atraí-lo ao centro. Quando ele pisar no cadinho, tire os aliados do meio e acione a alavanca do martelo. Reabra a lava quando esfriar.",
-   "**Faça a segunda peça.** Recolha a primeira, ejete o molde, coloque o outro e o segundo minério. Repita lava e martelo. Dê a brunea à Karlach e a cota de talas à Lae'zel."],items:[["i1-23","adam_scale","ka","Tire as Braçadeiras de Defesa: com armadura elas não funcionam."],["i1-24","adam_splint","lz",""],["i1-25","grymskull","lz",""]]},
+   "**Retire a primeira peça.** Saqueie o elmo no corpo de Troz e abra a câmara do molde para retirar a armadura. Acione a alavanca de ejeção ao lado da câmara e retire o molde usado.",
+   "**Faça a segunda peça.** Coloque o outro molde na câmara e o segundo minério no cadinho. Abra a lava e acione o martelo. Volte à câmara para retirar a segunda armadura. Confira a brunea de Karlach e a cota de talas de Lae'zel antes de subir."],items:[["i1-23","adam_scale","ka","Tire as Braçadeiras de Defesa: com armadura elas não funcionam."],["i1-24","adam_splint","lz",""],["i1-25","grymskull","lz",""]]},
   {id:"a1-42",t:"Deixar o elevador para depois",alias:"Não descer o elevador de Grymforge",warn:true,lv:"7",map:"g",p:["**Volte à superfície** pelo mapa e use a estrada da Passagem na Montanha perto da patrulha githyanki. Antes de aceitar o aviso de transição, confira se resolveu o conflito do santuário.",
    "**O elevador leva às Terras Malsombradas.** Ainda é possível voltar a áreas do Ato 1 antes do Pendor das Sombras, mas certas missões avançam ao mudar de região. Faça o mosteiro primeiro."]}]},
  {t:"Mountain Pass, Rosymorn e Crèche",steps:[
   {id:"a1-43",t:"Mosteiro Rosamanhã e o enigma do vitral",alias:"Rosymorn: as três armas e o Elmo da Lança Sagrada",wiki:"Rosymorn_Monastery",lv:"6–7",map:"w",find:"Rosymorn Monastery",p:["**Suba ao Mosteiro Rosamanhã** pelo teleférico ou pela trilha. Entre pela janela quebrada. Localize a sala com vitral e leia as placas dos quatro altares.",
-   "**Reúna as armas.** Deixe a espada longa no lugar. Procure a maça no kobold da adega, o machado de batalha atrás da porta encantada e o martelo de guerra no ninho das águias. Uma arma comum do mesmo tipo também funciona.",
+   "**Busque a maça na adega.** Procure os kobolds entre os barris e examine o saque deles. Evite fogo perto dos barris. Se já trouxe uma maça comum, ela serve para o altar.",
+   "**Recupere o machado e o martelo.** No andar do vitral, destranque a porta encantada e afaste os móveis que bloqueiam a passagem. Prepare-se para o guardião antes de recolher o machado de batalha. No telhado, o martelo de guerra fica no ninho das águias. Use armas comuns dos mesmos tipos para evitar essas lutas. Deixe a espada longa no altar.",
    "**Arraste cada arma ao altar.** Maça para Stockhold, machado de batalha para Vaseid, martelo de guerra para Seed e espada longa para Welkinglory. Abra a bolsa no nicho revelado e pegue o Brasão do Mestre da Aurora.",
    "**Para pegar o elmo**, volte ao telhado, procure as raízes que sobem até a plataforma lateral e abra o baú pintado."],items:[["i1-26","holylance","sh","+1 em Constituição ajuda a manter Guardiões Espirituais."]]},
   {id:"a1-44",t:"Criadouro Y'llek e a barreira da capitã",alias:"Crèche Y'llek: entrar e recusar o Zaith'isk",wiki:"Find_the_Blood_of_Lathander",lv:"7",map:"w",find:"Crèche Y'llek",p:["**Desça ao porão do mosteiro** e deixe Lae'zel falar com a patrulha. Antes de visitar a capitã, entre no posto de comércio, fale com A'jak'nir Jeera e compre a Ameaça Invisível.",
@@ -1730,7 +1771,8 @@ const ACTS=[
   {id:"a2-7",t:"Compras nas Torres do Luar",alias:"Compras em Moonrise",lv:"8",map:"s",find:"Moonrise Towers",p:["**Entre nas Torres do Luar como aliado** usando o girino no portão. Aguarde o fim da audiência no salão. Não ataque os guardas durante as compras.",
    "**Negocie no térreo.** Fale com Lann Tarv para comprar o escudo, o elmo e a alabarda. Na sala lateral, fale com Araj Oblodra para comprar a capa. Use a opção de comércio se o diálogo for sobre sangue.",
    "**Antes de sair**, ative o ponto de rota da torre e localize a escadaria para a prisão. Você precisa voltar antes de entrar no Pendor das Sombras."],items:[["i2-7","sentinel","vc","+3 de iniciativa: no Honra, agir primeiro decide lutas."],["i2-8","fistbreaker","vc",""],["i2-9","thunderskin","sh",""],["i2-10","halberd","ka",""]]},
-  {id:"a2-8",t:"Preparar a fuga da prisão",alias:"Não resgatar os tieflings antes do nível 8",warn:true,lv:"8",map:"s",p:["**Faça o reconhecimento.** Desça à prisão pelo térreo da torre. Espere os guardas se afastarem e fale pelas grades com os tieflings e com Wulbren. Combine que vai conseguir uma ferramenta.",
+  {id:"a2-8",t:"Preparar a fuga da prisão",alias:"Não resgatar os tieflings antes do nível 8",warn:true,lv:"8",map:"s",p:["**Localize os dois grupos.** Desça à prisão pelo térreo das Torres do Luar. Siga a fileira de celas, espere a patrulha passar e fale com os tieflings pelas grades. Procure Wulbren na cela dos gnomos. Conte que quer tirar os dois grupos dali.",
+   "**Separe uma ferramenta.** Guarde uma maça comum que cause dano de concussão. Se não tiver uma, o martelo de Wulbren está no piso superior da torre central da carcereira. Subir sem autorização pode iniciar combate. Deixe a recuperação para quando neutralizar os guardas.",
    "**Pare antes de entregá-la.** Deixe as celas fechadas. Se estiver abaixo do nível 8, volte a Reithwin para os próximos passos e só inicie a fuga quando puder defender os prisioneiros."]}]},
  {t:"Reithwin: os Thorm na conversa",steps:[
   {id:"a2-9",t:"Vencer os três Thorm pelo diálogo",alias:"Thisobald, Gerringothe e Malus Thorm",wiki:"Malus_Thorm",lv:"8",map:"s",find:"Reithwin",p:["**Antes de conversar**, escolha quem tem mais Carisma. Reserve Inspiração para repetir falhas. Se um diálogo falhar, prepare-se para lutar.",
@@ -1738,9 +1780,11 @@ const ACTS=[
    "**Gerringothe, no pedágio.** Guarde o ouro excedente no acampamento. Ofereça uma moeda e pergunte por que ela ainda cobra. Questione a autoridade que a supervisiona. Se houver combate, destrua primeiro os crânios flutuantes.",
    "**Malus, na Casa de Cura.** Questione o treinamento das enfermeiras, sugira que pratiquem entre si e depois peça que o médico demonstre em si mesmo. Pegue o alaúde de Art no corpo dele."]}]},
  {t:"Resto do mapa",steps:[
-  {id:"a2-10",t:"Acordar Art, defender o portal e reunir Thaniel",alias:"Missões da estalagem e o portal do Halsin",wiki:"Lift_the_Shadow_Curse",lv:"8",map:"s",p:["**Acorde Art Cullagh.** Procure o paciente deitado no térreo da estalagem. Conte a Halsin no acampamento, volte ao leito e toque o alaúde de Malus. Se Art morreu, tente {s:falar_mortos} para descobrir a pista de Thaniel.",
+  {id:"a2-10",t:"Acordar Art, defender o portal e reunir Thaniel",alias:"Missões da estalagem e o portal do Halsin",wiki:"Lift_the_Shadow_Curse",lv:"8",map:"s",p:["**Leve a pista a Halsin.** Entre na estalagem e procure Art Cullagh no leito do térreo. Interaja com o paciente, ouça o nome de Thaniel e conte a Halsin no acampamento. Volte ao leito e confirme que Halsin apareceu.",
+   "**Toque o alaúde certo.** Se a opção não aparecer, volte à sala de cirurgia da Casa de Cura e saqueie o alaúde danificado no corpo de Malus Thorm. Transfira-o para quem vai falar com Art e escolha tocar no diálogo. Se Art morreu, tente {s:falar_mortos} e conte a pista a Halsin.",
    "**Defenda o portal.** Recupere os recursos antes de falar com Halsin na margem do lago. Use {s:guardioes} perto da passagem, cubra o acesso com áreas de dano e priorize os arqueiros que podem atingir o portal. Resista até Halsin voltar.",
-   "**Reúna as duas metades.** Fale com Halsin e procure Oliver na Casa em Sombras Profundas. Siga-o pelo portal, derrote as criaturas que sustentam a barreira e convença-o a voltar para Thaniel. Confira o diário antes de deixar a região."]},
+   "**Procure Oliver.** Fale com Halsin no acampamento depois da defesa. Volte à casa do Anel de Inibição Mental em X 76, Y 40. Converse com Oliver sobre Thaniel e siga pelo portal que ele abrir. Confira se todos estão protegidos da maldição antes de atravessar.",
+   "**Derrube a barreira.** Derrote as criaturas invocadas para enfraquecer a proteção de Oliver. Quando ele parar de lutar, convença-o a se reunir com Thaniel. Volte ao acampamento e fale com Thaniel. A maldição só termina depois da derrota de Ketheric e da partida da região."]},
   {id:"a2-11",t:"Libertar os tieflings e os gnomos",alias:"Resgatar os tieflings",wiki:"Rescue_the_Tieflings",lv:"8–9",map:"s",p:["**Volte à prisão antes do Pendor das Sombras.** Isole os olhos espiões e use dano trovejante. Neutralize a carcereira e os guardas que alcançam as celas sem puxar a torre inteira.",
    "**Dê uma maça a Wulbren** pela abertura da cela, ou recupere o martelo dele no andar superior da torre da carcereira. Confirme que ajudará os tieflings e dê o sinal. Mantenha as portas da frente fechadas.",
    "**Siga pelos buracos nas paredes** até o barco. Se necessário, quebre a parede dos tieflings com uma arma de concussão. Solte as amarras, aguarde os dois grupos e escolha navegar para a estalagem.",
@@ -1754,18 +1798,22 @@ const ACTS=[
    "**Revise os baús opulentos.** Recolha o Anel de Brilho Contestador e o Ferro Infernal. Se ainda faltam as luvas de Dammon, use o ponto de rota para voltar à estalagem antes de atravessar o Pendor das Sombras."],items:[["i2-14","callous","vc","Com o Anel de Fulgor e {s:luz} em você, cada feixe do Raio Místico ganha +2 radiante."]]},
   {id:"a2-13",t:"O contrato de Yurgir",alias:"Yurgir",wiki:"Kill_Raphael%27s_Old_Enemy",lv:"9",map:"s",p:["**Siga a fera deslocadora** na ala leste da Manopla. Deixe o personagem de maior Carisma iniciar a conversa com Yurgir. Pergunte pelo pacto com Raphael e peça para ouvir a letra inteira.",
    "**Explore a brecha.** Se conseguir interpretar o contrato, diga que os seguidores ouviram a canção (Persuasão CD 16), depois a fera (CD 21) e por último ele mesmo (CD 21). Guarde Inspiração para as duas últimas escolhas.",
-   "**Se o diálogo falhar**, espalhe o grupo e saia das áreas das bombas. Segure Alt no PC para realçar objetos no chão perto da cama de Yurgir. Clique no nome da Gema Umbral. Confirme que está na mochila antes de sair."]},
-  {id:"s2-1",t:"Provas de Shar e a Canção da Noite",alias:"Shadowheart liberta a Nightsong",wiki:"Gauntlet_of_Shar",lv:"9",map:"s",p:["**Prova da furtividade.** No altar, ofereça sangue com Umbralma. Separe um personagem, atravesse o labirinto sem entrar nos cones de visão, abra a grade final e pegue a gema.",
-   "**Prova do reflexo.** Ative o altar e faça cada aliado atacar a própria cópia para evitar a punição. Pegue a gema junto ao último inimigo.",
+   "**Se o diálogo falhar**, espalhe o grupo e saia das áreas das bombas. Termine o combate antes de descer até a cama de Yurgir.",
+   "**Pegue a gema mesmo se venceu pelo diálogo.** Procure no chão ao lado da cama de corpos. Realce os objetos com Alt no PC e recolha a Gema Umbral. O saque do corpo sozinho não basta. Guarde-a junto das três gemas das provas."]},
+  {id:"s2-1",t:"Provas de Shar e a Canção da Noite",alias:"Shadowheart liberta a Nightsong",wiki:"Gauntlet_of_Shar",lv:"9",map:"s",p:["**Encontre o corredor das provas.** Volte para a escada que leva aos aposentos de Balthazar. Entre no corredor em X −758, Y −783. As duas primeiras salas ficam à esquerda. A escada em espiral no fim leva à prova da fé e à biblioteca.",
+   "**Prova da furtividade.** Entre pela porta em X −771, Y −755. Separe um aliado com ferramentas de ladrão e deixe Umbralma no altar para oferecer sangue. Avance agachado entre as patrulhas, pare antes dos cones vermelhos e destranque a grade no fim. Pegue a gema e volte pelo transporte.",
+   "**Prova do reflexo.** Entre na próxima porta ao norte (X −767, Y −727) e ofereça sangue. Examine cada cópia e faça cada aliado atacar a própria imagem para evitar a punição. Procure a gema onde a última cópia caiu antes de descer a escada em espiral.",
    "**Prova da fé.** Observe o desenho no piso diante do altar e reproduza o trajeto com um personagem por vez. Use movimentos curtos até a plataforma da gema. Some essas três à de Yurgir.",
-   "**Biblioteca Silenciosa.** Destrua o foco de silêncio no centro. Desarme a estante e pegue Ensinamentos de Perda: A Cantassombras. Abra a grade, coloque o livro no pedestal do enigma e pegue a Lança da Noite.",
+   "**Biblioteca Silenciosa.** No mesmo piso da prova da fé, atravesse o campo de silêncio. Destrua o foco central para voltar a conjurar e derrote os guardas. Desarme a estante nordeste (X −772, Y −741) e retire Ensinamentos de Perda: A Cantassombras.",
+   "**Abra a grade sem disparar os raios.** Use o botão da coluna em X −784, Y −747. Os outros são armadilhas. Interaja com o pedestal do enigma, coloque o livro da Cantassombras e confirme. Atravesse a abertura e pegue a Lança da Noite. Confira se o grupo está com a lança e quatro gemas.",
    "**Ponto sem volta.** Termine os resgates da prisão, as compras e as missões pendentes dos Atos 1 e 2 antes de aceitar o aviso. Leve Umbralma e a lança. Use uma gema no transporte e as três restantes na porta inferior.",
    "**Na plataforma final**, deixe a prisioneira falar do passado de Umbralma e escolha poupá-la. Se aparecer um teste para convencê-la, use Persuasão e reserve Inspiração. Confirme que Aylin foi libertada antes de sair."]}]},
  {t:"Ataque a Moonrise e Colônia",steps:[
   {id:"a2-14",t:"Ataque pela frente com a Jaheira",lv:"9",map:"s",p:["**Reúna-se com Jaheira** na entrada das Torres do Luar. Peça que acompanhe você para poder controlar as ações dela. Se já começou o ataque, procure-a perto da escadaria.",
    "**Abra caminho pelo salão.** Use as vigas ou o alto da escada para atacar os conjuradores. Tire aliados das áreas persistentes, proteja Jaheira e suba pela passagem atrás do trono."]},
   {id:"a2-15",t:"Ketheric no topo das Torres do Luar",alias:"Ketheric no topo de Moonrise",lv:"9",map:"s",p:["**No alto da torre**, mantenha distância das bordas e espalhe os aliados. Elimine a conjuradora e os lacaios que ameaçam Aylin. Concentre o dano em Ketheric quando ele estiver vulnerável.",
-   "**Quando ele fugir**, não pule imediatamente. Volte a uma área onde o descanso seja permitido, prepare a equipe e retorne ao telhado. Atravesse a ponte e entre na abertura da torre para chegar à Colônia Ilitide."],items:[["i2-15","ketheric","sh","Marque ao saquear na Colônia, depois da batalha final."]]},
+   "**Quando ele fugir**, não pule imediatamente. Volte a uma área onde o descanso seja permitido, prepare a equipe e retorne ao telhado. Atravesse a ponte e entre na abertura da torre para chegar à Colônia Ilitide.",
+   "**Deixe a caixa do escudo vazia.** A primeira luta termina com a fuga de Ketheric. A coleta fica no fim do próximo passo, na plataforma da Colônia, antes de usar o portal de volta."],items:[["i2-15","ketheric","sh","Marque ao saquear na Colônia, depois da batalha final."]]},
   {id:"a2-16",t:"Colônia: Zevlor e a luta final",wiki:"Defeat_Ketheric_Thorm",lv:"9–10",map:"s",p:["**Na sala das cápsulas**, elimine os devoradores de intelecto e reúna o grupo no console. Escolha libertar os ocupantes para salvar Zevlor. A opção de eliminar também mata os prisioneiros. Derrote os ilitides libertados.",
    "**Procure Mizora** em outra cápsula no centro de transformação. Examine o painel e selecione a opção de libertação. Antes de descer pelo elevador, use o dispositivo de restauração quando todos precisarem. No Honra, reserve-o para a preparação final.",
    "**Na arena**, mande o aliado mais móvel para a plataforma de Aylin e use Ajudar nas correntes. Priorize o devorador de mentes. O diálogo de arrependimento pode pular a fase humana de Ketheric. Libertar Aylin por si só remove a invulnerabilidade.",
@@ -1789,19 +1837,30 @@ const ACTS=[
  {t:"Rivington e Wyrm's Crossing",steps:[
   {id:"a3-1",t:"Missões de Rivington",wiki:"Rivington",lv:"10",map:"b",find:"Rivington",p:["**Compre antes de levar Umbralma.** Deixe-a no acampamento, encontre Ferg Drogher entre os refugiados de Rivington e abra a troca. Procure o martelo Primazia dos Anões. Convide-a de volta depois.",
    "**No circo**, separe um personagem que consiga sobreviver sozinho. Furte o anel de Akabi sem ser visto e pague para girar a roda. Se for enviado à selva, entre em Furtividade e contorne os cones de visão dos dinossauros até o portal. Antes de atravessar, use ferramentas de ladrão no baú ao lado dele. Se não conseguir abri-lo e tiver capacidade de carga, recolha o baú pelo menu de contexto para destrancá-lo com o grupo. Confira se trouxe Nyrulna ou o baú antes de sair.",
-   "**Cartas e Tara.** Aceite o pedido de Danzo no correio. Suba ao telhado do Templo da Mão Aberta pelas raízes, fale com Tara com Gale ou Falar com Animais, recolha as cartas e devolva-as fechadas a Danzo.",
-   "**Brinquedos.** Entre no porão da mansão de Arfur, desarme os fios e leia a carta de chantagem. No celeiro das doações, peça autorização para investigar, desarme a caixa de ursos e confronte Arfur. Siga a pista até a loja de fogos na Cidade Baixa.",
-   "**Investigue o templo.** Fale com a irmã Yannis. Desça pelo alçapão da cozinha, aperte os botões atrás das placas laterais e derrote os impostores na caverna. Use a chave florida no armário do sótão da hospedaria de Fraygo. Leve a lista de vítimas a Valeria para obter acesso à cidade.",
+   "**Aceite o trabalho de Danzo.** Entre no correio em X 13, Y 10 e pergunte ao responsável pelas cartas desaparecidas. No andar de cima, use Falar com Animais nos pombos para ouvir a pista sobre o telhado.",
+   "**Alcance Tara.** Saia pela porta norte da cozinha do Templo da Mão Aberta, vire a leste e contorne a parede até as trepadeiras. No telhado (X −45, Y −4), converse com Tara usando Gale ou Falar com Animais. Recolha o maço de cartas no chão junto ao ninho. Volte ao correio e entregue-o fechado.",
+   "**Desça ao porão de Arfur.** Na mansão em X 11, Y −95, abra o alçapão do cômodo nordeste (X 40, Y −72) com a chave ou ferramentas de ladrão. Desagrupe, desarme os fios e abra o baú pesado no canto sudeste do porão (X 361, Y 990). Leia a carta de chantagem.",
+   "**Desarme os brinquedos.** Mostre a pista a Nestor no celeiro (X 66, Y −112) e peça autorização. Examine a caixa de ursos em X 83, Y −108. Escolha desarmar antes de abrir. Explique a armadilha a Nestor. Se Arfur ficou na mansão, confronte-o lá. Se cedeu a casa aos refugiados, procure-o na Travessia após passar pelo posto.",
+   "**Investigue o templo.** Espere Valeria sair e ofereça ajuda à irmã Yannis. Desça pelo alçapão da cozinha (X −62, Y 3). Siga o sangue até a parede. Examine os brasões dos dois lados e pressione os botões atrás deles. Se não os encontrar, salte pela abertura na sala ao sul (X 16, Y −1026).",
+   "**Recolha as duas pistas.** Derrote os três impostores. Saqueie a chave florida no corpo de Zomm. Em X 67, Y −1018, leve quem tem Percepção alta até o buraco no chão e retire a arma do crime (Stillmaker). Guarde as provas para a Travessia. O passe de Valeria é para a fortaleza, depois do posto.",
    "**Se salvou Wulbren**, entre no esconderijo dos gnomos pela caverna junto ao posto de controle. Peça a bomba para a fundição. Guarde-a até resgatar os reféns do Trono de Ferro."]},
-  {id:"a3-2",t:"Compras na Travessia do Draco e coroação",alias:"Entharl Danthelon, em Wyrm's Crossing",lv:"10",map:"b",find:"Wyrm's Crossing",p:["**Atravesse o posto de controle** com o passe de Valeria ou aproveitando a distração dos gnomos, se eles aparecerem. Procure a loja de machados de Danthelon na Travessia do Draco.",
+  {id:"a3-2",t:"Compras na Travessia do Draco e coroação",alias:"Entharl Danthelon, em Wyrm's Crossing",lv:"10",map:"b",find:"Wyrm's Crossing",p:["**Passe pelo posto sul.** Siga a estrada de Rivington para o norte. Se os gnomos cegarem o Vigia de Aço, atravesse enquanto ele estiver inativo. Para evitar a inspeção, desagrupe e contorne o posto pelas rochas em X 34, Y 47, com Saltar, voo ou Passo Nebuloso. Reúna o grupo e ative o ponto de rota em X 15, Y 74.",
    "**Converse com Entharl Danthelon** e abra o comércio. Compre o Manto do Deslocamento e os Chifres do Berserker para Karlach. Confira se há ouro para as compras de Dammon.",
+   "**Abra a sala secreta de Fraygo.** Entre na hospedaria a oeste da ponte. Suba um lance e use a escada de mão em X −12, Y 87. Com a chave de Zomm, interaja com o armário vermelho (X −17, Y 82). Atravesse e leia o pergaminho ensanguentado na mesa à direita (X −21, Y 79). Leve a lista.",
+   "**Consiga o passe.** Do outro lado da rua, suba no estabelecimento de Sharess (X 24, Y 92). Coloque a lista e a arma do crime com quem falará com Valeria. Diga que os assassinatos estão ligados ao culto de Bhaal e mostre a prova. Guarde o passe para os guardas da ponte levadiça.",
+   "**Se Arfur saiu da mansão**, procure-o perto da apresentação no salão de Sharess (X 22, Y 75). Confronte-o sobre os brinquedos e peça a senha da loja de fogos. Anote a indicação de que o tio Felogyr enviou você.",
    "**Antes da Cidade Baixa**, fale com Voss no estabelecimento de Sharess e combine encontrá-lo nos esgotos. Assista à coroação de Gortash na fortaleza sem iniciar combate. Fale com Mizora e resolva a conversa no acampamento antes de tentar salvar o duque."],items:[["i3-1","displacement","ka",""],["i3-2","horns","ka","Feitos para bárbaro: +2 necrótico enquanto ela não estiver com vida cheia."]]}]},
  {t:"Lower City",steps:[
   {id:"a3-3",t:"Docas, banco, Minsc e Casa do Pesar",alias:"Parasitas, Nine Fingers e missões",wiki:"Aid_the_Underduke",lv:"10–11",map:"b",p:["**Nas docas**, localize o navio guardado em X −208, Y −134. Separe quem consegue ficar invisível, suba quando os vigias se afastarem e examine o recipiente disfarçado na popa (X −203, Y −124). Recolha as amostras disponíveis.",
+   "**Siga a pista dos brinquedos.** Se obteve a senha, procure Avery na loja de fogos de Felogyr (X 12, Y −125). Diga que o tio Felogyr enviou você. A autorização vale só até o segundo piso. Para investigar o último, separe um aliado invisível. Ao enfrentar os cultistas, mantenha o grupo longe dos barris e evite fogo. Confira o diário após eliminar os fabricantes.",
    "**Pais de Gortash.** Visite a sapataria dos Flymm e converse com os lojistas para investigar o passado dele. Você pode seguir a rota sem atacá-los.",
-   "**Banco e Guilda.** Leve Jaheira ao salão da Guilda nos esgotos e pergunte a Keene Nove Dedos pelo Senhor da Pedra. Na Casa de Contagem, obtenha o passe no balcão e desça aos cofres. Desagrupe e pise nas placas 1 → 3 → 5 → 6, contando da esquerda para a direita, de cima para baixo.",
-   "**Recrute Minsc.** Depois da cena do cofre, siga para a cisterna abandonada nos esgotos. Ative a válvula de água e depois a de temperatura para alinhar os dois indicadores na faixa ideal. Com Jaheira presente, derrote os aliados de Minsc e use Ataques não letais no último golpe corpo a corpo contra ele. Peça ao Imperador que o proteja e siga-o até Boo.",
-   "**Casa do Pesar.** Entre com Umbralma e fale com o atendente para chegar à sala de avaliação. Use a passagem revelada e mantenha o grupo perto das escadas ao enfrentar Viconia. Tenha {s:remover_maldicao} no grimório."]},
+   "**Entre na Guilda com Jaheira.** Procure Tusgront no beco em X 57, Y −101 e negocie a entrada. No salão subterrâneo, pergunte a Keene Nove Dedos pelo Senhor da Pedra. Se ela não revelar a emboscada, fale com Uktar (X −30, Y 754) e diga que resolver o problema ajuda Keene.",
+   "**Obtenha o passe do banco.** Na Casa de Contagem, fale com o funcionário do balcão em X −103, Y −179. Pergunte onde está o banqueiro-chefe, investigue a visita do Senhor da Pedra e use Persuasão, Intimidação ou Enganação para obter o passe. Mostre-o aos guardas ao descer.",
+   "**Abra a porta dos cofres.** De frente para a porta, numere as placas como um teclado de 1 a 9, começando no alto à esquerda. Desagrupe um aliado. Pise no canto superior esquerdo, no superior direito, no centro e no meio à direita (1 → 3 → 5 → 6). Contorne as outras placas. Assista à fuga de Minsc e vença a emboscada.",
+   "**Abra a cisterna.** Nos esgotos, atravesse os canos em X −186, Y 883. Elimine os guardas e siga ao norte. Tente soltar a comporta com Atletismo. Se falhar, acione o nível da água, espere cerca de cinco segundos em tempo real e acione a temperatura. Os dois medidores precisam chegar juntos à faixa ideal. Se passar do ponto, use a liberação de emergência e repita.",
+   "**Recrute Minsc.** Atravesse o túnel da comporta com Jaheira. Elimine os outros inimigos. Desligue efeitos de dano contínuo, abra Passivas e ligue Ataques Não Letais. Finalize Minsc com golpe corpo a corpo, sem flecha ou magia. Confira a condição Inconsciente, peça ao Imperador que o proteja e siga Minsc até Boo. Desligue os ataques não letais ao terminar.",
+   "**Casa do Pesar.** Entre com Umbralma e fale com o atendente para chegar à sala de avaliação. Use a passagem revelada e mantenha o grupo perto das escadas ao enfrentar Viconia. Tenha {s:remover_maldicao} no grimório.",
+   "**Encontre os pais de Umbralma.** Depois da luta, procure a chave no saque dos inimigos e abra a grande porta nos fundos do salão. Se precisar usar o altar, examine o valor exigido e ofereça ouro. Leve Umbralma até os prisioneiros. Salvar os pais mantém a maldição de Shar. Deixe-a participar da decisão e volte ao acampamento para a conversa."]},
   {id:"a3-4",t:"Sortidos Encantados",alias:"Sorcerous Sundries",lv:"11",map:"b",find:"Sorcerous Sundries",p:["**Faça as compras antes de enfrentar Lorroakan.** Entre em Sortidos Encantados na Cidade Baixa e fique no térreo. Procure Rolan atrás do balcão. Se ele morreu e Lorroakan ainda vive, negocie com a projeção do mago. Compre Direito de Nascença e o Anel de Regeneração antes de subir pelos portais.",
    "**Se Lorroakan já morreu**, procure Rolan na Torre de Ramazith logo após a luta. O anel pode ainda estar com ele, mas pode desaparecer depois. Se ambos estão mortos ou ausentes, deixe a caixa do anel desmarcada.",
    "**Faça a troca.** Equipe o chapéu no protagonista, passe o Elmo Quebra-punhos para Umbralma se já o adquiriu e dê o anel a Karlach. Marque cada compra separadamente."],items:[["i3-3","birthright","vc",""],["i3-4","regen","ka",""]]},
@@ -1811,21 +1870,26 @@ const ACTS=[
   {id:"a3-6",t:"Entrar na Casa da Esperança e pegar o amuleto",alias:"Archive: Amuleto de Saúde Maior",wiki:"House_of_Hope",lv:"12",map:"b",find:"House of Hope",p:["**Revele o serviço de Helsik.** Entre na loja de curiosidades infernais (Devil’s Fee) com Karlach. Examine os crânios e as gemas infernais expostos. Sem Karlach, use um aliado com Arcanismo para reconhecer as peças.",
    "**Peça acesso à Casa da Esperança.** Fale com Helsik sobre a origem dos objetos. Se aparecer a opção, use Persuasão (CD 18) para perguntar se ela trabalha com diabos. Negocie o ritual e peça a bolsa com os componentes. No andar superior, se a passagem estiver protegida, ofereça água à boca da parede.",
    "**De frente para o altar**, ponha o crânio na ponta mais próxima dele e a moeda na ponta seguinte à direita. Pule uma ponta, coloque o diamante, depois o incenso na próxima. Ponha o mármore infernal no centro. Entre pelo portal com o grupo reunido.",
-   "**No Arquivo**, use o disfarce de devedor e fale com o Arquivista. Consiga o convite para o quarto de Raphael. O Amuleto de Saúde Maior fica no pedestal sul. Revele e desarme a placa com ferramentas antes de retirar a peça.",
+   "**Encontre o Arquivo.** Aceite o disfarce de devedor de Esperança e mantenha-o equipado. Siga o corredor até a extremidade oeste (X −6520, Y 2920). Quando Esperança reaparecer, insista em ouvir o aviso e pergunte quem o Arquivista teme. Persuasão CD 20 revela o nome de Verillius Receptor.",
+   "**Obtenha o convite.** Apresente-se ao Arquivista como o inquisidor que ele teme e passe em Enganação CD 15. Outra saída é Intimidação CD 25. Se não funcionar, separe um ladrão, esconda-se fora dos cones de visão e furte o convite. Confira o documento na mochila antes de ir para a cortina do quarto.",
+   "**Retire o amuleto sem disparar o alarme.** No Arquivo, procure o pedestal sul. Separe o especialista em armadilhas e aproxime-o da base para revelar a placa. Use ferramentas de desarme na placa antes de retirar o Amuleto de Saúde Maior. Deixe o pedestal central para depois de obter a senha.",
    "**Equipe o amuleto** antes de refazer Constituição no Funestus. Se o campo do martelo estiver ativo, procure a senha no quarto de Haarlep no próximo passo."],items:[["i3-7","greaterhealth","vc","Só reduza a Constituição para 8 enquanto usar o amuleto. Consulte a segunda tabela de atributos na ficha de Você."]]},
   {id:"a3-8",t:"Haarlep, as luvas e a senha do cofre",alias:"Haarlep, no Boudoir",wiki:"Haarlep",lv:"12",map:"b",p:["**Entre no quarto ao norte** mostrando o convite à cortina mágica. Salve os recursos mais fortes para a saída. Se quiser as luvas, recuse o acordo de Haarlep, derrote-o e saqueie as luvas e a chave.",
    "**Procure o retrato de Raphael** a oeste da cama. Desarme a armadilha, use o botão sob o quadro e abra o cofre com a chave. Leia o bilhete para aprender a senha.",
    "**Volte ao Arquivo** e use a senha no campo do pedestal central. Pegue o Martelo Órfico ou destrua seu contrato caso já tenha recebido o martelo. A casa pode ficar hostil. Passe pela fonte de restauração antes da luta final."],items:[["i3-9","helldusk_gloves","ka",""]]},
-  {id:"a3-7",t:"Libertar Esperança e derrotar Raphael",alias:"Raphael",wiki:"Save_Hope",lv:"12",map:"b",p:["**Liberte Esperança antes de sair.** Desça pela escotilha da prisão, elimine os espectadores e use o Martelo Órfico para destruir os dois cristais que a prendem. Volte à sala do portal com ela.",
+  {id:"a3-7",t:"Libertar Esperança e derrotar Raphael",alias:"Raphael",wiki:"Save_Hope",lv:"12",map:"b",p:["**Ache a prisão.** Depois de obter o Martelo Órfico, volte pelo corredor leste até a escotilha em X −6450, Y 2910. Equipe o martelo como arma antes de descer. Mantenha o grupo longe das bordas para evitar quedas.",
+   "**Quebre as correntes.** Elimine os espectadores e aproxime o portador do martelo de cada cristal. Use a ação especial da arma em cada um dos dois cristais, sem mirar em Esperança. Confirme que ela entrou como aliada e volte pela escotilha. Recoloque sua arma de combate antes de tocar no portal.",
    "**Prepare o grupo** longe do centro. Interaja com o portal para iniciar o encontro e tente convencer Yurgir a mudar de lado. Se falhar, espalhe os personagens para reduzir o dano em área.",
    "**Destrua os pilares** com dano de força ou concussão e mantenha Esperança protegida. Examine Raphael antes de lançar magias radiantes. Depois da vitória, saqueie a armadura e use o portal para voltar à loja."],items:[["i3-8","helldusk_armour","ka","CA 21 na Karlach sem exigir proficiência."]]}]},
  {t:"Chefes no nível 12",steps:[
-  {id:"a3-9",t:"Cazador",wiki:"Szarr_Palace",lv:"12",map:"b",p:["**Entre no Palácio Szarr** pela muralha. Desça aos aposentos, procure o anel da família com Godey no canil e leia o dicionário no armário de mogno do quarto amaldiçoado. Remova a maldição do corpo ou use os turnos para entrar e sair.",
+  {id:"a3-9",t:"Cazador",wiki:"Szarr_Palace",lv:"12",map:"b",p:["**Recupere o anel.** Entre no Palácio Szarr pela muralha e desça ao andar dos aposentos. No canil (X −1289, Y 982), aproxime-se com Percepção alta para detectar Godey. Convença-o a entregar o anel da família ou derrote-o e saqueie o corpo.",
+   "**Aprenda a senha.** No quarto de hóspedes em X −1299, Y 967, mantenha o grupo no corredor e lance {s:remover_maldicao} no corpo de Victoria. Espere o efeito necrótico sumir. Abra o armário de mogno e use Ler no dicionário de Kozakura. Só recolhê-lo não ensina as palavras.",
    "**Abra a porta selada** com o anel e as palavras do dicionário. Atravesse o salão e desça pelo elevador. Se Astarion estiver no grupo, desagrupe-o antes da plataforma central e deixe-o fora da conversa.",
    "**Se Astarion for capturado**, use Ajudar imediatamente junto ao círculo dele. Ocupe os símbolos do ritual para bloquear as ligações e use dano em área nos morcegos. Após vencer, abra o sarcófago no centro para concluir a missão."]},
   {id:"a3-10",t:"Voss e o resgate no Trono de Ferro",alias:"Esgotos: o Duque, o Omeluum e a Silver Sword",wiki:"Iron_Throne",lv:"12",map:"b",p:["**Confirme o encontro com Voss.** Na Travessia do Draco, procure-o no estabelecimento de Sharess. Assista à conversa com Raphael e fale com Voss sobre libertar Orfeu. Se aceitou o contrato e recebeu o Martelo Órfico, mostre-o ali mesmo. Se recusou, combine o encontro nos esgotos e recupere o martelo na Casa da Esperança.",
    "**Receba a espada de Lae'zel.** Se ainda não recebeu a recompensa, leve o Martelo Órfico ao ponto de rota das Ruínas da Cidade Baixa, nos esgotos. Procure Voss em X −70, Y 828, mostre o martelo e confira a Espada de Prata do Plano Astral na mochila. O resgate no submarino é uma missão separada.",
-   "**Antes da fundição**, confirme a coroação e o encontro com Mizora. No armazém Flymm Cargo, mova as caixas para revelar o alçapão. Desça, procure Redhammer e peça a viagem ao Trono de Ferro. Continue apesar do aviso de Gortash se decidiu salvar os prisioneiros.",
+   "**Ache o submarino antes de destruir a fundição.** Confirme a coroação e a conversa com Mizora. Entre no armazém da Carga de Flymm, elimine os inimigos e mova as caixas até revelar o alçapão. No porão, siga pelas salas até o cais. Fale com Redhammer junto ao submarino.",
+   "**Prepare a equipe antes de embarcar.** Distribua poções de velocidade, pergaminhos de mobilidade e cura. Ao receber o aviso de Gortash, voltar permite se preparar. Prosseguir torna Gortash hostil e inicia a evacuação. Não conte com uma segunda viagem.",
    "**No Honra há cinco turnos.** Divida a equipe logo na escada. Abra as alavancas pelo caminho. Envie um aliado para a cela central da ala leste, onde fica o duque, e outro para o sudoeste, onde pode estar Omeluum.",
    "**Retire os reféns.** Cure o duque e use {s:porta} para levá-lo para perto da escada. Use Ajudar em Omeluum e a habilidade dele de teleporte ao submarino. Abra as demais celas e suba antes do fim da contagem."],items:[["i3-10","silversword","lz","Na Lae'zel, os bônus githyanki funcionam."]]},
   {id:"a3-11",t:"Volo e a Fundição da Vigília de Aço",alias:"Titã da Steel Watch",wiki:"Disable_the_Steel_Watch",lv:"12",map:"b",p:["**Salve Volo nas docas** se a multidão estiver diante da fundição. Entre no modo por turnos, apague o fogo junto ao carrinho com {s:criar_agua} e liberte Volo das amarras. Afaste o grupo dos barris e fale com ele depois.",
@@ -1833,14 +1897,17 @@ const ACTS=[
    "**Antes de descer**, procure o gondiano cego Zanner Toobin na sala dos fundos. Converse sobre as famílias e confirme que já resgatou os reféns do Trono de Ferro. Se ainda estão presos, volte ao submarino antes de destruir a fundição. Depois desça para o laboratório.",
    "**Na central de controle**, espalhe a equipe e concentre os golpes nos vigias menores. Afaste-se dos círculos de autodestruição. Examine o Titã no Honra antes de escolher o tipo de dano. Guarde os ataques fortes para a defesa dele.",
    "**Desative a máquina.** Leve Toobin ao painel central ou use a bomba de pólvora rúnica recebida de Wulbren. Se Toobin morreu e o corpo está intacto, use {s:falar_mortos} para pedir o código."]},
-  {id:"a3-12",t:"Gortash na Fortaleza da Rocha do Draco",alias:"Wyrm's Rock e Gortash",wiki:"Rescue_the_Grand_Duke",lv:"12",map:"b",find:"Wyrm's Rock",p:["**Antes de atacar Gortash**, confirme que terminou o Trono de Ferro e desligou a fundição. Volte à Fortaleza da Rocha do Draco e suba pelo salão da coroação até os aposentos superiores.",
+  {id:"a3-12",t:"Gortash na Fortaleza da Rocha do Draco",alias:"Wyrm's Rock e Gortash",wiki:"Get_Gortash%27s_Netherstone",lv:"12",map:"b",find:"Wyrm's Rock",p:["**Antes de atacar Gortash**, confirme que terminou o Trono de Ferro e desligou a fundição. Volte à Fortaleza da Rocha do Draco e suba pelo salão da coroação até os aposentos superiores.",
    "**Desative as armadilhas** atacando os dispositivos de parede de longe. Saia dos círculos das granadas antes da explosão. Atraia Gortash para longe dos emissores e elimine os guardas isolados.",
    "**Depois da luta**, recolha a pedra e procure o baú dourado trancado no andar superior. Separe o especialista em Prestidigitação, examine o baú e use o menu de contexto para arrombar com ferramentas de ladrão. Saqueie as botas, envie-as para Karlach e equipe no espaço dos pés. Confira o nome da peça antes de vender as botas anteriores."],items:[["i3-11","helldusk_boots","ka","Evasão Infernal transforma um teste falho em sucesso."]]},
   {id:"a3-13",t:"Não lutar com o Ansur",wiki:"The_Wyrmway",warn:true,lv:"12",map:"b",p:["**Para pular Ansur**, não abra a passagem secreta das tochas com cabeça de dragão na ala oeste da prisão. Se já estiver na Via do Draco, volte pelo corredor de entrada.",
    "**Siga para Orin.** Abra o mapa fora de combate e viaje para a Cidade Baixa. O Elmo de Balduran é opcional e nenhuma peça da formação depende dele."]},
-  {id:"a3-14",t:"Tribunal, templo e Orin",alias:"Orin",wiki:"Investigate_the_Murders",lv:"12",map:"b",p:["**Localize o tribunal.** Use a lista de assassinatos para perseguir Dolor na festa do vinho e na loja de Figaro. Derrote-o, pegue a bolsa de mãos e leia a página ensanguentada. Na loja de lápides de Candulhallow, remova o quadro do escritório, aperte o botão e use a senha Sicarius.",
-   "**Consiga o Amuleto de Bhaal.** Apresente as mãos aos guardas, derrote Sarevok para poupar Valeria e saqueie o amuleto. Nos esgotos, use-o na porta das Ruínas da Cidade Baixa. Se precisar de sangue, acerte o cadáver suspenso sobre o círculo.",
-   "**No templo**, elimine primeiro o conjurador que mantém a contagem na emboscada. Descanse antes do altar e guarde Inspiração para proteger o refém no diálogo.",
+  {id:"a3-14",t:"Tribunal, templo e Orin",alias:"Orin",wiki:"Investigate_the_Murders",lv:"12",map:"b",p:["**Interrompa a prova de vinho.** Leia a lista de Fraygo. Vá à festa a sudoeste da taverna (X 22, Y −38), fale com Cora e avise que o vinho está envenenado. Se Dolor escapar, siga imediatamente para a alfaiataria. Se ele caiu, passe direto ao saque.",
+   "**Salve Figaro.** Entre na loja em X −182, Y −31 e vá aos fundos. Anuncie sua presença para interromper o golpe. Proteja Figaro e Devella. Ao vencer, saqueie a bolsa de mãos de Dolor e leia a página ensanguentada para aprender a senha Sicarius.",
+   "**Abra a passagem do tribunal.** Vá às lápides de Candulhallow, a nordeste da taverna (X 74, Y 25). Use a chave da loja ou arrombe a porta. No escritório dos fundos, remova o quadro da borboleta e aperte o botão. Diga Sicarius na passagem revelada. No porão, ignore a placa que aponta para os Punhos. Fique no caminho de tijolos à direita para evitar a armadilha.",
+   "**Obtenha o Amuleto de Bhaal.** Apresente as mãos aos guardas da antecâmara. Para poupar Valeria, recuse o sacrifício e derrote Sarevok. Abra o inventário dele, recolha o amuleto e liberte Valeria das correntes na sala do ritual.",
+   "**Abra a primeira porta.** Volte aos esgotos e viaje às Ruínas da Cidade Baixa. Se a porta de pedra permanecer fechada, atire em um dos corpos pendurados sobre o círculo (X −142, Y 934) para fazer o sangue cair nele.",
+   "**Atravesse a emboscada.** Na passagem, localize o conjurador que mantém a contagem, use mobilidade para alcançá-lo e elimine-o primeiro. Só na porta interna (X 2, Y 1006) encoste o Amuleto de Bhaal. Recupere os recursos antes de avançar ao altar e reserve Inspiração para proteger o refém no diálogo.",
    "**Na luta em grupo**, examine Imparável. Retire as cargas com vários impactos, como {s:misseis} de um pergaminho ou de Gale. Faça os atacantes agirem logo depois, antes que as cargas voltem. Para o Impulso Sombrio em duelo, a luta muda. Após vencer, pegue a pedra e liberte o refém."]}]},
  {t:"Final",steps:[
   {id:"a3-15",t:"Subir ao cérebro",wiki:"Confront_the_Elder_Brain",lv:"12",map:"b",p:["**Antes do barco**, confirme as três pedras, faça o descanso longo, distribua poções e pergaminhos de mobilidade e equipe o grupo. A viagem ao Tanque Mórfico inicia a reta final.",
@@ -2493,7 +2560,7 @@ function populateDetails(wild,shadow,city){
  loot("a1-45",68.066,56.189,"Baú do Inquisidor","belligerent");
  at("a1-46","Altar secreto","blood");
  loot("a2-1",-22.262,8.164,"Intendente Talli","cloakprot","harpers");
- add("a2-1",-29.051,9.277,"Jaheira","No salão da Last Light Inn.");
+ add("a2-1",-29.051,9.277,"Jaheira","No salão da Estalagem Última Luz.");
  loot("a2-1",-26.893,9.837,"Mattis","evasive");
  loot("a2-1",-22.469,14.426,"Dammon · Last Light Inn","flawed_helm","flawed_gloves");
  at("a2-2","Porão da estalagem","coruscation");
@@ -2503,18 +2570,18 @@ function populateDetails(wild,shadow,city){
  loot("a2-7",-40.119,-57.05,"Araj Oblodra","thunderskin");
  add("a2-9",-58.472,-28.296,"Thisobald Thorm","Na taverna The Waning Moon.");
  add("a2-9",-36.901,-30.975,"Gerringothe Thorm","No posto de pedágio de Reithwin.");
- add("a2-9",-53.782,-6.598,"Malus Thorm","Na House of Healing.");
+ add("a2-9",-53.782,-6.598,"Malus Thorm","Na Casa de Cura. Saqueie o alaúde danificado no corpo para acordar Art.");
  add("a2-10",-29.48,14.78,"Art Cullagh","Na estalagem, no início da missão de Halsin.");
  loot("a2-11",-29.083,10.559,"Alfira · recompensa","potent");
  loot("a2-12",-71.145,63.271,"Baú opulento","callous");
  PARTSHOT["ato-2:5"].p["s2-1"]=shadow(41.828,76.349,"Nightsong · Shadowfell");
  loot("a2-15",3.265,-70.941,"Ketheric · coleta na Colônia","ketheric");
  add("a2-16",-31.779,-66.594,"Mizora","Na cápsula da Colônia. Confira a escolha no console antes de agir.");
- add("a3-1",73.68,-51.29,"Ferg Drogher","Mercador de Rivington.");
- add("a3-1",53.78,-48.52,"Akabi","Djinn do circo.");
- add("a3-1",59.51,-40.44,"Tara","Procure a tressym no alto do templo.");
+ add("a3-1",73.68,-51.29,"Ferg Drogher","Sem Umbralma no grupo, abra o comércio e procure a Primazia dos Anões.");
+ add("a3-1",53.78,-48.52,"Akabi","Furte o anel do djinn e gire a roda. Na selva, abra o baú junto ao portal e leve Nyrulna antes de sair.");
+ add("a3-1",59.51,-40.44,"Tara","Saia pela cozinha e suba pelas trepadeiras. Pegue as cartas ao lado do ninho em X −45, Y −4.");
  at("a3-2","Entharl Danthelon","displacement","horns");
- add("a3-3",-3.78,-17.44,"Banco","Passagem do banco na Lower City.");
+ add("a3-3",-3.78,-17.44,"Banco","Desça com o passe do balcão. Nos cofres, pise em 1 → 3 → 5 → 6, contando da esquerda para a direita.");
  add("a3-3",108.233,-27.478,"House of Grief","Câmara de Viconia no subterrâneo. Prepare Remover Maldição.");
  at("a3-4","Rolan · Sorcerous Sundries","birthright","regen");
  at("a3-5","Dammon · Forge of the Nine","legacy","persistence");
@@ -2531,6 +2598,48 @@ function populateDetails(wild,shadow,city){
  PARTSHOT["ato-3:3"].p["a3-13"]=city(81.389,30.915,"Ansur · evitar a luta");
 
  add("a3-13",81.7,35.5,"Helm of Balduran","Próximo de Ansur. O guia recomenda evitar a luta.");
+ // Referências intermediárias da Wand. O texto indica o piso e a interação no jogo.
+ add("a1-22",2.9944,-26.4545,"Necromancia de Thay · laboratório","Depois do espelho, destranque a grade e desarme o altar em X −648, Y −362. A ametista fica nas Profundezas dos Sussurros.");
+ add("a1-31",-77.0153,-9.4792,"Estufa · Língua-da-Loucura e Esporos de Timmask","Uma subida a partir do gerador. Recolha a língua junto aos cogumelos e os esporos nas prateleiras. Confira os dois nomes na mochila antes de voltar a Omeluum.");
+ add("a1-31",-78.7898,-9.8811,"Bernard · Luz Guia","Andar superior. Leia os versos antes de subir e peça o sinal de confiança. Recolha o anel na mesa e equipe-o para revelar o botão do porão.");
+ add("a1-36",-26.3702,22.4942,"Ferro Infernal · tesouro","Atrás do trono de Ragzlin, abra a grade com a chave do líder e procure o metal para Dammon.");
+ add("a1-38",-32.8285,-17.5985,"Ametista Escura","Piso inferior do covil em X −550, Y −350. Realce os objetos no chão sob as teias.");
+ add("a1-41",-112.8421,-5.5693,"Forja Antiga · ponto de rota","Ative o portal e reúna o grupo. Antes de descer, confira se levou dois moldes diferentes e dois minérios.");
+ add("a2-1",-36.0807,-12.786,"Ferro Infernal · Guilda dos Pedreiros","Alternativa para a forja de Dammon. Procure o metal em X −105, Y 18. Volte ao estábulo antes do Pendor das Sombras.");
+ add("a2-8",-69.5053,-54.1957,"Martelo de Wulbren","Piso superior da torre da carcereira. Neutralize os guardas antes de entrar ou leve uma maça comum.");
+ add("a2-10",-54.0382,-5.5474,"Alaúde danificado · Casa de Cura","Examine o corpo de Malus depois do encontro. Volte à estalagem e toque o instrumento durante a conversa com Art.");
+ add("a2-10",-3.3941,-9.1997,"Oliver · segunda metade de Thaniel","Depois da defesa do portal, volte à casa em X 76, Y 40. Fale sobre Thaniel e siga Oliver pela passagem.");
+ add("a2-11",-69.5053,-54.1957,"Martelo · torre central","Suba na torre da carcereira. Entregue o martelo pela abertura da cela de Wulbren e mantenha as portas fechadas.");
+ add("a2-12",-71.8968,63.4599,"Ferro Infernal · cofre","Desarme as armadilhas do cofre ao lado de Balthazar e confira os baús antes de sair.");
+ add("a2-13",-38.6984,62.7679,"Gema Umbral · Yurgir","Procure ao lado da cama de corpos depois do diálogo ou da batalha.");
+ add("s2-1",-87.306,62.8283,"Furtividade · Gema Umbral","Passe pelos cones de visão, destranque a grade no fim do labirinto e leve a gema.");
+ add("s2-1",-64.4606,71.1299,"Reflexo · entrada da prova","Porta ao norte da primeira prova. A gema cai no local da última cópia derrotada.");
+ add("s2-1",-62.1423,69.3744,"Fé · entrada da prova","Desça a escada em espiral. Copie o desenho do piso junto ao altar para chegar à gema.");
+ add("s2-1",-71.3665,70.1682,"Biblioteca · Lança da Noite","Livro na estante nordeste (X −772, Y −741). Botão na coluna (X −784, Y −747). Coloque o livro no pedestal para acessar a lança.");
+ add("s2-1",-69.7745,71.9405,"Transportador Umbral","Use uma gema no pedestal, reúna o grupo na plataforma e reserve três para a porta inferior.");
+ add("a3-1",68.4462,-38.282,"Danzo · correio","X 13, Y 10. Pergunte pelas entregas. Traga o maço de cartas do telhado para receber a recompensa.");
+ add("a3-1",76.5355,-52.7425,"Nestor · celeiro das doações","Leve a carta de chantagem do porão de Arfur. Peça acesso e desarme a caixa de ursos em X 83, Y −108.");
+ add("a3-1",57.8772,-40.4187,"Irmã Yannis · acesso à chave florida","Alçapão da cozinha em X −62, Y 3. Na caverna saqueie Zomm e procure a arma em X 67, Y −1018.");
+ add("a3-2",68.925,-29.3928,"Travessia · ponto de rota","Depois do posto sul, ative o ponto em X 15, Y 74. Vá primeiro à hospedaria de Fraygo a oeste.");
+ add("a3-2",53.8783,-25.8202,"Fraygo · lista de vítimas","Use a chave de Zomm no armário vermelho do sótão. Leia e leve o pergaminho da mesa em X −21, Y 79.");
+ add("a3-2",77.2652,-24.7672,"Valeria · passe da fortaleza","Suba no estabelecimento de Sharess e apresente as provas em X 24, Y 92. Guarde o passe para a ponte levadiça.");
+ add("a3-2",77.5303,-23.9161,"Voss · encontro em Sharess","Fale com Voss após a conversa com Raphael. Se recusou o acordo, procure o martelo na Casa da Esperança.");
+ add("a3-3",-32.9545,-6.4246,"Sapataria dos Flymm","Converse com os pais de Gortash. O armazém do submarino fica em outro prédio.");
+ add("a3-3",-47.8419,-66.6097,"Cisterna · nível da água","Nos esgotos, acione a água e depois a temperatura. Se a comporta abrir, atravesse o túnel com Jaheira. Finalize Minsc com um ataque não letal corpo a corpo.");
+ add("a3-6",-33.6419,16.3921,"Helsik · loja na Cidade Baixa","Negocie o acesso. Leve a bolsa do ritual ao piso de cima e use o portal para chegar à Casa da Esperança.");
+ add("a3-8",-33.5809,57.2293,"Senha · cofre de Raphael","Desarme o mecanismo do retrato a oeste da cama. Use a chave de Haarlep e leia o bilhete.");
+ add("a3-8",-44.7054,50.1341,"Martelo Órfico · Arquivo","Volte ao pedestal central e use a senha do cofre. Se já aceitou o acordo, destrua o contrato.");
+ add("a3-9",-54.9184,61.048,"Anel da família Szarr","Piso inferior, canil em X −1289, Y 982. Negocie com Godey ou saqueie-o após a luta.");
+ add("a3-9",-55.5996,58.9176,"Dicionário de Kozakura","Quarto de hóspedes. Remova a maldição de Victoria e leia o livro do armário antes de voltar à porta selada.");
+ add("a3-10",-47.8464,-41.7149,"Redhammer · embarque","Desça pelo alçapão sob as caixas na Carga de Flymm. Fale com Redhammer junto ao submarino antes de atacar a fundição.");
+ add("a3-11",-66.2411,-14.8378,"Volo · docas","Apague o fogo no carrinho e solte as amarras antes que os barris explodam.");
+ add("a3-11",-67.4542,-12.1331,"Fundição · entrada","Ajude os gondianos e procure Toobin na sala dos fundos. Termine o Trono de Ferro antes de desativar a máquina.");
+ add("a3-14",-26.556,7.2183,"Cora · festa do vinho","Avise Cora em X 22, Y −38. Se Dolor fugir, siga para a loja de Figaro.");
+ add("a3-14",-55.1889,8.7335,"Figaro · bolsa de mãos","Anuncie sua presença nos fundos da loja. Saqueie Dolor e leia a página ensanguentada para aprender a senha.");
+ add("a3-14",-13.9719,17.4618,"Lápides de Candulhallow","Entre no escritório em X 74, Y 25. Retire o quadro, aperte o botão e diga Sicarius.");
+ add("a3-14",.386,55.2366,"Tribunal · Amuleto de Bhaal","Mostre as mãos aos guardas. Derrote Sarevok, saqueie o amuleto e liberte Valeria.");
+ add("a3-14",-37.0863,-61.044,"Ruínas da Cidade Baixa","Nos esgotos, procure a porta junto ao ponto de rota. Acerte um corpo suspenso em X −142, Y 934 para banhar o círculo de sangue.");
+ add("a3-14",-22.8715,-55.0715,"Templo de Bhaal · porta interna","Passe pela emboscada. Na porta em X 2, Y 1006, use o amuleto de Sarevok para chegar ao altar.");
  PARTSHOT["ato-3:4"]={f:"baldurs-gate",t:"Acesso ao final",p:{"a3-15":city(-25.658,-37.65,"Cais do Morphic Pool · acesso à sequência final")}};
 }
 
@@ -2716,7 +2825,7 @@ function partShot(a,pi,num){
    <select aria-label="Localizar um passo no mapa">
    <option value="">Ver rota</option>
    ${steps.map(st=>`<option value="${st.id}">${num[st.id]}. ${esc(s.p[st.id][3]||st.t)}</option>`).join("")}
-   ${extras.length?`<optgroup label="Pessoas, itens e locais">${extras.map(d=>`<option value="${d.id}">${esc(detailTitle(d))}</option>`).join("")}</optgroup>`:""}
+   ${extras.length?`<optgroup label="Pessoas, itens e locais">${extras.map(d=>`<option value="${d.id}">${esc(d.items.includes("genial")?"Blurg · pesquisa e comércio":detailTitle(d))}</option>`).join("")}</optgroup>`:""}
    </select>${btn("close","Voltar ao guia","Fechar")}</div>
   <div class="vport" tabindex="0" role="group" aria-label="Mapa interativo de ${title}. Use mais e menos para o zoom e as setas para mover.">
    <canvas aria-hidden="true"></canvas>
@@ -2990,6 +3099,17 @@ function drawWalks(svg,legs,x,y,z,w,h,isolated){
 const plain=s=>s.replace(/\*\*/g,"").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>((t==="i"?IT:SP)[k]||[k])[0]);
 // Os interiores compartilham o ponto de entrada. Indique o andar em texto.
 const mapGoals={
+ "a1-15":"Baú particular de Kagha · atrás das estantes em X −484, Y −7. Esconda-se e leia o bilhete rasgado.",
+ "a1-23":"Carta para Kagha · procure a fenda na árvore em X 86, Y 220 com Percepção CD 5. Leia a carta antes de voltar.",
+ "a1-34":"Pedestal do ídolo · aguarde o fim do ritual. Entregue o ídolo no esconderijo de Mol antes de os refugiados partirem.",
+ "a1-38":"Covil da matriarca · desça pelo poço. A Ametista Escura está no piso abaixo das teias.",
+ "a1-40":"Desembarque · procure Kith em X −662, Y 375 para obter a liga. Fale com Brithvar antes de libertar Nere.",
+ "a1-43":"Vitral · maça para Stockhold, machado para Vaseid, martelo para Seed e espada para Welkinglory. Retire o brasão da bolsa no nicho.",
+ "a2-13":"Yurgir · siga a fera deslocadora. Depois da conversa ou do combate, recolha a gema junto à cama.",
+ "s2-1":"Pendor das Sombras · só entre depois dos resgates. Antes, colete as quatro gemas e a lança na biblioteca.",
+ "a3-1":"Rivington · comece pelo correio e pelo templo. Procure a chave de Zomm antes de atravessar o posto sul.",
+ "a3-3":"Guilda · pergunte a Keene pelo Senhor da Pedra. Depois vá ao banco e procure Minsc na cisterna.",
+ "a3-14":"Altar de Orin · primeiro leve as mãos de Dolor ao tribunal e recolha o amuleto de Sarevok. Depois da luta, pegue a pedra e liberte o refém.",
  "s1-1":"Runa Preternatural · saqueie o corpo no fundo da sala lateral e volte ao console de Umbralma.",
  "a1-6":"Separe um aliado na porta. Localize o botão no pilar antes de abrir o sarcófago central.",
  "a1-22":"Entre no alçapão atrás do balcão. A alavanca fica atrás das caixas. O baú está depois do espelho.",
@@ -3004,6 +3124,54 @@ const mapGoals={
  "a3-11":"Salve Volo nas docas. Na fundição, procure Toobin na sala dos fundos e desça ao laboratório após o Trono de Ferro."
 };
 function mapGoal(step){return mapGoals[step.id]||plain(step.p[0])}
+// Os destinos agrupados têm a mesma interação, exceto o saque de Troz.
+const pickup={
+ everburn:"Use Comando → Soltar em Zhalk. Recolha a espada no chão antes de tocar no transponder.",
+ lostvoices:"Abra o baú pesado na sala do sarcófago de Funestus.",
+ safeguard:"Procure a bigorna na área dos refugiados e abra o comércio de Dammon.",
+ whisper:"Use o ícone de comércio durante a conversa. Confira o estoque antes de tornar o pátio hostil.",
+ spellsparkler:"Rompa a porta no andar de cima. Escolte Florrick e escolha o cajado no pátio.",
+ haste:"Baú coberto de musgo ao lado da carroça, perto do portal. Use a chave do goblin no telhado ou ferramentas de ladrão.",
+ bracers:"Passe pelo espelho do porão e abra o baú dourado do laboratório. Não precisa abrir a grade do livro.",
+ mistystep:"Contorne Polma pela escada de mão. Abra o baú dourado junto à cama em X 386, Y 8.",
+ luminous_armour:"Sala lateral do posto. Desarme e abra o baú opulento em X 176, Y −247.",
+ restoration:"Na área dos comerciantes da colônia, abra a troca com Derryth. As duas peças são vendidas separadamente.",
+ genial:"Fale com Blurg em X 111, Y −89 e abra a troca. A pesquisa do girino não é necessária para esta compra.",
+ speed:"Plataforma de Spaw, X 83, Y −97. Cure Thulla com antídoto ou Restauração Menor e pergunte pelos gnomos.",
+ stormy:"Fale com Blurg em X 111, Y −89. Volte da estufa com os dois ingredientes, beba a poção e abra o comércio de Omeluum.",
+ staffbless:"Equipe Luz Guia, use o botão extra do elevador e procure o cajado no porão secreto.",
+ hellrider:"Depois de desmascarar os Druidas das Sombras, conte a Zevlor que o ritual parou.",
+ ringprot:"Entregue o ídolo a Mol antes da partida dos refugiados. Aceite a missão antes de interromper o ritual.",
+ justice:"Saqueie Anders dentro do posto de pedágio. Saia antes de Karlach incendiar o prédio.",
+ underdog:"Use a chave de Ragzlin na grade atrás do trono e examine os recipientes do tesouro.",
+ crusher:"No pátio goblin, saqueie o corpo de Esmagador. Evite derrubá-lo da ponte.",
+ hair:"Deixe Ethel agir com pouca vida e sem Silêncio. Negocie o cabelo antes de matá-la.",
+ nightwalkers:"Abra o desabamento. Derrote Nere longe da lava e saqueie as botas no corpo.",
+ adam_scale:"Armaduras na câmara dos moldes, uma por minério. O elmo fica no corpo de Troz.",
+ holylance:"Suba pelas raízes no telhado e abra o baú pintado na plataforma lateral.",
+ unseen:"Abra a troca com Jeera no posto de comércio antes de enfrentar o Inquisidor.",
+ belligerent:"Abra o baú elegante junto à parede sul da sala do Inquisidor.",
+ blood:"Encaixe o Brasão do Mestre da Aurora no pedestal antes de puxar a maça.",
+ cloakprot:"Negocie junto à entrada da estalagem antes da conversa com Isobel.",
+ evasive:"Dentro da estalagem, abra o comércio com Mattis se ele sobreviveu.",
+ flawed_helm:"Estábulo em X −33, Y 164. Mostre a liga de Kith e repita o diálogo de forja para cada peça.",
+ coruscation:"Atravesse a parede rachada atrás da teia. Desarme o baú pesado em X 44, Y −734.",
+ luminous_gloves:"Procure entre os vasos das ruínas em X −52, Y 11 e abra o baú do oleiro.",
+ mental:"Na casa de Oliver em X 76, Y 40, destranque o baú com ferramentas de ladrão.",
+ sentinel:"Compre no salão do térreo das Torres do Luar antes do ataque à torre.",
+ thunderskin:"Sala lateral do térreo. Use o ícone de comércio mesmo se Araj pedir sangue.",
+ potent:"Após a fuga de barco, encontre Lakrissa e fale com Alfira no salão em X −56, Y 141.",
+ callous:"Cofre junto a Balthazar, X −821, Y −752. Desarme as armadilhas e abra os baús opulentos.",
+ ketheric:"Após derrotar o Apóstolo de Myrkul, saqueie Ketheric na plataforma antes de entrar no portal.",
+ displacement:"Na Travessia do Draco, entre na loja de machados e negocie com Entharl antes da coroação.",
+ birthright:"No térreo da loja, negocie com Rolan ou com a projeção antes de subir pelos portais.",
+ legacy:"Cidade Baixa, X 5, Y −7. Se Dammon sobreviveu, fale com ele na forja e abra a troca.",
+ greaterhealth:"Extremo oeste da Casa da Esperança. Desarme a placa do pedestal sul do Arquivo antes de retirar o amuleto.",
+ helldusk_gloves:"Mostre o convite na cortina do quarto ao norte. Derrote Haarlep e saqueie as luvas e a chave.",
+ helldusk_armour:"Na sala do portal de saída, derrote Raphael e saqueie o corpo antes de voltar à loja.",
+ silversword:"Leve o Martelo Órfico a Voss em X −70, Y 828 se não recebeu a espada em Sharess."
+};
+const mapTargets=new Map();
 function setupViewer(fig){
  const key=fig.dataset.key,entry=PARTSHOT[key],source=atlas[entry.f];
  const {width:iw,height:ih}=source;
@@ -3020,6 +3188,7 @@ function setupViewer(fig){
  const extra=entry.extras||[];
  const routeCount=points.length;
  for(const data of extra){
+  if(data.items.length&&!data.info)data.info=pickup[data.items[0]];
   const pin=document.createElement("button");
   pin.type="button";pin.className="poi "+data.type;
   pin.dataset.poi=data.id;pin.setAttribute("aria-expanded","false");
@@ -3041,8 +3210,13 @@ function setupViewer(fig){
  const log=fig.querySelector(".map-log");
  const list=log.querySelector(".destinations");
  const buttons=points.map((point,index)=>{
+  const id=point.data?.id||point.pin.dataset.id;
+  mapTargets.set(id,{point,open(trigger,quest){
+   if(mapDialog.open&&!isExpanded())mapDialog.querySelector('[data-view="close"]').click();
+   expand(trigger);focusStep(id,quest);
+  }});
   const d=point.data,step=byStep.get(d?.step||point.pin.dataset.id);
-  const title=d?d.label:point.pin.textContent+". "+step.t+(point.pin.classList.contains("aprox")?" · aproximado":"");
+  const title=d?detailTitle(d):point.pin.textContent+". "+step.t+(point.pin.classList.contains("aprox")?" · aproximado":"");
   const items=d?.items||[];
   const info=d?d.info||items.map(k=>IT[k][0]).join(" · "):mapGoal(step);
   return `<button type="button" data-dest="${index}">${items.length?`<img loading="lazy" alt="" src="itens/${items[0]}.png">`:""}<span><strong>${esc(title)}</strong><small>${esc(info)}</small></span></button>`;
@@ -3070,16 +3244,17 @@ function setupViewer(fig){
   clearTimeout(dismissTimer);
   if(!locked)dismissTimer=setTimeout(closeCard,250);
  }
- function showCard(point,hold=false){
+ function showCard(point,hold=false,quest){
   if(!point)return;
   if(locked&&!hold)return;
   clearTimeout(dismissTimer);
-  if(chosen===point&&!card.hidden){locked=hold||locked;return}
+  if(!quest&&chosen===point&&!card.hidden){locked=hold||locked;return}
   closeCard();tip.hidden=true;
   chosen=point;locked=hold;
   const {pin}=point;
   const main=byStep.get(pin.dataset.id);
-  const d=point.data||{step:main.id,label:main.t,info:mapGoal(main),items:(main.items||[]).map(row=>row[1])};
+  const intro=quest==="stormy"&&point.data?.items.includes("genial");
+  const d=intro?{...point.data,label:"Blurg · pesquisa de Omeluum",items:[],info:"Na colônia (X 111, Y −89), feche a troca e conte a Blurg sobre o girino. Aceite o exame de Omeluum e confira o pedido dos dois ingredientes no diário. As Botas de Tempestade Estrondosa são vendidas por Omeluum depois da entrega."}:point.data||{step:main.id,label:main.t,info:mapGoal(main),items:(main.items||[]).map(row=>row[1])};
   pin.setAttribute("aria-expanded","true");
   const step=byStep.get(d.step);
   card.innerHTML=`<button type="button" class="dismiss-poi" aria-label="Fechar detalhes">×</button>
@@ -3102,7 +3277,7 @@ function setupViewer(fig){
  card.addEventListener("click",e=>{
   const id=chosen?.data?.step||chosen?.pin.dataset.id;
   if(e.target.closest(".dismiss-poi"))closeCard();
-  if(id&&e.target.closest(".poi-go")){closeCard();collapse();openStep(id)}
+  if(id&&e.target.closest(".poi-go")){closeCard();collapse();if(questDialog.open)questDialog.close();openStep(id)}
  });
  for(const p of points.slice(routeCount)){
   p.pin.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")showCard(p)});
@@ -3283,7 +3458,7 @@ function setupViewer(fig){
   action.title=visible?"Ocultar pinos e trilha":"Mostrar pinos e trilha";
   action.setAttribute("aria-label",action.title);
  }
- function focusStep(id){
+ function focusStep(id,quest){
   resetWalk();
   const p=points.find(p=>(p.data?.id||p.pin.dataset.id)===id);
   if(!p)return fit();
@@ -3292,7 +3467,7 @@ function setupViewer(fig){
   points.forEach(q=>q.pin.classList.toggle("on",p===q));
   if(id==="a1-4")fit();
   else setCamera(p.x,p.y,1,"pin");
-  requestAnimationFrame(()=>{if(isExpanded()&&select.value===id)showCard(p,true)});
+  requestAnimationFrame(()=>{if(isExpanded()&&select.value===id)showCard(p,true,quest)});
  }
  select.addEventListener("change",()=>focusStep(select.value));
  let slot,opener,prior;
@@ -3578,22 +3753,57 @@ const itemRoutes={
  restoration:purchases,caustic:purchases,genial:purchases,
  speed:[["a1-30",0,2,3,4]],
  ringprot:[["a1-12"],["a1-14"],["a1-15"],["a1-23"],["a1-34"]],
- hellrider:[["a1-15"],["a1-23"],["a1-34",0]],
- blood:[["a1-43",0,1,2],["a1-45"],["a1-46"]],
+ hellrider:[["a1-15"],["a1-23"],["a1-34",0,1]],
+ blood:[["a1-43",0,1,2,3],["a1-44"],["a1-45"],["a1-46"]],
  flawed_helm:forgeRoute,flawed_gloves:forgeRoute,
  potent:[["a2-1",2],["a2-3"],["a2-8"],["a2-11"]],
  ketheric:[["a2-15"],["a2-16"]],
  legacy:[["a2-3"],["a3-5"]],persistence:[["a2-3"],["a3-5"]],
  helldusk_gloves:[["a3-6"],["a3-8",0]],
  helldusk_armour:[["a3-6"],["a3-8"],["a3-7"]],
- silversword:[["a3-2",2],["a3-6"],["a3-8"],["a3-7"],["a3-10",0,1]]
+ silversword:[["a3-2",5],["a3-6"],["a3-8"],["a3-7"],["a3-10",0,1]]
 };
 const questDialog=document.getElementById("quest");
 function questLine(line){
  const lead=line.match(/^\*\*(.*?)\*\*/);
  return lead?`<strong>${esc(plain(lead[1]))}</strong>${esc(plain(line.slice(lead[0].length)))}`:esc(plain(line));
 }
+function questMap(key,id,i){
+ // Para as botas, a entrega é na colônia e não no último local da busca.
+ const stage=key==="stormy"&&i===2?"a1-30":id;
+ const options=[...mapTargets.values()].map(t=>t.point.data).filter(d=>d?.step===stage);
+ const links=[];
+ const pin=d=>links.push([d.id,d.label]);
+ const main=()=>links.push([stage,"Ver etapa no mapa"]);
+ if(key==="stormy"){
+  // Blurg inicia o diálogo. Omeluum é o vendedor depois da investigação.
+  if(i===1){
+   main();
+   options.filter(d=>d.label.startsWith("Estufa")).forEach(pin);
+  }else options.filter(d=>d.items.includes(i===0?"genial":"stormy")).forEach(pin);
+ }else{
+  const target=options.find(d=>d.items.includes(key));
+  if(!target||["potent","ringprot","hellrider","helldusk_armour","nightwalkers"].includes(key))main();
+  if(!target||["staffbless","greaterhealth","adam_scale","adam_splint","nightwalkers","potent"].includes(key))
+   options.filter(d=>!d.items.length).forEach(pin);
+  if(target)pin(target);
+ }
+ return '<div class="locate-list">'+links.filter(([k])=>mapTargets.has(k)).map(([k,label])=>
+  `<button type="button" data-quest-map="${k}" aria-haspopup="dialog">${mapIcon("center")}${esc(label)}</button>`).join("")+'</div>';
+}
+questDialog.addEventListener("click",e=>{
+ const link=e.target.closest("[data-quest-map]");
+ if(!link)return;
+ // Se o mapa ainda não estava aberto, deixe o roteiro na posição de leitura.
+ if(mapDialog.open)questDialog.close();
+ mapTargets.get(link.dataset.questMap).open(questDialog.open?link:document.activeElement,questDialog.dataset.item);
+});
 function showQuest(key){
+ if(questDialog.open){
+  mapDialog.querySelector('[data-view="close"]')?.click();
+  if(questDialog.dataset.item===key)return;
+ }
+ questDialog.dataset.item=key;
  const step=allSteps.find(s=>s.items?.some(row=>row[1]===key));
  const route=itemRoutes[key]||[[step.id]];
  const headings=key==="stormy"?["Iniciar a investigação","Buscar os ingredientes","Voltar, beber a poção e comprar"]:null;
@@ -3601,9 +3811,9 @@ function showQuest(key){
  questDialog.querySelector(".quest-body").innerHTML=route.map(([id,...indices],i)=>{
   const s=byStep.get(id),lines=indices.length?indices.map(n=>s.p[n]):s.p;
   const ref=s.wiki?`<a href="https://bg3.wiki/wiki/${s.wiki}" target="_blank" rel="noopener noreferrer">BG3 Wiki ↗</a>`:"";
-  return `<section><h3>${esc(headings?.[i]||s.t)}</h3><ol>${lines.map(line=>`<li>${questLine(line)}</li>`).join("")}</ol>${ref}</section>`;
+  return `<section><h3>${esc(headings?.[i]||s.t)}</h3>${questMap(key,id,i)}<ol>${lines.map(line=>`<li>${questLine(line)}</li>`).join("")}</ol>${ref}</section>`;
  }).join("");
- questDialog.showModal();
+ if(!questDialog.open)questDialog.showModal();
  questDialog.scrollTop=0;
 }
 document.addEventListener("click",e=>{
@@ -3745,10 +3955,16 @@ const regions=[...document.querySelectorAll(".actsec")];
 let themePending=false;
 function followRegion(){
  themePending=false;
- const current=regions.filter(s=>s.offsetHeight&&s.getBoundingClientRect().top<innerHeight*.43).at(-1);
+ const current=regions.filter(s=>s.offsetHeight&&s.getBoundingClientRect().top<innerHeight*.62).at(-1);
  const active=current||document.getElementById("p-"+resume.dataset.id)?.closest(".actsec");
  const region=active?.id||"ato-1";
- if(document.body.dataset.region!==region)document.body.dataset.region=region;
+ if(document.body.dataset.region!==region){
+  document.body.dataset.region=region;
+  if(current&&!query.value&&side.offsetWidth&&!side.matches(":hover,:focus-within")&&!document.body.classList.contains("navopen")){
+   const heading=side.querySelector('a[href="#'+region+'"]');
+   side.scrollTop=Math.max(0,heading.offsetTop-side.clientHeight*.36);
+  }
+ }
 }
 function scheduleRegion(){
  if(!themePending){themePending=true;requestAnimationFrame(followRegion)}

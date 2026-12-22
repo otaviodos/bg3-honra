@@ -45,3 +45,10 @@ O ato visível define a paleta de toda a página via `body[data-region]`, inclui
 O dado representa as marcações de toda a campanha. Cada um dos 20 triângulos corresponde a 5% e a face em curso mostra a fração já concluída. A porcentagem tem fundo escuro independente da cor do preenchimento.
 
 Até 850 px, a barra inferior agrupa Buscar, Mapa, Grupo e Equipamento. Reserve espaço para a área segura do aparelho. No desktop, mantenha o índice ao lado do conteúdo e o acesso flutuante ao equipamento. Em todos os tamanhos, o índice expansível dos mapas permite localizar os destinos sem exigir precisão no toque.
+
+## Passagem entre regiões
+
+- Posicione o degradê na divisa da seção. No trajeto dos Ermos até as Terras Malsombradas, passe por verde, azul e violeta. Na chegada à cidade, use violeta, ameixa e cobre. As extremidades transparentes evitam cortes quando a página rola para trás.
+- A faixa ocupa 210 svh, centralizada no início do ato, com extensão lateral via `border-image` para não alargar o documento. O título preserva a paisagem do próprio ato durante toda a rolagem.
+- Ao cruzar 62% da altura de leitura, altere as cores das superfícies em até 680 ms e faça a sobreposição das paisagens em 720 ms. Com movimento reduzido, mantenha o degradê estático e dispense as animações.
+- Os atalhos de Como conseguir usam o mesmo marcador da lista de destinos. Ao fechar um mapa aberto pelo roteiro, preserve a posição de leitura. O texto da ficha identifica a interação, o andar e o que recolher.

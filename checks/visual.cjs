@@ -21,7 +21,7 @@ require('fs').mkdirSync('checks/output',{recursive:true});
   await page.goto(pathToFileURL('index.html').href);
   const click=async selector=>mobile?page.locator(selector).first().tap():page.locator(selector).first().click();
   console.log(width,await page.evaluate(()=>[Math.round(performance.now()),document.querySelectorAll('.step-how li').length,document.querySelectorAll('.tt.extra').length]));
-  assert.equal(await page.locator('.step-how li').count(),289);
+  assert.equal(await page.locator('.step-how li').count(),329);
   await shot('guia');
   if(mobile){
    await click('#nav-search');
@@ -87,6 +87,17 @@ require('fs').mkdirSync('checks/output',{recursive:true});
   await shot('omeluum');
   await page.locator('#quest').evaluate(el=>el.scrollTop=el.scrollHeight);
   await shot('compra');
+  if(width===390||width===1366){
+   for(const label of ['Blurg','Estufa','Omeluum']){
+    await page.locator('#quest [data-quest-map]').filter({hasText:label}).click();
+    await map.locator('.poi-card:not([hidden])').waitFor();
+    assert.ok((await map.innerText('.poi-card')).includes(label));
+    if(label==='Blurg')assert.doesNotMatch(await map.innerText('.poi-card'),/Passo Genial/);
+    await shot('mapa-'+label);
+    await click('#map-dialog [data-view=close]');
+    assert.ok(await page.isVisible('#quest[open]'));
+   }
+  }
   await click('#quest button');
   assert.equal(await page.isChecked('#c-i1-14'),false);
   if(width===390){
@@ -95,6 +106,9 @@ require('fs').mkdirSync('checks/output',{recursive:true});
      button.click();
      const dialog=document.getElementById('quest');
      if(!dialog.open||!dialog.querySelector('li')||/undefined|\{[is]:/.test(dialog.textContent))throw Error(button.dataset.quest);
+     const targets=[...dialog.querySelectorAll('[data-quest-map]')].map(b=>b.dataset.questMap);
+     const itemPin=button.closest('.item-tools').querySelector('[data-place]').dataset.place;
+     if(!targets.includes(itemPin)||targets.some(id=>!document.querySelector('.vw option[value="'+id+'"]')))throw Error(button.dataset.quest+' sem destino');
      dialog.close();
     }
    });

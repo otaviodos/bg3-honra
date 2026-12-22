@@ -29,6 +29,16 @@ for(const step of steps){
   assert(step.p.length>=2,step.id);
   for(const [,type,key] of step.p.join(' ').matchAll(/\{([is]):([\w-]+)\}/g))assert((type==='i'?IT:SP)[key],key);
 }
+const pins=Object.values(PARTSHOT).flatMap(map=>map.extras||[]);
+assert.equal(new Set(pins.map(pin=>pin.id)).size,pins.length);
+for(const pin of pins){
+  assert(ids.has(pin.step),pin.label);
+  assert([pin.u,pin.v].every(v=>Number.isFinite(v)&&v>=0&&v<=100),pin.label);
+  for(const item of pin.items)assert(IT[item],item);
+}
+for(const step of steps)for(const [,item] of step.items||[])
+  assert(pins.some(pin=>pin.step===step.id&&pin.items.includes(item)),item+' sem destino no passo '+step.id);
+console.log(steps.reduce((n,step)=>n+step.p.length,0),'instruções e',pins.length+Object.values(PARTSHOT).reduce((n,map)=>n+Object.keys(map.p).length,0),'marcadores.');
 let count=0;
 for(const [key,legs] of Object.entries(WALKS)){
   const {width,height}=atlas[PARTSHOT[key].f];
