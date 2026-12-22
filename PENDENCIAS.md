@@ -2,7 +2,7 @@
 
 O inventário compara os termos de checks/fontes.txt com o texto do guia. Cada linha abaixo representa uma associação visual ausente na versão 4bf2454. Variações de nome contam uma vez. O total exclui os dez PNGs protegidos.
 
-Os 82 passos, as 254 instruções, as fichas, as regras, o equipamento e as dicas foram considerados na seleção. Nomes de lugares, objetos sem tipo definido e verbos de uso geral ficaram em texto. Os símbolos de espaços vazios e as letras de contingência têm função própria. As manobras, invocações e metamagias já possuíam arquivos em magias/.
+Os 82 passos, as 254 instruções originais, as fichas, as regras, o equipamento e as dicas foram considerados na seleção. Nomes de lugares, objetos sem tipo definido e verbos de uso geral ficaram em texto. Os símbolos de espaços vazios e as letras de contingência têm função própria. As manobras, invocações e metamagias já possuíam arquivos em magias/.
 
 | Categoria | Sem associação inicial | Adicionadas | Pendentes |
 |---|---:|---:|---:|

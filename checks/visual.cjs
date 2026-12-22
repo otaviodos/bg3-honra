@@ -21,8 +21,30 @@ require('fs').mkdirSync('checks/output',{recursive:true});
   await page.goto(pathToFileURL('index.html').href);
   const click=async selector=>mobile?page.locator(selector).first().tap():page.locator(selector).first().click();
   console.log(width,await page.evaluate(()=>[Math.round(performance.now()),document.querySelectorAll('.step-how li').length,document.querySelectorAll('.tt.extra').length]));
-  assert.equal(await page.locator('.step-how li').count(),254);
+  assert.equal(await page.locator('.step-how li').count(),283);
   await shot('guia');
+  assert.equal(await page.locator('.loot [data-quest]').count(),55);
+  await page.evaluate(()=>openStep('a1-30'));
+  await click('.loot [data-quest="stormy"]');
+  await page.waitForSelector('#quest[open]');
+  const instructions=await page.innerText('#quest');
+  assert.match(instructions,/Blurg[\s\S]*Esporos de Timmask[\s\S]*Beba a poção[\s\S]*Compre as Botas de Tempestade Estrondosa/);
+  await shot('omeluum');
+  await page.locator('#quest').evaluate(el=>el.scrollTop=el.scrollHeight);
+  await shot('compra');
+  await click('#quest button');
+  assert.equal(await page.isChecked('#c-i1-14'),false);
+  if(width===390){
+   await page.evaluate(()=>{
+    for(const button of document.querySelectorAll('.loot [data-quest]')){
+     button.click();
+     const dialog=document.getElementById('quest');
+     if(!dialog.open||!dialog.querySelector('li')||/undefined|\{[is]:/.test(dialog.textContent))throw Error(button.dataset.quest);
+     dialog.close();
+    }
+   });
+  }
+  await page.reload();
   if(width===1366){
    const keys=Object.keys(require('../atlas/fontes.json'));
    const failed=await page.evaluate(async keys=>(await Promise.all(keys.map(async key=>{
@@ -58,11 +80,16 @@ require('fs').mkdirSync('checks/output',{recursive:true});
   await page.evaluate(()=>document.querySelector('#build-dialog').close());
   await page.evaluate(()=>openStep('a1-2'));
   const sword='#p-a1-2 .loot [data-tip="everburn"]';
+  await page.locator(sword).evaluate(b=>b.scrollIntoView({block:"center"}));
+  await page.waitForTimeout(150);
   await click(sword);
   await page.waitForSelector('#tip:not([hidden])');
   assert.match(await page.innerText('#tip'),/Everburn Blade/);
   await shot('arma');
-  await click('#tip .close');
+  await click('#tip [data-quest]');
+  await page.waitForSelector('#quest[open]');
+  assert.match(await page.innerText('#quest'),/Zhalk/);
+  await click('#quest button');
   await click('#eqfab');await shot('equipamento');
   assert.deepEqual(errors,[]);
   await page.close();
