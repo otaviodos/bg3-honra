@@ -70,14 +70,8 @@ a{color:var(--gold)}
   <div class="wrap">
     <div class="die">
       <svg aria-hidden="true" viewBox="0 0 200 220">
-        <defs><clipPath id="d20"><polygon points="100,6 190,58 190,162 100,214 10,162 10,58"/></clipPath></defs>
-        <polygon points="100,6 190,58 190,162 100,214 10,162 10,58" fill="#120a07"/>
-        <rect id="fill" x="0" y="220" width="200" height="220" fill="#d9a94e" clip-path="url(#d20)"/>
-        <g fill="none" stroke="#ecdfc8" stroke-opacity=".55" stroke-width="1.5">
-          <polygon points="100,6 190,58 190,162 100,214 10,162 10,58"/>
-          <polygon points="100,52 154,146 46,146"/>
-          <path d="M100,6 100,52 M190,58 154,146 M10,58 46,146 M100,214 100,190 M100,52 190,58 M100,52 10,58 M154,146 190,162 M46,146 10,162 M154,146 100,190 46,146 M100,190 190,162 M100,190 10,162"/>
-        </g>
+        <g id="facets"></g>
+        <polygon points="100,6 190,58 190,162 100,214 10,162 10,58" stroke="var(--metal)" stroke-width="4" fill="none"/>
       </svg>
       <div class="num"><b id="pct">0%</b></div>
     </div>
@@ -839,7 +833,87 @@ body.hide .st:has(>input:checked) .stt:after{content:" · item pendente";color:v
 </dialog>
 <dialog id="map-dialog" aria-label="Mapa ampliado"></dialog>
 <dialog id="eqd" aria-labelledby="eqt"><div class="eqh"><h3 id="eqt"></h3><button type="button" class="btn" id="eqx">Fechar</button></div><div class="eqb" id="eqb"></div></dialog>
-<button type="button" class="eqbtn" id="eqfab">Equipamento</button>
+<style>
+body,[data-region="ato-1"],#ato-1{--accent:#96e1ba;--land:#193c30;--metal:#eac185;--sky:#234835}
+[data-region="ato-2"],#ato-2{--accent:#cfbcff;--land:#302945;--metal:#dcd5ff;--sky:#433565}
+[data-region="ato-3"],#ato-3{--accent:#ffad95;--land:#46282a;--metal:#ffc68c;--sky:#6b3530}
+.hero{background:radial-gradient(ellipse at 14% 0,var(--sky),transparent 70%),#12151a;border-color:var(--metal)}
+.hero .die{width:100%;filter:drop-shadow(0 3px 9px #0009)}
+.hero .die .num b{font:700 18px Georgia;background:#101418f5;color:#fff6dc;border:1px solid var(--metal);border-radius:50%;display:grid;place-items:center;width:56px;height:56px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+#facets polygon{stroke:#121417;stroke-width:2;stroke-linejoin:round}
+#facets polygon:nth-child(3n){filter:brightness(.81)}
+#facets polygon:nth-child(3n+1){filter:brightness(1.13)}
+#cnt,.eyebrow,.hero h1{color:var(--metal)}
+.actsec>header{position:relative;isolation:isolate;background:linear-gradient(105deg,var(--sky),#181b20);padding:16px 18px;border-block:1px solid var(--metal);overflow:hidden}
+.actsec>header h2{color:var(--metal);display:flex;align-items:center;gap:12px;font-size:30px}
+.actsec>header h2 small{display:block;color:var(--accent);font:600 12px/1.6 system-ui;letter-spacing:1.4px;text-transform:uppercase;margin-top:4px}
+.crest{width:46px;height:52px;color:var(--metal);flex:none}
+.actsec .tally{color:var(--ink)}
+.actsec .part>h3{border-color:var(--sky);color:var(--metal)}
+.actsec .st.upcoming{border-left-color:var(--accent);background:linear-gradient(115deg,var(--land),#181c20)}
+.st .sn{color:#ffdea4;background:#32291f;box-shadow:inset 0 0 0 1px #856943;font-size:14px;width:29px;height:29px}
+.st.upcoming .sn{background:var(--accent);color:#101519;box-shadow:none;font-weight:800}
+.tools{border-bottom:1px solid var(--accent);background:linear-gradient(95deg,#14171b 25%,var(--land))}
+.tools #resume{background:var(--accent);color:#101519;border-color:transparent}
+#side .on{background:var(--land);color:var(--accent)}
+#side .finder{border-bottom-color:var(--accent)}
+.actsec .st .step-how li::marker,.actsec .step-how b{color:var(--accent)}
+.actsec .st .sb .step-how p{line-height:1.62}
+.st .step-how li+li{margin-top:13px}
+.actsec .st details>summary{gap:9px}
+body.hide .st.review .stt:after{content:" · em consulta"}
+body.hide .st.review .it:has(input:checked){display:flex}
+.map-log{background:#161a1f;border-top:1px solid var(--line);flex:none}
+.map-log summary{cursor:pointer;color:var(--accent);padding:12px;font-size:15px;font-weight:600}
+.map-log summary small{color:var(--dim);font-weight:400;margin-left:6px}
+.destinations{overflow:auto;max-height:min(34dvh,290px);overscroll-behavior:contain;padding:0 12px 10px}
+.vw .destinations button{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:10px 4px;white-space:normal;border-top:1px solid var(--line);font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.destinations small,.destinations strong{display:block}
+.destinations small{color:var(--dim);font-size:14px}
+.destinations strong{color:var(--metal)}
+.destinations img{width:36px;height:36px;object-fit:contain}
+.destinations button:after{content:"›";margin-left:auto;color:var(--accent);font-size:24px}
+.vw .poi-card [data-quest]{color:var(--accent);border:1px solid #706650;margin-block:6px;padding:7px}
+.poi-card .objective{color:var(--metal);line-height:1.45}
+#dock{display:contents}
+#dock button:not(#eqfab){display:none}
+@media(min-width:1001px){
+ .hero .wrap{grid-template-columns:112px 1fr minmax(320px,36%)}
+ .hero .die .num b{font-size:21px;width:64px;height:64px}
+ .vw:has(.map-log[open]){position:relative;top:auto}
+ .step-how{max-width:74ch}
+}
+@media(max-width:850px){
+ html{scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .hero .wrap{grid-template-columns:80px 1fr;gap:10px;padding:14px}
+ .hero .die .num b{font-size:16px;width:48px;height:48px}
+ .tools .wrap{grid-template-columns:auto 1fr auto;padding-block:5px}
+ .tools #idx{display:none}
+ .tools .tg{max-width:none;justify-self:center;gap:6px;font-size:13px}
+ .tools .level-control,#resume{font-size:13px} .tools #resume{max-width:none;white-space:nowrap;font-size:12px}
+ .tools .who button{min-height:37px}
+ .tools .who button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#13191b}
+ #dock{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);z-index:22;padding:3px 3px max(4px,env(safe-area-inset-bottom));background:linear-gradient(var(--land),#111419 80%);border-top:1px solid var(--accent);box-shadow:0 -4px 15px #0005}
+ #dock button:not(#eqfab),#dock #eqfab{position:static;display:grid;justify-items:center;align-content:center;gap:3px;padding:3px 0;min-height:54px;height:auto;width:auto;background:none;box-shadow:none;border:none;color:var(--ink);font:600 12px system-ui}
+ #dock button:active{opacity:.7}
+ #dock svg{width:23px;height:23px;color:var(--accent)}
+ #dock #eqfab:before{content:none}
+ .actsec>header{padding:12px}
+ .actsec>header h2{font-size:25px}
+ .actsec .part>h3{font-size:21px}
+ .actsec .st details>summary{gap:6px}
+ .st .sb .item-tools button,.st .sb .locate-list button{min-height:40px}
+ .step-how .tt{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+}
+@media(max-width:355px){.tools #resume{font-size:11px}#dock button:not(#eqfab),#dock #eqfab{font-size:11px}.tools .tg{font-size:12px}.hero .wrap{padding:10px}}
+@media(max-height:550px){#map-dialog .destinations{max-height:23dvh}}
+</style>
+<style>@media(min-width:851px){#eqfab svg{display:none}}</style><nav id="dock" aria-label="Atalhos da campanha"><button type="button" id="nav-search"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M16 16l5 5M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0"/></svg>Buscar</button>
+<button type="button" id="nav-map"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Mapa</button>
+<button type="button" id="nav-team"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21a7 7 0 0 1 14 0M13 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0M16 4a4 4 0 0 1 0 8m1 3q5 1 5 6"/></svg>Grupo</button>
+<button type="button" id="eqfab" class="eqbtn"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6ZM12 6v11M7 9h10"/></svg>Equipamento</button>
+</nav>
 <dialog id="dlg">
   <p>Apagar todas as marcações e o nível salvo? Essa ação não pode ser desfeita.</p>
   <div class="row"><button class="btn" id="no" type="button">Cancelar</button><button class="btn danger" id="yes" type="button">Zerar tudo</button></div>
@@ -1386,12 +1460,13 @@ const ACTS=[
 {id:"ato-1",t:"Ato 1",goal:"Nível 5 antes dos líderes goblins e nível 6 antes da Tia Ethel, da Phase Spider e da Crèche. A Forja Adamantina só faz 2 peças.",
  parts:[
  {t:"Nautiloide",steps:[
-  {id:"s1-1",t:"Libertar Umbralma (Shadowheart) da cápsula",lv:"1",map:"n",find:"Shadowheart",p:["**Ache a runa.** Na sala da cápsula, atravesse a porta lateral. Vá até o cadáver no fundo da sala seguinte e pegue a Runa Preternatural.",
-   "**Abra a cápsula.** Volte ao console ao lado de Umbralma. Insira a runa, ponha a mão no painel e escolha a opção de sabedoria ilitide para abrir. Converse com ela para que entre no grupo."]},
+  {id:"s1-1",t:"Libertar Umbralma (Shadowheart) da cápsula",lv:"1",map:"n",find:"Shadowheart",p:["**Ache a runa.** Fique de frente para a cápsula onde Umbralma pede ajuda. Antes de seguir para o leme, procure a saída lateral que leva à sala com outra cápsula. Passe por ela até o fundo. Selecione o corpo no chão, abra o saque e transfira a Runa Preternatural para o inventário.",
+   "**Abra a cápsula.** Volte com quem carrega a runa. Interaja com o painel ao lado de Umbralma, selecione o encaixe da runa, ponha a mão no painel e escolha a opção de sabedoria ilitide para abrir. Converse com ela para que entre no grupo."]},
   {id:"a1-1",t:"Barrar os reforços com os 3 baús",lv:"1",map:"n",p:["**Antes da porta do leme**, arraste os baús do corredor para o trecho mais estreito. Se estiverem fora de alcance, aproxime Lae'zel e mova um de cada vez.",
    "**Passe com o grupo.** Deixe os baús atrás de vocês. Eles podem atrasar os cambions, mas não conte com um bloqueio garantido."]},
   {id:"a1-2",t:"Comando no Zhalk e a Espada do Fogo Eterno",lv:"1",map:"n",find:"Commander Zhalk",p:["**Ainda fora de combate**, selecione Umbralma e abra o grimório com K. Se {s:comando} não estiver preparado, desmarque uma magia e marque Comando.",
-   "**No leme**, mire no Comandante Zhalk e escolha Comando → Soltar. Se ele falhar, aproxime um aliado e recolha a {i:everburn} no chão. Transfira para Lae'zel pelo inventário.",
+   "**No leme**, espere o turno de Umbralma. Selecione Comando na barra de ações, escolha Soltar e mire em Zhalk, o cambion que luta com o ilitide. Se o alvo estiver fora de alcance, aproxime-se antes de confirmar.",
+   "**Quando a arma cair**, selecione um aliado próximo. Segure Alt no PC e clique no nome da {i:everburn} no chão. Abra o inventário, clique com o botão direito na espada e envie para Lae'zel. Equipe depois de escapar para economizar uma ação.",
    "**Se ele resistir**, tente mais uma vez apenas se tiver tempo. A espada é opcional. Mande alguém para o console desde a primeira rodada."],items:[["i1-1","everburn","lz","Equipe na Lae'zel."]]},
   {id:"a1-3",t:"Acionar o transponder e sair do Nautiloide",lv:"1",map:"n",p:["**Atravesse o leme** pela lateral, usando Disparada para chegar à extremidade oposta à entrada. Evite parar para lutar com Zhalk.",
    "**Interaja com o transponder** usando quem chegar primeiro. Confirme a conexão para encerrar o prólogo e confira a subida de nível na praia."]}]},
@@ -1442,7 +1517,8 @@ const ACTS=[
    "**Escolte Florrick até o pátio** e fale com ela. Escolha o cajado Magifaísca entre as três armas.",
    "**Para salvar Benryn**, entre no quarto em chamas pelo prédio vizinho, retire a viga que o prende e abra uma rota de saída. Use {s:criar_agua} nas chamas e acompanhe-o para fora."],items:[["i1-5","spellsparkler","vc","Equipe na mão principal, com escudo na outra."]]}]},
  {t:"Blighted Village e pântanos",steps:[
-  {id:"a1-18",t:"Entrar na vila pelo norte",lv:"3",map:"w",find:"Blighted Village",p:["**Contorne a vila** pela parte de fora das muralhas até o acesso norte, perto do moinho. Entre escondido com um personagem e confira as linhas de visão antes de reunir o grupo.",
+  {id:"a1-18",t:"Entrar na vila pelo norte",lv:"3",map:"w",find:"Blighted Village",p:["**Contorne a vila** por fora da muralha até avistar as pás do moinho ao norte. Pare o grupo antes da entrada. No PC, pressione G para separar os retratos e selecione quem tem mais Furtividade.",
+   "**Confira quem pode ver você.** Segure Shift no PC para ver em vermelho os campos de visão. Fora deles, pressione C para se esconder e avance com um personagem. Só reagrupe com G quando tiver uma passagem segura ou a permissão dos goblins.",
    "**Se um goblin parar você**, escolha a autoridade do girino ou tente convencê-lo a liberar a passagem. Ative o ponto de rota junto às casas para poder voltar."]},
   {id:"a1-19",t:"Salvar o Barcus no moinho",lv:"3",map:"w",find:"Barcus",p:["**Liberte a área do moinho.** Intimide Fezzerk para que ele e o grupo saiam. Se começar a luta, concentre os ataques nele e aceite a rendição.",
    "**Entre por trás do moinho.** Há duas alavancas. Leia os rótulos e escolha a que aciona o freio. Soltar o freio arremessa Barcus. Espere as pás pararem, volte à frente e clique no gnomo para desamarrá-lo."]},
@@ -1488,11 +1564,13 @@ const ACTS=[
    "**Aceite a investigação.** Deixe Omeluum examinar o girino e concorde em testar a poção. Confira no diário o pedido de Língua-da-Loucura e Esporos de Timmask. Não extraia esses ingredientes na alquimia.",
    "**Para comprar as botas**, siga para a Torre Arcana no próximo passo. Deixe a caixa das Botas de Tempestade Estrondosa desmarcada até voltar. Se já tem os dois ingredientes, pule a torre e siga direto para a entrega descrita no fim do próximo passo.",
    "**Para usar Glut**, fale com ele na colônia e aceite levá-lo contra os duergar. Selecione o retrato dele, escolha a habilidade de esporos e mire num minotauro morto. Você pode usar os esporos antes de decidir sobre o golpe contra Spaw."],items:[["i1-10","restoration","sh",""],["i1-11","caustic","lz",""],["i1-12","genial","lz",""],["i1-13","speed","ka",""],["i1-14","stormy","vc","Compre na volta da Torre Arcana, após o exame. Suas magias de controle impõem condições e também fazem o alvo Reverberar."]]},
-  {id:"a1-31",t:"Torre Arcana e retorno a Omeluum",alias:"Arcane Tower, ingredientes e Botas de Tempestade Estrondosa",wiki:"Arcane_Tower",lv:"4–5",map:"u",find:"Arcane Tower",p:["**Chegue à Torre Arcana.** Siga para o sudoeste da Umbreterna. Separe um aliado ágil, ative o modo por turnos e avance entre as rochas fora da linha de tiro. Se precisar neutralizar uma torreta, use dano elétrico.",
+  {id:"a1-31",t:"Torre Arcana e retorno a Omeluum",alias:"Arcane Tower, ingredientes e Botas de Tempestade Estrondosa",wiki:"Arcane_Tower",lv:"4–5",map:"u",find:"Arcane Tower",p:["**Chegue à Torre Arcana.** Abra o mapa da Umbreterna e procure a torre no sudoeste. Siga pela trilha de cogumelos vermelhos que soltam faíscas. Pare ao ver o portal de pedra e duas torretas no jardim. Evite encostar nos cogumelos explosivos.",
+   "**Passe uma pessoa de cada vez.** Deixe os outros atrás de uma rocha. No PC, pressione G para separar o grupo, selecione um aliado e use Shift + Espaço para entrar no modo por turnos. Termine cada movimento atrás de uma rocha que bloqueie os disparos. Use Disparada se faltar deslocamento. Se precisar neutralizar uma torreta, use dano elétrico.",
    "**Desça pelo exterior.** Atrás da torreta, procure a abertura no parapeito (X 3, Y −296). Se já entrou na torre, use a varanda sul da entrada. Lance {s:queda_suave} antes de saltar de cogumelo em cogumelo até o jardim.",
-   "**Abra o térreo.** Arrombe a porta com ferramentas de ladrão (Prestidigitação CD 15). Outra opção é detectar o buraco em X −50, Y −304 (Percepção CD 5), passar {s:mao_magica} por ele e acionar a alavanca interna. Faça isso antes de pegar a flor, cuja aura impede conjurações.",
-   "**Ligue o gerador.** Recolha uma flor de sussur no jardim junto à porta. Interaja com o gerador, arraste a flor para o espaço vazio e confirme a combinação. Verifique se os braseiros acenderam e as torretas pararam. Reagrupe os aliados.",
-   "**Estufa, uma subida acima do gerador.** Use o elevador uma vez. Segure Alt no PC e examine as prateleiras e os cogumelos junto às paredes. Recolha uma Língua-da-Loucura e Esporos de Timmask. Abra o inventário e confirme os dois nomes antes de sair.",
+   "**Abra o térreo.** Leve ferramentas de ladrão no inventário. Selecione o aliado com maior Prestidigitação, abra o menu de contexto da porta do jardim e escolha arrombar (CD 15). Na tela do dado, aplique {s:orientacao} se o conjurador estiver perto. Outra opção é detectar o buraco em X −50, Y −304 (Percepção CD 5), passar {s:mao_magica} por ele e acionar a alavanca interna. Faça isso antes de pegar a flor, cuja aura impede conjurações.",
+   "**Ligue o gerador.** Recolha uma flor de sussur no jardim junto à porta. Interaja com o gerador, arraste a flor para o espaço vazio e confirme a combinação. Verifique se os braseiros acenderam e as torretas pararam. Traga os aliados pela entrada agora segura. Quem estiver no andar da entrada pode usar o elevador para descer um andar até a estufa.",
+   "**Estufa, uma subida acima do gerador.** Com o aliado que ligou a energia, suba as escadas até a plataforma circular. Use o controle de subir uma vez. Reúna o grupo nesse andar. Segure Alt no PC e examine as prateleiras e os cogumelos junto às paredes. Recolha uma Língua-da-Loucura e Esporos de Timmask. Espere o registro de coleta de cada um.",
+   "**Confira a coleta antes de sair.** No PC, abra o inventário do grupo com Tab e procure os dois nomes. Se estiverem com aliados diferentes, use o menu de contexto para enviá-los a quem vai beber a poção. Evite extrair ingredientes na alquimia até fazer a entrega.",
    "**Se faltar algum ingrediente**, há outra reserva no porão descrito abaixo. Também é possível comprar a Língua-da-Loucura de Derryth. Para os esporos, aproxime um aliado sozinho de um Timmask no modo por turnos e recolha os esporos liberados antes de sumirem.",
    "**Só quer as botas?** Com os dois ingredientes, volte à Gruta do Lago Ebâneo e siga para a entrega. Bernard e o porão são opcionais para a poção. Para conseguir o cajado, continue pela torre.",
    "**Prepare o encontro com Bernard.** Leia o livro gasto na estufa para aprender o verso da confiança. Suba passando pelo andar da entrada até o quarto. Na escrivaninha sudeste (X −25, Y −297), leia O Caminho das Trevas. Só então suba ao telhado.",
@@ -1592,8 +1670,9 @@ const ACTS=[
  {t:"Ruined Battlefield",steps:[
   {id:"a2-4",t:"Luvas Luminosas no baú do oleiro",wiki:"Luminous_Gloves",lv:"7",map:"s",find:"Ruined Battlefield",p:["**Saia pela ponte da estalagem** com a bênção de Isobel ou outra proteção ativa. Marque o ponto do oleiro no mapa e vá até as ruínas em X −52, Y 11.",
    "**Procure entre os vasos** o baú do oleiro. Use Alt para realçar objetos próximos, verifique a fechadura e recolha as Luvas Luminosas. Equipe em Umbralma para aplicar Orbe Radiante com dano radiante."],items:[["i2-5","luminous_gloves","sh",""]]},
-  {id:"a2-5",t:"Emboscada do Kar'niss e a fada",wiki:"Seek_Protection_from_the_Shadow_Curse",lv:"7–8",map:"s",p:["**Combine a emboscada** com os Harpistas na ponte da estalagem e encontre-os nas ruínas indicadas. Posicione os atacantes no andar superior e confirme que está pronto.",
-   "**Ataque a escolta de Kar'niss.** Quando ele estiver sob Santuário, elimine os outros. Pegue a Lanterna da Lua no corpo dele. Se os Harpistas já a recolheram, volte a Isobel.",
+  {id:"a2-5",t:"Emboscada do Kar'niss e a fada",wiki:"Seek_Protection_from_the_Shadow_Curse",lv:"7–8",map:"s",p:["**Combine a emboscada** com os Harpistas na ponte da estalagem e encontre-os nas ruínas indicadas. Procure os Harpistas escondidos na casa em ruínas à beira da estrada. Antes de dar o sinal, separe os personagens, leve os atacantes à distância ao piso superior e mantenha os combatentes perto da saída para a estrada.",
+   "**Inicie a emboscada.** Fale de novo com os Harpistas e confirme que está pronto. Quando a caravana chegar, permaneça escondido até identificar o guia com corpo de aranha e a lanterna. Escolha atacar ao lado dos Harpistas.",
+   "**Ataque a escolta de Kar'niss.** Examine os efeitos sob o retrato dele. Enquanto Santuário impedir ataques diretos, elimine os outros. Assim que ele atacar e perder a proteção, concentre o dano nele. Pegue a Lanterna da Lua no corpo dele. Se os Harpistas já a recolheram, volte a Isobel.",
    "**Abra a lanterna.** No inventário, equipe-a e use a ação de inspecionar a lanterna. Liberte Dolly Dolly Dolly e peça proteção. Confira a Bênção da Pixie nos retratos antes de entrar nas sombras profundas. Se o efeito sumir após viajar, use o sino recebido."]},
   {id:"a2-6",t:"Anel de Inibição Mental",wiki:"Ring_of_Mental_Inhibition",lv:"7",map:"s",find:"House in Deep Shadows",p:["**Parta do ponto de rota do campo de batalha** e siga para leste, até a Casa em Sombras Profundas (X 76, Y 40). Mantenha a proteção contra a maldição ativa.",
    "**Dentro da casa**, procure o baú trancado, separe quem tem Prestidigitação e aplique {s:orientacao} antes de abrir. Entregue o Anel de Inibição Mental a Umbralma."],items:[["i2-6","mental","sh",""]]}]},
@@ -1700,12 +1779,13 @@ const ACTS=[
    "**No Honra há cinco turnos.** Divida a equipe logo na escada. Abra as alavancas pelo caminho. Envie um aliado para a cela central da ala leste, onde fica o duque, e outro para o sudoeste, onde pode estar Omeluum.",
    "**Retire os reféns.** Cure o duque e use {s:porta} para levá-lo para perto da escada. Use Ajudar em Omeluum e a habilidade dele de teleporte ao submarino. Abra as demais celas e suba antes do fim da contagem."],items:[["i3-10","silversword","lz","Na Lae'zel, os bônus githyanki funcionam."]]},
   {id:"a3-11",t:"Volo e a Fundição da Vigília de Aço",alias:"Titã da Steel Watch",wiki:"Disable_the_Steel_Watch",lv:"12",map:"b",p:["**Salve Volo nas docas** se a multidão estiver diante da fundição. Entre no modo por turnos, apague o fogo junto ao carrinho com {s:criar_agua} e liberte Volo das amarras. Afaste o grupo dos barris e fale com ele depois.",
-   "**Na fundição**, ajude os gondianos. Interaja com os dispositivos que caírem dos guardas antes que detonem. Fale com Zanner Toobin na sala dos fundos e desça ao laboratório após resolver o Trono de Ferro.",
+   "**Na fundição**, ajude os gondianos. Quando um guarda cair, procure o dispositivo que fica flutuando perto do corpo. O aviso de detonação significa que os colares dos prisioneiros estão em risco. Selecione o aliado mais próximo que ainda possa agir, alcance o dispositivo e interaja para desativá-lo.",
+   "**Antes de descer**, procure o gondiano cego Zanner Toobin na sala dos fundos. Converse sobre as famílias e confirme que já resgatou os reféns do Trono de Ferro. Se ainda estão presos, volte ao submarino antes de destruir a fundição. Depois desça para o laboratório.",
    "**Na central de controle**, espalhe a equipe e concentre os golpes nos vigias menores. Afaste-se dos círculos de autodestruição. Examine o Titã no Honra antes de escolher o tipo de dano. Guarde os ataques fortes para a defesa dele.",
    "**Desative a máquina.** Leve Toobin ao painel central ou use a bomba de pólvora rúnica recebida de Wulbren. Se Toobin morreu e o corpo está intacto, use {s:falar_mortos} para pedir o código."]},
   {id:"a3-12",t:"Gortash na Fortaleza da Rocha do Draco",alias:"Wyrm's Rock e Gortash",wiki:"Rescue_the_Grand_Duke",lv:"12",map:"b",find:"Wyrm's Rock",p:["**Antes de atacar Gortash**, confirme que terminou o Trono de Ferro e desligou a fundição. Volte à Fortaleza da Rocha do Draco e suba pelo salão da coroação até os aposentos superiores.",
    "**Desative as armadilhas** atacando os dispositivos de parede de longe. Saia dos círculos das granadas antes da explosão. Atraia Gortash para longe dos emissores e elimine os guardas isolados.",
-   "**Depois da luta**, recolha a pedra e procure o baú dourado trancado no andar superior. Abra com ferramentas de ladrão e equipe as botas em Karlach."],items:[["i3-11","helldusk_boots","ka","Evasão Infernal transforma um teste falho em sucesso."]]},
+   "**Depois da luta**, recolha a pedra e procure o baú dourado trancado no andar superior. Separe o especialista em Prestidigitação, examine o baú e use o menu de contexto para arrombar com ferramentas de ladrão. Saqueie as botas, envie-as para Karlach e equipe no espaço dos pés. Confira o nome da peça antes de vender as botas anteriores."],items:[["i3-11","helldusk_boots","ka","Evasão Infernal transforma um teste falho em sucesso."]]},
   {id:"a3-13",t:"Não lutar com o Ansur",wiki:"The_Wyrmway",warn:true,lv:"12",map:"b",p:["**Para pular Ansur**, não abra a passagem secreta das tochas com cabeça de dragão na ala oeste da prisão. Se já estiver na Via do Draco, volte pelo corredor de entrada.",
    "**Siga para Orin.** Abra o mapa fora de combate e viaje para a Cidade Baixa. O Elmo de Balduran é opcional e nenhuma peça da formação depende dele."]},
   {id:"a3-14",t:"Tribunal, templo e Orin",alias:"Orin",wiki:"Investigate_the_Murders",lv:"12",map:"b",p:["**Localize o tribunal.** Use a lista de assassinatos para perseguir Dolor na festa do vinho e na loja de Figaro. Derrote-o, pegue a bolsa de mãos e leia a página ensanguentada. Na loja de lápides de Candulhallow, remova o quadro do escritório, aperte o botão e use a senha Sicarius.",
@@ -1875,9 +1955,18 @@ function stepHtml(s,n,point,locations=[]){
  const links=locations.filter(p=>p.step===s.id&&!p.items.length);
  const locateList=links.length?`<div class="locate-list">${links.map(d=>`<button type="button" data-place="${d.id}">${esc(d.label)}</button>`).join("")}</div>`:"";
  return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img loading="lazy" src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}Ver no mapa</button>${point[3]||s.find?`<span>${esc(bilingualPlace(point[3]||s.find))}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(bilingualPlace(s.find))}</p>`:""}${locateList}<button type="button" class="eq-per-step" data-gear-step="${s.id}" aria-haspopup="dialog">Equipamento deste passo</button>${buildStepLink(s.id)}${walkthrough(s)}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
-function openStep(id){const art=document.getElementById("p-"+id);if(!art)return;viewedStep=id;if(document.body.dataset.w)document.querySelector("#who button").click();if(art.querySelector(":scope>input").checked && hideBox.checked)hideBox.click();const d=art.querySelector("details");d.open=true;const box=art.getBoundingClientRect();if(box.top<110||box.bottom>innerHeight-60)art.scrollIntoView({block:"start"});art.classList.add("flash");setTimeout(()=>art.classList.remove("flash"),1200)}
+function openStep(id){const art=document.getElementById("p-"+id);if(!art)return;viewedStep=id;if(document.body.dataset.w)document.querySelector("#who button").click();if(hideBox.checked&&art.hidden){art.classList.add("review");art.hidden=false;}const d=art.querySelector("details");d.open=true;const box=art.getBoundingClientRect();if(box.top<110||box.bottom>innerHeight-60)art.scrollIntoView({block:"start"});art.classList.add("flash");setTimeout(()=>art.classList.remove("flash"),1200)}
+const crests={
+ "ato-1":["Os Ermos","M24 3 10 23h7L5 39h38L31 23h7ZM24 18v29M14 47h20"],
+ "ato-2":["Terras Malsombradas","M30 4A21 21 0 1 0 44 34 23 23 0 0 1 30 4ZM34 13l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"],
+ "ato-3":["Baldur’s Gate","M5 45V12h5v5h5v-5h4v12h10V12h4v5h5v-5h5v33H5M19 45v-9q5-9 10 0v9M24 24V3l10 4-10 4M12 27v6m24-6v6"]
+};
+function actTitle(act){
+ const [region,path]=crests[act.id];
+ return `<svg class="crest" viewBox="0 0 48 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span>${esc(act.t)}<small>${region}</small></span>`;
+}
 function actHtml(a){let n=0;const num={};{let k=0;a.parts.forEach(pt=>pt.steps.forEach(s=>num[s.id]=++k))}
- return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${esc(a.t)}</h2><span class="tally" data-t="${a.id}"></span>${a.id==="ato-1"?buildShortcut("ga","Grupo inicial"):""}<a href="#${a.id}-eq">Equipamento atual</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><button class="btn" type="button" data-gear-step="">Ver equipamento atual</button><details class="why"><summary>Dicas de equipamento do ${esc(a.t)}</summary><ul>${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></details></div><details class="boss"><summary><h3>Chefes do ${esc(a.t)} no Honra</h3></summary><table class="stack"><thead><tr><th>Chefe</th><th>Ação Lendária</th><th>Como neutralizar</th></tr></thead><tbody>${a.boss.map(b=>`<tr>${b.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></details></section>`}
+ return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${actTitle(a)}</h2><span class="tally" data-t="${a.id}"></span>${a.id==="ato-1"?buildShortcut("ga","Grupo inicial"):""}<a href="#${a.id}-eq">Equipamento atual</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><button class="btn" type="button" data-gear-step="">Ver equipamento atual</button><details class="why"><summary>Dicas de equipamento do ${esc(a.t)}</summary><ul>${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></details></div><details class="boss"><summary><h3>Chefes do ${esc(a.t)} no Honra</h3></summary><table class="stack"><thead><tr><th>Chefe</th><th>Ação Lendária</th><th>Como neutralizar</th></tr></thead><tbody>${a.boss.map(b=>`<tr>${b.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></details></section>`}
 
 const SLOTICON=["sword","helm","cloak","armor","gloves","boots","amulet","ring"];
 const AVC={vc:"var(--vc)",ka:"var(--ka)",lz:"var(--lz)",sh:"var(--sh)",ga:"#7fa7d9"};
@@ -2597,6 +2686,7 @@ function partShot(a,pi,num){
    ${btn("center","Enquadrar a rota","Rota")}${btn("map","Ver mapa inteiro","Mapa")}${btn("eye","Ocultar pinos e trilha")}
    ${btn("expand","Expandir mapa","Expandir")}
   </div>
+  <details class="map-log"><summary>Onde ir e o que pegar <small></small></summary><div class="destinations"></div></details>
   <figcaption><span class="lg"><i class="dot" style="background:var(--mint)"></i>Próximo</span><span class="lg"><i class="dot"></i>Calculado</span><span class="lg"><i class="dot ap"></i>Aproximado</span>${extras.some(d=>d.items.length)?'<span class="lg"><i class="dot treasure"></i>Itens</span>':""}${extras.some(d=>!d.items.length)?'<span class="lg"><i class="dot person"></i>Pessoas e locais</span>':""}</figcaption>
  </figure>`;
 }
@@ -2747,6 +2837,7 @@ function refreshRoute(){
   const row=document.getElementById("p-"+step.id);
   const relevant=(step.items||[]).filter(([,,who])=>!owner||owner===who);
   const pendingItem=relevant.some(([id])=>!ticks[id]);
+  row.classList.remove("review");
   row.hidden=!!(owner&&!relevant.length||filtering&&ticks[step.id]&&!pendingItem);
  }
  const next=entries.find(a=>!ticks[a.dataset.s]);
@@ -2777,7 +2868,7 @@ const track=new IntersectionObserver(changes=>{
  }
 },{rootMargin:"-12% 0px -66% 0px"});
 document.querySelectorAll(".st").forEach(el=>track.observe(el));
-document.addEventListener("click",e=>{if(document.body.classList.contains("navopen")&&!side.contains(e.target)&&!idxBtn.contains(e.target))closeIndex()});
+document.addEventListener("click",e=>{if(document.body.classList.contains("navopen")&&!side.contains(e.target)&&!idxBtn.contains(e.target)&&!e.target.closest("#nav-search"))closeIndex()});
 
 /* O canvas só cobre a janela visível. O PNG permanece no tamanho original e
    é compartilhado entre as partes próximas, sem montar uma tela gigante. */
@@ -2846,6 +2937,23 @@ function drawWalks(svg,legs,x,y,z,w,h,isolated){
  const paths=svg.children;
  for(const [i,d] of [line,line,heads,heads,ends].entries())paths[i].setAttribute("d",d)
 }
+const plain=s=>s.replace(/\*\*/g,"").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>((t==="i"?IT:SP)[k]||[k])[0]);
+// Os interiores compartilham o ponto de entrada. Indique o andar em texto.
+const mapGoals={
+ "s1-1":"Runa Preternatural · saqueie o corpo no fundo da sala lateral e volte ao console de Umbralma.",
+ "a1-6":"Separe um aliado na porta. Localize o botão no pilar antes de abrir o sarcófago central.",
+ "a1-22":"Entre no alçapão atrás do balcão. A alavanca fica atrás das caixas. O baú está depois do espelho.",
+ "a1-30":"Blurg e Omeluum · X 111, Y −89. Revele o girino e aceite a investigação. Volte após a estufa para comprar as botas.",
+ "a1-31":"Torre Arcana · desça pelo parapeito (X 3, Y −296). Flor de sussur no jardim. Língua-da-Loucura e Esporos de Timmask na estufa, um andar acima do gerador. O cajado fica no porão secreto.",
+ "a1-41":"Traga dois minérios de Mithral e os moldes de escamas e de tala. Selecione os veios e moldes em Onde ir e o que pegar.",
+ "a2-2":"Porão da estalagem · atravesse a parede rachada atrás da teia. Baú pesado em X 44, Y −734. Desarme antes de abrir.",
+ "a2-8":"Desça à prisão pelo térreo. Fale com Wulbren pelas grades. Deixe a entrega da ferramenta para o resgate.",
+ "a2-11":"Mantenha as celas fechadas. Siga pelos buracos atrás delas até o barco e volte à estalagem com os prisioneiros.",
+ "a3-6":"Acesso pela loja de Helsik. No Arquivo da Casa da Esperança, desarme a placa do pedestal sul antes de retirar o amuleto.",
+ "a3-10":"Voss · X −70, Y 828 nos esgotos. Para o Trono de Ferro, vá ao submarino pelo porão da Carga de Flymm.",
+ "a3-11":"Salve Volo nas docas. Na fundição, procure Toobin na sala dos fundos e desça ao laboratório após o Trono de Ferro."
+};
+function mapGoal(step){return mapGoals[step.id]||plain(step.p[0])}
 function setupViewer(fig){
  const key=fig.dataset.key,entry=PARTSHOT[key],source=atlas[entry.f];
  const {width:iw,height:ih}=source;
@@ -2880,6 +2988,27 @@ function setupViewer(fig){
   pin.append(face);layer.append(pin);
   points.push({pin,x:data.u*iw/100,y:data.v*ih/100,data});
  }
+ const log=fig.querySelector(".map-log");
+ const list=log.querySelector(".destinations");
+ const buttons=points.map((point,index)=>{
+  const d=point.data,step=byStep.get(d?.step||point.pin.dataset.id);
+  const title=d?d.label:point.pin.textContent+". "+step.t+(point.pin.classList.contains("aprox")?" · aproximado":"");
+  const items=d?.items||[];
+  const info=d?d.info||items.map(k=>IT[k][0]).join(" · "):mapGoal(step);
+  return `<button type="button" data-dest="${index}">${items.length?`<img loading="lazy" alt="" src="itens/${items[0]}.png">`:""}<span><strong>${esc(title)}</strong><small>${esc(info)}</small></span></button>`;
+ });
+ list.innerHTML=buttons.join("");
+ log.querySelector("small").textContent=points.length+" destinos";
+ list.addEventListener("click",event=>{
+  const button=event.target.closest("[data-dest]");
+  if(!button)return;
+  const point=points[Number(button.dataset.dest)];
+  log.open=false;
+  if(!isExpanded())expand(log.querySelector("summary"));
+  resize();
+  focusStep(point.data?.id||point.pin.dataset.id);
+  port.focus({preventScroll:true});
+ });
  const card=port.querySelector(".poi-card");
  let chosen=null,locked=false,dismissTimer;
  function closeCard(){
@@ -2892,19 +3021,22 @@ function setupViewer(fig){
   if(!locked)dismissTimer=setTimeout(closeCard,250);
  }
  function showCard(point,hold=false){
-  if(!point?.data)return;
+  if(!point)return;
   if(locked&&!hold)return;
   clearTimeout(dismissTimer);
   if(chosen===point&&!card.hidden){locked=hold||locked;return}
   closeCard();tip.hidden=true;
   chosen=point;locked=hold;
-  const {data:d,pin}=point;
+  const {pin}=point;
+  const main=byStep.get(pin.dataset.id);
+  const d=point.data||{step:main.id,label:main.t,info:mapGoal(main),items:(main.items||[]).map(row=>row[1])};
   pin.setAttribute("aria-expanded","true");
   const step=byStep.get(d.step);
   card.innerHTML=`<button type="button" class="dismiss-poi" aria-label="Fechar detalhes">×</button>
    <strong>${illustrated(esc(d.label),false)}</strong>
+   ${pin.classList.contains("aprox")?"<small>Posição aproximada</small>":""}
    ${d.info?`<p>${esc(d.info)}</p>`:""}
-   ${d.items.map(k=>`<div class="poi-item"><img src="itens/${k}.png" alt=""><div>${wikiLink(k,IT[k][0])}<small>${esc(IT[k][2])}</small></div></div>`).join("")}
+   ${d.items.map(k=>`<div class="poi-item"><img src="itens/${k}.png" alt=""><div>${wikiLink(k,IT[k][0])}<small class="objective">${esc(IT[k][3])}</small><button type="button" data-quest="${k}" aria-haspopup="dialog">Como conseguir</button></div></div>`).join("")}
    <button type="button" class="poi-go">Ver passo · ${esc(step.t)}</button>`;
   card.hidden=false;card.scrollTop=0;
   const r=port.getBoundingClientRect(),p=pin.getBoundingClientRect();
@@ -2918,7 +3050,7 @@ function setupViewer(fig){
  card.addEventListener("pointerleave",delayClose);
  card.addEventListener("focusin",()=>{locked=true;clearTimeout(dismissTimer)});
  card.addEventListener("click",e=>{
-  const id=chosen?.data.step;
+  const id=chosen?.data?.step||chosen?.pin.dataset.id;
   if(e.target.closest(".dismiss-poi"))closeCard();
   if(id&&e.target.closest(".poi-go")){closeCard();collapse();openStep(id)}
  });
@@ -3110,7 +3242,7 @@ function setupViewer(fig){
   points.forEach(q=>q.pin.classList.toggle("on",p===q));
   if(id==="a1-4")fit();
   else setCamera(p.x,p.y,1,"pin");
-  if(p.data)requestAnimationFrame(()=>{if(isExpanded()&&select.value===id)showCard(p,true)});
+  requestAnimationFrame(()=>{if(isExpanded()&&select.value===id)showCard(p,true)});
  }
  select.addEventListener("change",()=>focusStep(select.value));
  let slot,opener,prior;
@@ -3143,6 +3275,7 @@ function setupViewer(fig){
   slot=document.createElement("div");
   slot.style.height=fig.offsetHeight+"px";
   fig.replaceWith(slot);
+  mapDialog.dataset.region=key.split(":")[0];
   mapDialog.append(fig);
   mapDialog.setAttribute("aria-label",entry.t);
   mapDialog.showModal();
@@ -3150,7 +3283,7 @@ function setupViewer(fig){
  }
  function collapse(){
   if(!isExpanded())return;
-  mapDialog.close();
+  log.open=false;mapDialog.close();
   slot.replaceWith(fig);
   opener.focus({preventScroll:true});
   ({cx,cy,z,mode}=prior);
@@ -3173,7 +3306,9 @@ function setupViewer(fig){
   if(action==="minus")zoomAt(z/1.45);
   const pin=e.target.closest(".pin");
   if(pin){
-   e.preventDefault();collapse();tip.hidden=true;
+   e.preventDefault();tip.hidden=true;
+   if(isExpanded()){showCard(points.find(p=>p.pin===pin),true);return}
+   collapse();
    points.forEach(p=>p.pin.classList.toggle("on",p.pin===pin));
    openStep(pin.dataset.id);
   }
@@ -3388,8 +3523,8 @@ document.getElementById("eqfab").addEventListener("click",()=>openEq());
 const forgeRoute=[["a1-40",0,1],["a2-1",0,3,4,5]];
 const purchases=[["a1-30",0,1]];
 const itemRoutes={
- stormy:[["a1-30",0,5,6],["a1-31",0,1,2,3,4,5],["a1-31",11,12,13,14]],
- staffbless:[["a1-31",0,1,2,3,4,7,8,9,10]],
+ stormy:[["a1-30",0,5,6],["a1-31",0,1,2,3,4,5,6,7],["a1-31",13,14,15,16]],
+ staffbless:[["a1-31",0,1,2,3,4,5,9,10,11,12]],
  restoration:purchases,caustic:purchases,genial:purchases,
  speed:[["a1-30",0,2,3,4]],
  ringprot:[["a1-12"],["a1-14"],["a1-15"],["a1-23"],["a1-34"]],
@@ -3490,7 +3625,21 @@ for(const modal of [eqd,buildDialog])modal.addEventListener("scroll",hide,{passi
 /* progresso */
 let ticks={};const KEY="bg3-honra-checklist";
 try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-const fill=document.getElementById("fill");
+// Vinte triângulos ao redor da porcentagem, preenchidos de baixo para cima.
+function makeDie(){
+ const outer=[[100,6],[145,32],[190,58],[190,162],[145,188],[100,214],[55,188],[10,162],[10,58],[55,32]];
+ const inner=outer.map(([x,y])=>[100+(x-100)*.49,110+(y-110)*.49]),faces=[];
+ outer.forEach((a,i)=>{
+  const n=(i+1)%outer.length;
+  faces.push([a,outer[n],inner[i]],[inner[i],outer[n],inner[n]]);
+ });
+ faces.sort((a,b)=>b.reduce((v,p)=>v+p[1],0)-a.reduce((v,p)=>v+p[1],0));
+ const svg=document.getElementById("facets");
+ svg.innerHTML=faces.map((face,i)=>`<linearGradient id="facet-${i}" x1="0" y1="1" x2="0" y2="0"><stop stop-color="var(--metal)"/><stop stop-color="#343639"/></linearGradient><polygon points="${face.join(" ")}" fill="url(#facet-${i})"/>`).join("");
+ return [...svg.querySelectorAll("linearGradient")];
+}
+const facets=makeDie();
+
 function render(){
  document.querySelectorAll("input[data-k]").forEach(c=>{c.checked=!!ticks[c.dataset.k]});
  syncFormation();refreshRoute();
@@ -3504,7 +3653,12 @@ function render(){
  const p=done/all.length;
  document.getElementById("pct").textContent=Math.round(p*100)+"%";
  document.getElementById("cnt").textContent=`${done} de ${all.length} marcações`;
- fill.setAttribute("y",String(220-220*p))}
+ facets.forEach((face,i)=>{
+  const amount=Math.max(0,Math.min(1,20*p-i));
+  for(const stop of face.children)stop.setAttribute("offset",amount);
+ });
+ document.querySelector(".die").title=Math.floor(p*20)+" de 20 faces completas · 5% por face";
+}
 
 const sync=document.getElementById("sync");
 let doc=null,ready=false,pend=false,busy=false;
@@ -3517,7 +3671,12 @@ document.getElementById("list").addEventListener("change",e=>{const k=e.target.d
  if(e.target.closest(".st")&&equipmentOrder.has(k))viewedStep="";
  if(e.target.checked)ticks[k]=true;else delete ticks[k];render();save()});
 const hideBox=document.getElementById("hide");
-hideBox.addEventListener("change",()=>{document.body.classList.toggle("hide",hideBox.checked);refreshRoute()});
+const hideKey="bg3-honra-hide-done";
+try{hideBox.checked=localStorage.getItem(hideKey)==="1"}catch{}
+document.body.classList.toggle("hide",hideBox.checked);
+hideBox.addEventListener("change",()=>{
+ try{localStorage.setItem(hideKey,hideBox.checked?"1":"0")}catch{}
+ document.body.classList.toggle("hide",hideBox.checked);refreshRoute()});
 document.getElementById("who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  document.querySelectorAll("#who button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
  if(b.dataset.w)document.body.dataset.w=b.dataset.w;else delete document.body.dataset.w;
@@ -3527,11 +3686,36 @@ const dlg=document.getElementById("dlg");
 document.getElementById("reset").addEventListener("click",()=>dlg.showModal());
 document.getElementById("no").addEventListener("click",()=>dlg.close());
 document.getElementById("yes").addEventListener("click",()=>{ticks={};viewedStep="";lvSelect.value="";lvSelect.dispatchEvent(new Event("change"));render();save();dlg.close()});
-const plain=s=>s.replace(/\*\*/g,"").replace(/\{([is]):([a-z0-9_]+)\}/g,(m,t,k)=>((t==="i"?IT:SP)[k]||[k])[0]);
+
 addEventListener("claude:export",e=>e.detail.setRows("#list",[
  ...RULES.g.flatMap(g=>g[1].map(i=>({"Seção":"Regras","Parte":g[0],"Passo":i[1],"Item":"","Para":"","Feito":ticks[i[0]]?"sim":"não"}))),
  ...ACTS.flatMap(a=>a.parts.flatMap(pt=>pt.steps.flatMap(s=>[{"Seção":a.t,"Parte":pt.t,"Passo":s.t,"Item":"","Para":"","Feito":ticks[s.id]?"sim":"não"},...(s.items||[]).map(i=>({"Seção":a.t,"Parte":pt.t,"Passo":s.t,"Item":IT[i[1]][0],"Para":P[i[2]],"Feito":ticks[i[0]]?"sim":"não"}))])))]));
 render();
+const regions=[...document.querySelectorAll(".actsec")];
+let themePending=false;
+function followRegion(){
+ themePending=false;
+ const current=regions.filter(s=>s.getBoundingClientRect().top<innerHeight*.43).at(-1);
+ const active=current||document.getElementById("p-"+resume.dataset.id)?.closest(".actsec");
+ const region=active?.id||"ato-1";
+ if(document.body.dataset.region!==region)document.body.dataset.region=region;
+}
+addEventListener("scroll",()=>{
+ if(!themePending){themePending=true;requestAnimationFrame(followRegion)}
+},{passive:true});
+followRegion();
+document.getElementById("nav-search").onclick=()=>idxBtn.click();
+document.getElementById("nav-team").onclick=()=>openBuild(ticks[switchStep]?"ka":"ga","vc");
+document.getElementById("nav-map").onclick=()=>{
+ const visible=[...document.querySelectorAll(".part")].filter(el=>el.offsetHeight&&el.querySelector(".vw"));
+ const near=el=>{const r=el.getBoundingClientRect();return Math.max(0,r.top-innerHeight*.4,innerHeight*.4-r.bottom)};
+ const part=visible.sort((a,b)=>near(a)-near(b))[0];
+ if(!part)return;
+ const row=[...part.querySelectorAll(".st:not([hidden])")].find(el=>el.querySelector("details").open&&near(el)===0)||part.querySelector(".upcoming");
+ const jump=row?.querySelector("[data-locate]");
+ if(jump)jump.click();
+ else part.querySelector("[data-view=expand]").click();
+};
 
 (async()=>{
  const timer=setTimeout(()=>{if(!ready)sync.textContent="Usando o progresso salvo neste navegador."},10000);

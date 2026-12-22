@@ -1,5 +1,12 @@
 # Histórico do guia
 
+## Navegação e temas por ato
+
+- Corrigidos o contraste do número do próximo passo e a persistência de Ocultar feitos após recarregar.
+- Adicionados temas por ato, dado com 20 faces progressivas e atalhos de celular para busca, mapa, grupo e equipamento.
+- Os 23 mapas oferecem Onde ir e o que pegar. Os detalhes dos itens mostram a origem e abrem o roteiro de aquisição.
+- O roteiro passou de 283 para 289 instruções nos mesmos 82 passos. A revisão inclui a Torre Arcana, a abordagem à vila, o encontro com Zhalk, a emboscada de Kar’niss e a Fundição.
+
 ## Como conseguir os itens
 
 - A consulta dos 55 itens abre o roteiro de obtenção sem trocar de passo nem marcar a compra. O guia passou de 254 para 283 instruções nos mesmos 82 passos.

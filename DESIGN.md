@@ -31,3 +31,17 @@ Os detalhes abrem por foco, mouse ou toque. Mantenha o ponteiro livre para alcan
 Dê nome acessível aos controles. Imagens que repetem o texto usam alt vazio. Use foco de 3 px em #ffdc99, texto ou símbolo além da cor e áreas de toque amplas. Respeite prefers-reduced-motion. As transições de cor duram 140 ms.
 
 Até 850 px, o índice vira menu e os filtros ganham uma linha. Até 450 px, mantenha texto nos filtros compactos e retratos na seleção da ficha. Use consultas de contêiner nas fichas. Verifique 320, 390, 768, 1366 e 1920 px, inclusive nomes longos e diálogos rolados.
+
+## Identidade dos atos e navegação
+
+| Região | Emblema | Destaque | Fundo ativo | Metal |
+|---|---|---|---|---|
+| Os Ermos | Pinheiro | #96e1ba | #193c30 | #eac185 |
+| Terras Malsombradas | Lua | #cfbcff | #302945 | #dcd5ff |
+| Baldur’s Gate | Muralha | #ffad95 | #46282a | #ffc68c |
+
+Cada seção usa as cores do próprio ato. A barra acompanha a leitura. O cabeçalho usa o ato do próximo passo quando a rota ainda não entrou no campo de leitura. Mantenha o texto do número ativo em #101519 sobre o destaque. Não aplique a cor do tema aos retratos ou às raridades.
+
+O dado representa as marcações de toda a campanha. Cada um dos 20 triângulos corresponde a 5% e a face em curso mostra a fração já concluída. A porcentagem tem fundo escuro independente da cor do preenchimento.
+
+Até 850 px, a barra inferior agrupa Buscar, Mapa, Grupo e Equipamento. Reserve espaço para a área segura do aparelho. No desktop, mantenha o índice ao lado do conteúdo e o acesso flutuante ao equipamento. Em todos os tamanhos, o índice expansível dos mapas permite localizar os destinos sem exigir precisão no toque.
