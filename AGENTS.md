@@ -17,3 +17,12 @@
 - Equipamento deve refletir os itens marcados até o passo selecionado, com trocas de dono e reservas. Preserve links rápidos da Gamestegy, detalhes por toque e mouse e localização nos mapas.
 - Preserve os mapas em alta resolução, zoom, arraste, tela cheia, pinos e rotas por trecho. Não reintroduza o ajuste manual de pinos na interface. Não ligue andares ou áreas diferentes por uma reta. Identifique trechos manuais aproximados. Use MapGenie, Wand, Gamestegy e BG3 Wiki para conferir referências.
 - As instruções novas do usuário podem mudar estas decisões. Registre as revisões correspondentes aqui para manter a continuidade.
+
+## Continuidade da revisão visual
+
+- Consulte DESIGN.md, CHANGELOG.md e PENDENCIAS.md. Registre mudanças de decisão aqui e reflita o comportamento visível em Regras do guia. Mantenha Regras de ouro como checklist independente.
+- Preserve também Taumaturgia e Conjurador de Guerra. Não confunda a progressão de classe com o nível total. Destaque recursos automáticos, escolhas, aprendizado, substituição, preparação, recarga e espaços apenas quando confirmados.
+- Mantenha a chave bg3-honra-level e as chaves anteriores. Antes de mudar o equipamento, teste o passo a1-16 tanto pendente quanto concluído. Itens de missão ilustrados por ART não são aquisições do inventário.
+- Leia checks/fontes.txt para acrescentar um termo. Confira o arquivo original na página da wiki e o resultado local. Não aprove capturas de tela nem ícones genéricos. O conjunto SKIP em checks/imagens.py exclui permanentemente os dez PNGs resolvidos da auditoria complementar. Não substitua arquivos corretos.
+- O catálogo ART é gerado. Edite as fontes e execute python checks/imagens.py. Mantenha descrições verificadas em extraInfo. Preserve o fundo transparente, a proporção, a identificação por cor e as iniciais de contingência. O protagonista não tem rosto fixo.
+- Além da validação e dos dois testes de interface, execute node checks/visual.cjs. Revise as capturas em checks/output, fora do Git. Registre as alterações no CHANGELOG.md e use uma branch de revisão para integrar em main.

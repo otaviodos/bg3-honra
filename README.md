@@ -26,8 +26,16 @@ Os 50 trajetos estão no HTML. Cada entrada de WALKS guarda o nome e uma lista d
 - Rode `npm run test:ui`. Para usar o Edge instalado no Windows PowerShell, defina `$env:BROWSER_CHANNEL='msedge'` antes. As capturas em checks/output ficam fora do Git.
 - Verifique a interface em 390 e 1366 px, as fichas, os atalhos, as rotas e o equipamento atual. Ao alterar a quantidade de conteúdo intencionalmente, atualize os testes correspondentes.
 
-## Estado de continuidade
+## Manutenção visual
 
-A versão de referência do site é 7304b7d. O guia tem 82 passos, 55 itens, 109 entradas entre habilidades, magias e talentos, quatro símbolos de patronos e quatro mapas em alta resolução. Os arquivos hair, nightwalkers, adam_splint, harpers, coruscation, mental, sentinel, halberd, callous e silversword já existem em itens/ no formato PNG. A auditoria de arquivos não atesta a correspondência visual de cada ícone.
+Consulte [o design](DESIGN.md), [o histórico](CHANGELOG.md) e [a auditoria com fontes](PENDENCIAS.md). A referência de partida é 4bf2454. O site usa arquivos locais e dispensa uma etapa de build.
 
-A revisão de apresentação ficou pausada para a migração. Quando solicitada, conferir visualmente os ícones, incorporar retratos dos companheiros com fonte e alternativa em caso de erro, e criar uma área de regras do guia separada das regras de combate. Usar as orientações de Frontend Design, Web Design Guidelines, UI/UX Pro Max e Impeccable, testando movimento reduzido e navegação no navegador. A página usa JavaScript nativo.
+Para atualizar o inventário, instale as dependências em seu ambiente Python com `python -m pip install requests Pillow` e execute `python checks/imagens.py`. A atualização consulta bg3.wiki. A navegação do guia não depende dessa conexão.
+
+O script lê IT, SP e os termos cadastrados em checks/fontes.txt, no formato nome PT-BR, página inglesa e aliases separados por barra vertical, sob um cabeçalho de categoria. Mantenha uma entrada por elemento e revise novos nomes em prosa ao editar o roteiro. A seleção de termos é editorial. O script procura os termos no HTML, baixa somente arquivos faltantes e regenera ART, atlas/fontes.json quando há downloads e PENDENCIAS.md. O cache fica em checks/output/wiki. Confira as imagens e o diff antes de integrar. Os dez PNGs resolvidos estão excluídos da auditoria complementar.
+
+Após os testes principais, execute `node checks/visual.cjs` para gerar capturas em 320, 390, 768, 1366 e 1920 px e verificar os recursos locais, os detalhes, a persistência do nível e as dimensões da interface. Use um contexto de teste separado de qualquer campanha real.
+
+## Publicação
+
+Integre a branch revisada em main após os testes. O GitHub Pages serve a raiz. Verifique o conteúdo publicado com `node checks/test-walk.cjs https://otaviodos.github.io/bg3-honra/` e `node checks/test-equip.cjs https://otaviodos.github.io/bg3-honra/` depois que o deploy terminar.
