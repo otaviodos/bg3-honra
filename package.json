@@ -1,0 +1,11 @@
+{
+  "name": "bg3-honra",
+  "private": true,
+  "scripts": {
+    "test": "node checks/validar.cjs",
+    "test:ui": "node checks/test-walk.cjs && node checks/test-equip.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
