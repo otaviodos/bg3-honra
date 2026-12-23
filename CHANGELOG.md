@@ -1,17 +1,9 @@
 # Histórico do guia
 
-## Campanha, coletas e alternativas
-
-- O guia abre no primeiro passo pendente e lembra a instrução. Guia completo mantém o roteiro, a busca, os filtros e os mapas. O dado mede somente os 82 passos.
-- Alertas de derrota e táticas aparecem junto ao encontro. A transição para o Ato 3 inclui a defesa do prisma. As instruções de Orin distinguem as condições da luta.
-- Se deu errado cobre os 82 passos e as 55 aquisições. Inclui prazos, perdas definitivas, fontes alternativas e casos sem recuperação confirmada. Depois e Dispensar permitem seguir sem equipar a peça. A troca por Karlach pode ser desfeita se o recrutamento falhar.
-- A Torre Arcana separa a estufa, o desvio para Bernard e a volta ao vendedor. As botas e o escudo de Ketheric aparecem novamente na hora da obtenção com a mesma caixa. A prévia de equipamento abre para consulta.
-- Preservados os 156 identificadores, as 329 instruções, os cinco personagens jogáveis das fichas, 23 mapas, 223 marcadores e 50 trajetos. Adicionados testes de campanha e reversão. Consulte o [README](README.md) para restaurar a versão anterior.
-
 ## Auditoria interativa da versão 94d23fa
 
 - A página [v2.html](v2.html) reúne as duas passagens de avaliação, as medições, a revisão dos 82 passos e 20 propostas para votação.
-- Respostas e comentários ficam em uma chave própria do navegador. A publicação original da auditoria preservou o guia em uso naquele momento.
+- Respostas e comentários ficam em uma chave própria do navegador. Nenhuma proposta foi aplicada à campanha.
 
 ## Missões, locais de coleta e passagem entre atos
 
