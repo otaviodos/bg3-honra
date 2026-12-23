@@ -1,5 +1,10 @@
 # Histórico do guia
 
+## Auditoria interativa da versão 94d23fa
+
+- A página [v2.html](v2.html) reúne as duas passagens de avaliação, as medições, a revisão dos 82 passos e 20 propostas para votação.
+- Respostas e comentários ficam em uma chave própria do navegador. Nenhuma proposta foi aplicada à campanha.
+
 ## Missões, locais de coleta e passagem entre atos
 
 - Revisados os 82 passos. Foram ampliados ou corrigidos 26 deles, com 329 instruções no total. A rota de Rivington distingue o posto sul da ponte da fortaleza.
