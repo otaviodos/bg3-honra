@@ -42,9 +42,9 @@ Até 850 px, o índice vira menu e os filtros ganham uma linha. Até 450 px, man
 
 O ato visível define a paleta de toda a página via `body[data-region]`, incluindo índice, controles, painéis, mapas e diálogos. As paisagens locais em `temas/` decoram o fundo e as faixas dos atos. Preserve as cores de alerta e a arte original dos mapas. O cabeçalho usa o ato do próximo passo quando a rota ainda não entrou no campo de leitura. Mantenha o texto do número ativo em #101519 sobre o destaque. Não aplique a cor do tema aos retratos ou às raridades.
 
-O dado representa as marcações de toda a campanha. Cada um dos 20 triângulos corresponde a 5% e a face em curso mostra a fração já concluída. A porcentagem tem fundo escuro independente da cor do preenchimento.
+O dado representa os 82 passos da rota. Itens e regras têm contadores próprios. Cada um dos 20 triângulos corresponde a 5% e a face em curso mostra a fração já concluída. A porcentagem tem fundo escuro independente da cor do preenchimento.
 
-Até 850 px, a barra inferior agrupa Buscar, Mapa, Grupo e Equipamento. Reserve espaço para a área segura do aparelho. No desktop, mantenha o índice ao lado do conteúdo e o acesso flutuante ao equipamento. Em todos os tamanhos, o índice expansível dos mapas permite localizar os destinos sem exigir precisão no toque.
+Até 850 px, a barra inferior agrupa Buscar, Mapa, Grupo, Coletas e Equipamento. Reserve espaço para a área segura do aparelho. No desktop, mantenha o índice ao lado do conteúdo e o acesso a Equipamento na barra superior. Em todos os tamanhos, o índice expansível dos mapas permite localizar os destinos sem exigir precisão no toque.
 
 ## Passagem entre regiões
 
@@ -52,3 +52,11 @@ Até 850 px, a barra inferior agrupa Buscar, Mapa, Grupo e Equipamento. Reserve 
 - A faixa ocupa 210 svh, centralizada no início do ato, com extensão lateral via `border-image` para não alargar o documento. O título preserva a paisagem do próprio ato durante toda a rolagem.
 - Ao cruzar 62% da altura de leitura, altere as cores das superfícies em até 680 ms e faça a sobreposição das paisagens em 720 ms. Com movimento reduzido, mantenha o degradê estático e dispense as animações.
 - Os atalhos de Como conseguir usam o mesmo marcador da lista de destinos. Ao fechar um mapa aberto pelo roteiro, preserve a posição de leitura. O texto da ficha identifica a interação, o andar e o que recolher.
+
+## Leitura durante o jogo
+
+- Campanha e Guia completo formam um seletor de modo. Mostre a seleção em texto e cor com `aria-pressed`. Mantenha o nível visível e a mesma posição de leitura ao voltar de uma consulta.
+- Na Campanha, mostre ato, número, objetivo, aviso de risco e instrução. No computador o mapa acompanha a leitura. Em telas pequenas dê prioridade ao texto, ao destino da instrução e à barra inferior. Evite que barras fixas cubram o destino de um atalho.
+- Avançar muda a instrução. Concluir passo e avançar muda a rota. Mantenha a opção de desfazer e os atalhos de retorno. Nunca use o preenchimento do dado para premiar uma compra dispensada.
+- Se deu errado abre a alternativa do passo ou da peça. Mostre o prazo, o próximo gesto e o efeito no restante do percurso. Use um controle expansível nativo com fonte acessível por toque e teclado. Não dependa de passar o mouse.
+- Em Coletas, diferencie pendente, depois, dispensado e obtido com palavras. Desfazer ou abrir a ficha continua possível. A prévia de equipamento identifica o passo consultado e protege as caixas até a confirmação de edição.

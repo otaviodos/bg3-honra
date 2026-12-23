@@ -31,3 +31,12 @@
 - Use mapGoals para explicar o andar e o acesso de destinos cujo interior compartilha um ponto no mapa. Evite coordenadas projetadas sem referência. O índice de destinos deve usar os mesmos dados que os marcadores e o roteiro.
 - Preserve o degradê de rolagem nos dois limites de ato e o cabeçalho próprio de cada região. Execute também `node checks/temas.cjs` nos dois sentidos, inclusive com movimento reduzido.
 - Cada aquisição deve ter um destino em `PARTSHOT` associado ao passo da caixa e à chave do item. Confira o acesso em `pickup` e os atalhos de `questMap`. Para uma missão com intermediários, abra cada destino a partir de Como conseguir. Diferencie o contato inicial, o local da coleta e o retorno.
+
+## Campanha e recuperação
+
+- Campanha mostra a primeira tarefa pendente. Guia completo permite consulta livre. Ambos usam os mesmos 82 passos e 156 caixas. Avançar a leitura não conclui o passo e concluir o passo não concede os itens. O percentual do dado conta apenas os passos.
+- Preserve `bg3-honra-acompanhamento-v1` e a chave independente da auditoria `bg3-honra-v2-decisoes-94d23fa`. Uma instalação antiga sem preferências precisa retomar o progresso sem migração.
+- A troca de a1-16 continua automática ao concluir o passo. Se o jogador usar a alternativa de manter Gale, preserve essa preferência até ele desfazê-la. Equipe somente peças marcadas. Itens do membro ausente ficam na reserva. Prévia de outro passo exige autorização explícita na própria interface para editar.
+- Em `fallbackSteps` e `fallbackItems`, explique o que verificar, qual ação ainda é possível, quando se perde o acesso e como continuar. Ligue à fonte. Sinalize o que não foi confirmado. Nunca deduza morte, sucesso ou obtenção pelo avanço do roteiro.
+- Preserve `transfers`, `collectionPoint` e os IDs i1-14 e i2-15 ao mudar a apresentação das botas de Omeluum e do escudo de Ketheric. Ajuste também `pinFor`, capítulos e momentos de combate ao editar a ordem das instruções.
+- Teste `node checks/campanha.cjs` e `node checks/rollback.cjs` além dos testes anteriores. Consulte o procedimento de reversão no README. Mantenha a branch de recuperação no commit original.
