@@ -99,7 +99,8 @@ fs.mkdirSync('checks/output',{recursive:true});
   await click(p.locator('#eqfab'));await full(eq);await photo('kit-full');
   if(mobile){await p.setViewportSize({width:320,height});await full(eq)}
   await click(eq.locator('#eqx'));
-  await click(p.locator('#p-a1-11 summary'));await click(p.locator('#p-a1-11 [data-gear-step]'));
+  await click(p.locator('#go-guide'));
+  await click(p.locator('#p-a1-11 > details > summary'));await click(p.locator('#p-a1-11 [data-gear-step]'));
   assert.equal(await eq.getAttribute('data-step'),'a1-11');
   assert.equal(await kit.locator('[data-tip=unseen]').count(),0);await full(eq);
   await click(eq.locator('#eqx'));

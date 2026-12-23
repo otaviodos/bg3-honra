@@ -33,12 +33,13 @@ require('fs').mkdirSync('checks/output',{recursive:true});
   }
   assert.equal(await page.locator('.map-log').count(),23);
   assert.equal(await page.locator('#facets polygon').count(),20);
+  await click('#go-guide');
   await click('#hide');
   await page.reload();
   assert.ok(await page.isChecked('#hide'));
   assert.ok(await page.locator('body').evaluate(b=>b.classList.contains('hide')));
   await page.evaluate(()=>{
-   const boxes=[...document.querySelectorAll('input[data-k]')];
+   const boxes=[...document.querySelectorAll('.st>input[data-k]')];
    const saved=Object.fromEntries(boxes.slice(0,Math.floor(boxes.length/2)).map(b=>[b.dataset.k,true]));
    localStorage.setItem('bg3-honra-checklist',JSON.stringify(saved));
   });
@@ -82,6 +83,7 @@ require('fs').mkdirSync('checks/output',{recursive:true});
   await page.evaluate(()=>openStep('a1-30'));
   await click('.loot [data-quest="stormy"]');
   await page.waitForSelector('#quest[open]');
+  await page.locator('#quest .route-detail').evaluateAll(nodes=>nodes.forEach(el=>el.open=true));
   const instructions=await page.innerText('#quest');
   assert.match(instructions,/Blurg[\s\S]*Esporos de Timmask[\s\S]*Beba a poção[\s\S]*Compre as Botas de Tempestade Estrondosa/);
   await shot('omeluum');
@@ -105,7 +107,7 @@ require('fs').mkdirSync('checks/output',{recursive:true});
     for(const button of document.querySelectorAll('.loot [data-quest]')){
      button.click();
      const dialog=document.getElementById('quest');
-     if(!dialog.open||!dialog.querySelector('li')||/undefined|\{[is]:/.test(dialog.textContent))throw Error(button.dataset.quest);
+     if(!dialog.open||!dialog.querySelector('.recovery summary')||!dialog.querySelector('li')||/undefined|\{[is]:/.test(dialog.textContent))throw Error(button.dataset.quest);
      const targets=[...dialog.querySelectorAll('[data-quest-map]')].map(b=>b.dataset.questMap);
      const itemPin=button.closest('.item-tools').querySelector('[data-place]').dataset.place;
      if(!targets.includes(itemPin)||targets.some(id=>!document.querySelector('.vw option[value="'+id+'"]')))throw Error(button.dataset.quest+' sem destino');
@@ -123,6 +125,7 @@ require('fs').mkdirSync('checks/output',{recursive:true});
    }))).filter(Boolean),keys);
    assert.deepEqual(failed,[]);
   }
+  if(mobile)await click('#nav-search');
   await click('#guide-open');await shot('regras');await click('#guide button');
   await page.selectOption('#player-level','4');
   await page.reload();

@@ -10,7 +10,7 @@ fs.mkdirSync('checks/output',{recursive:true});
   for(const width of [390,1366]){
    const mobile=width===390;
    const p=await browser.newPage({viewport:{width,height:mobile?844:900},hasTouch:mobile,isMobile:mobile,reducedMotion:'no-preference'});
-   await p.goto(process.argv[2]||pathToFileURL('index.html').href);
+   await p.goto((process.argv[2]||pathToFileURL('index.html').href)+'#guia');
    await p.waitForTimeout(800);
    for(const n of [2,3,2,1]){
     const result=await p.evaluate(async({mobile,n})=>{

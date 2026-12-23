@@ -78,9 +78,9 @@ a{color:var(--gold)}
     </div>
     <div>
       <div class="eyebrow">Baldur’s Gate 3</div><h1>Guia do Modo Honra</h1>
-      <span id="cnt"></span></div><div>
+      <span id="cnt"></span><button type="button" class="btn" id="queue-open" aria-haspopup="dialog">Coletas</button></div><div>
       <nav class="acts" id="acts"></nav>
-      <button id="guide-open" aria-haspopup="dialog" onclick="document.getElementById('guide').showModal()">Regras do guia</button><div class="sync" id="sync">Carregando seu progresso…</div>
+      <div class="sync" id="sync">Carregando seu progresso…</div>
     </div>
   </div>
 </header>
@@ -100,9 +100,12 @@ a{color:var(--gold)}
 .btn:hover{border-color:var(--gold);color:var(--ink)}
 @media(max-width:900px){.tools{position:static}}
 </style>
+<p id="local-notice" role="alert" hidden></p>
 <div class="tools">
   <div class="wrap">
     <button type="button" class="btn idx" id="idx" aria-expanded="false" aria-controls="side">☰ Buscar</button><a href="#grupo">Grupo</a><a href="#regras">Regras</a><a href="#ato-1">Ato 1</a><a href="#ato-2">Ato 2</a><a href="#ato-3">Ato 3</a>
+    <div class="mode-switch" role="group" aria-label="Modo de leitura"><button id="go-story" type="button">Campanha</button><button id="go-guide" type="button">Guia completo</button></div>
+    <div id="story-group" class="story-only"></div>
     <span class="sp"></span><label class="level-control"><span>Nível</span><select id="player-level" aria-label="Meu nível atual"><option value="">—</option></select></label>
 <button id="resume">Próximo passo →</button>
     <div class="who" id="who" role="group" aria-label="Filtrar os passos por equipamento de personagem">
@@ -227,6 +230,9 @@ body[data-w=vc] .part:not(:has(.it[data-o=vc])),body[data-w=ka] .part:not(:has(.
 .slot.wide{grid-column:span 2}
 .roster{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0 38px;padding:8px 10px;background:#221410;border:1px dashed #5a3a2a;border-radius:3px;font-size:14px;color:var(--dim)}
 .roster .av{width:30px;height:30px;font-size:13px}
+body.gale-only #p-a1-16 .roster,body.gale-only .handoff{display:none}
+[data-gale-opt]{margin:4px 0 10px;white-space:normal}
+[data-gale-opt][aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .roster .out{opacity:.4;text-decoration:line-through}
 @media(max-width:600px){.roster{margin-inline-start:0}}
 </style>
@@ -323,6 +329,32 @@ body.hide .part:not(:has(.st:not([hidden]))){display:none}
 body.navopen{overflow:hidden}
 #side a.s.done small{opacity:1}
 </style>
+<div class="story-only" id="journey">
+ <div id="story-bar">
+  <div><span id="story-head" tabindex="-1" role="status"></span><span id="step-num"></span></div>
+  <div class="bar"><i id="act-meter"></i></div>
+ </div>
+ <button class="undo" hidden id="undo-last"></button>
+ <section id="route-done" hidden><h2>Rota concluída</h2><p>Você concluiu os 82 passos. Confira as coletas que ficaram para depois ou abra qualquer passo no guia.</p><button type="button" class="btn">Ver guia completo</button></section>
+</div>
+<div id="parking" hidden>
+ <div id="scene-control" class="story-only">
+  <div class="line-top"><b id="line-text" tabindex="-1"></b><label class="pick-line">Etapas ‣ <select id="line-choice" aria-label="Ir para outra instrução"></select></label></div>
+ </div>
+ <div id="instruction-actions" class="story-only">
+  <div id="ingredients" hidden><button type="button" class="btn" data-ingredient="timmask">Esporos de Timmask</button><button type="button" class="btn" data-ingredient="madness">Língua da Loucura</button></div>
+  <div class="quick">
+   <button class="btn" type="button" id="active-map"></button><small id="no-map" hidden>Sem marcador neste passo</small>
+   <button class="btn" type="button" id="jump-loot"></button>
+   <button class="btn" type="button" id="go-tactics">Combate</button>
+   <button class="btn" type="button" id="quick-recovery">Se deu errado</button>
+  </div>
+  <button class="btn" id="branch" type="button" hidden></button>
+  <div class="advance"><button class="btn" id="previous-line" type="button">← Anterior</button><button class="btn" id="next-line" type="button">Avançar →</button><button class="btn" id="finish" type="button">Concluir passo e avançar</button></div>
+  <div id="line-preview"></div>
+  <button type="button" id="current-actions">Todos os destinos ↓</button>
+ </div>
+</div>
 <div id="list"></div>
 <style>/* Diário de campanha */
 :root{--bg:#121315;--panel:#202023;--line:#413b33;--ink:#f2e9d9;--dim:#bdb7ae;--gold:#e7bf79;--red:#ff9787;--mint:#88e2ca}
@@ -414,7 +446,7 @@ main .sec{padding:24px clamp(16px,2.2vw,36px)}
 .current-kit .slot .now .tt.ti{padding:0;text-align:left;min-width:0;flex:1;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .current-kit .slot .now .tt.ti img.ico{width:38px;height:38px;object-fit:contain;background:#17181a;box-shadow:none;border:1px solid #67523a}
 .current-kit .slot .now .tt.ti:hover{color:var(--gold)}
-.worn-item .wiki-link{flex:none;margin:0;font-size:16px}
+.worn-item .wiki-link{flex:none;min-width:26px;min-height:26px;justify-content:center;margin:0;font-size:16px}
 .starting{display:block;color:#d1cfc9;font-size:14px}
 .current-kit .doll{min-width:0;align-self:start;border-top-width:3px}
 .current-kit h4{font-size:21px}
@@ -492,16 +524,26 @@ dialog::backdrop{background:#040509c9}
 @media(prefers-reduced-motion:no-preference){button,summary{transition:background-color .14s,border-color .14s,color .14s}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<dialog class="aux-dialog" id="collections" aria-labelledby="list-title">
+ <header><h2 id="list-title">Coletas</h2><form method="dialog"><button class="btn">Fechar</button></form></header>
+ <p>Passos concluídos e passo atual. Só entram no equipamento os itens obtidos. Toque no nome para conferir a missão ou as alternativas.</p>
+ <select aria-label="Mostrar coletas"><option value="abertas">Em aberto</option><option value="depois">Para depois</option><option value="dispensado">Dispensadas</option><option value="obtido">Obtidas</option><option value="tudo">Todas até aqui</option></select>
+ <div class="catalog"></div>
+</dialog>
+<dialog class="aux-dialog" id="spell-result" aria-labelledby="spell-title"><header><h2 id="spell-title"></h2><form method="dialog"><button class="btn">Fechar</button></form></header><article></article></dialog>
 <dialog id="guide" aria-labelledby="guide-heading">
  <header><h2 id="guide-heading">Regras do guia</h2><form method="dialog"><button class="btn">Fechar</button></form></header>
  <ul>
+  <li><b>Campanha.</b> Retoma a primeira tarefa em aberto. Avançar uma instrução salva a posição de leitura. Concluir o passo muda a rota. O Guia completo permite consultar qualquer ato com as mesmas caixas.</li>
+  <li><b>Coletas.</b> Use Depois se ainda pode voltar e Dispensar se decidiu seguir sem a peça. As duas decisões são reversíveis e não equipam o item. O dado conta só os 82 passos. Regras e itens têm contadores separados.</li>
+  <li><b>Se deu errado.</b> Confira se dá para voltar e até quando. Para seguir sem uma recompensa, conclua apenas o passo. Use Coletas para acompanhar cada item.</li>
   <li><b>Progresso local.</b> Marque cada passo e cada item separadamente. Use o mesmo navegador e endereço para retomar a campanha. A busca e os filtros preservam suas marcações.</li>
   <li><b>Nível.</b> Informe o nível do grupo no menu. Abra o passo para comparar com a recomendação e conferir se já pode seguir.</li>
-  <li><b>Formação.</b> Comece com você, Lae’zel, Shadowheart e Gale. Ao concluir a troca com Karlach em Anders (a1-16), deixe Gale no acampamento.</li>
+  <li><b>Formação.</b> Comece com você, Lae’zel, Shadowheart e Gale. No passo 17 do Ato 1, Karlach substitui Gale. Se ela não puder entrar, use Se deu errado para manter Gale. Você pode desfazer essa escolha em Equipamento.</li>
   <li><b>Fichas.</b> Confira os níveis 1 a 12. Distribua 27 pontos antes dos bônus +2 e +1. Selecione apenas as escolhas indicadas. A classe concede os recursos automáticos.</li>
   <li><b>Magias.</b> Aprender amplia a lista conhecida. Preparar define o que fica disponível. Substituir troca uma magia conhecida por outra. Espaços são gastos ao conjurar.</li>
   <li><b>Shadowheart.</b> No reset, confirme o nível 1 sem preparar. No 2, prepare cinco magias. Com a seleção cheia, retire a indicada antes de adicionar a nova. No 4, escolha Conjurador de Guerra.</li>
-  <li><b>Equipamento.</b> Confira o passo selecionado e marque só o que obteve. Consulte a formação, as substituições e a reserva antes de vender peças.</li>
+  <li><b>Equipamento.</b> O botão global segue a campanha. A prévia de outro passo não troca seu grupo. Marque só o que obteve. Consulte a formação, as substituições e a reserva antes de vender peças.</li>
   <li><b>Mapas.</b> Em Como conseguir, use os atalhos para localizar o vendedor, o baú e as etapas da missão. Abra Onde ir e o que pegar para ver os destinos. Confira os caminhos aproximados e o andar indicado antes de mover o grupo.</li>
   <li><b>Consulta.</b> Use os nomes em português para localizar escolhas no jogo. Toque nos ícones destacados para ver detalhes e referências em inglês. As Regras de ouro reúnem as táticas de combate.</li>
  </ul>
@@ -598,7 +640,7 @@ body:has(#map-dialog[open]){overflow:hidden}
 @media(max-width:355px){.tools .level-control span{font-size:0}.tools .level-control span::before{content:"Nv";font-size:11px}.tools .tg{font-size:11px}#resume{font-size:11px;padding:3px}#resume small{font-size:10px}}
 /* Atalhos para as fichas de itens */
 .wiki-link{display:inline-flex;align-items:center;gap:3px;max-width:100%;color:var(--gold);font-size:13px;text-decoration:none;vertical-align:middle;line-height:1.35;border-radius:4px;padding:3px}
-.wiki-link::after{content:"↗";font-size:14px}
+.wiki-link::after,.reference::after,.step-ref::after,.build-source a::after,.sources a::after,#quest .route-detail a::after,#tip a[target]::after,.formation a[target]:not(.wiki-link)::after{content:"";display:inline-block;margin-left:.2em;width:8px;height:8px;background:linear-gradient(currentColor,currentColor) top/100% 1px no-repeat,linear-gradient(currentColor,currentColor) right/1px 100% no-repeat,linear-gradient(135deg,transparent 42%,currentColor 44% 56%,transparent 58%)}
 .wiki-link:hover,.wiki-link:focus-visible{color:#ffe1a4;text-decoration:underline}
 .slot .wiki-link{font-size:12px}
 .item-tools{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:2px 0}
@@ -994,14 +1036,302 @@ dialog,#build-dialog,#eqd,#tip{background:var(--wash);color:var(--ink);border-co
 .encounter div{margin-top:6px}
 .boss nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
+/* Consultas de missão e registros na caixa original */
+.aux-dialog{width:min(94vw,630px);max-height:88dvh;padding:0 18px 20px;overscroll-behavior:contain}
+.aux-dialog header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:14px 0;background:var(--deep);z-index:2}
+.aux-dialog header h2{font-size:24px}
+.aux-dialog p,.item-overview p{margin:8px 0;line-height:1.5}
+.aux-dialog select,.it [data-defer]{background:var(--deep);color:var(--metal);font-size:15px;border:1px solid var(--rim);border-radius:6px;min-height:38px;padding:4px 9px;margin:6px 0}
+.catalog article,.record,.item-overview,.handover{padding-block:14px;border-top:1px solid var(--line)}
+.catalog article small,.record{color:var(--dim);font-size:15px}
+.catalog [data-quest],.handover [data-quest]{display:flex;align-items:center;gap:10px;text-align:left;font-size:16px;color:var(--metal);background:none;border:0;padding:5px 0}
+.handover{margin-top:14px}
+.catalog img,.handover img{width:42px;height:42px;flex:none}
+.record,.item-overview{padding-inline:18px}
+#quest header{z-index:3}
+.item-overview{display:grid;grid-template-columns:58px 1fr;gap:12px}
+.item-overview img{width:58px}
+.item-overview b,.chapter{color:var(--metal)}
+.purchase-tools,.boss nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.purchase-tools button:first-child{color:var(--accent);border-color:var(--accent)}
+.purchase-tools .btn{min-height:40px}
+.chapter{display:block;font-size:14px;font-weight:650}
+.step-how li .chapter+p{margin-top:1px}
+.st .sb .return-note{margin-block:10px;color:var(--dim);font-size:15px}
+.st .sb .return-note b{color:var(--metal)}
+.st .sb .recovery>summary,.route-detail>summary,.recovery>summary{color:var(--accent);font:600 15px/1.42 "Segoe UI",sans-serif;cursor:pointer;min-height:40px;padding:9px 0;display:block;list-style:none}
+.st .sb .recovery>summary:after{display:none}
+.recovery>summary:before,.route-detail>summary:before{content:"+ ";font-weight:bold}
+.recovery[open]>summary:before,.route-detail[open]>summary:before{content:"− "}
+.recovery{background:color-mix(in srgb,var(--bg) 75%,transparent);padding:1px 12px;margin:10px 0;border-radius:5px}
+#quest .recovery{margin:0 16px 10px}
+.recovery p,.st .sb .recovery p{margin:0 0 12px;font-size:15px}
+.aux-dialog .btn,#quest .btn{min-height:40px}
+.more-maps summary{cursor:pointer;font:14px "Segoe UI",sans-serif;padding-block:6px}
+.more-maps .sources{margin-block:6px;flex-wrap:wrap}
+#local-notice{color:#ffd8b7;text-align:center;padding:10px;background:#4c2020}
+#guide-open{display:block;color:var(--metal);width:100%;text-align:left;min-height:40px}
+#side .finder #query{font-family:inherit;font-size:16px}
+#side #other-results a.s{padding-block:12px}
+.hero #queue-open{display:block;min-height:34px;margin-top:6px;padding:3px 10px;font-size:14px;color:var(--accent);border-color:var(--rim)}
+@media(max-width:520px){.item-overview{display:block}.item-overview img{float:left;margin-right:10px}}
+
+
+/* Dois modos sobre a mesma rota. Artigos nunca são clonados. */
+body:not(.journey) .story-only,.journey #grupo,.journey #regras,.journey .actsec:not(:has(.st.upcoming)),.journey .actsec>header,.journey .actsec>.goal,.journey .actsec>.notice,.journey .actsec>.boss,.journey .gearbox,.journey .part:not(:has(.st.upcoming)),.journey .part>h3,.journey .st:not(.upcoming),.journey .actsec:before,.journey .tools .who,.journey .tools .tg,.journey .tools #resume,.journey .tools .sp,.journey .tools a,.journey .st>input,.journey .mini,.journey .st>details>summary:after,.journey .st>details>summary .sn,.journey .step-how>li:not(.reading-now),.journey .step-how .chapter,.journey .st[data-readiness=ready] .level-note,.journey footer{display:none!important}
+.mode-switch{display:flex;align-items:center;border:1px solid var(--rim);background:var(--bg);border-radius:7px;padding:3px;min-width:0}
+.mode-switch button{padding:6px 13px;border-radius:4px;border:none;background:none;color:var(--dim);white-space:nowrap;min-height:34px;font:600 14px "Segoe UI",sans-serif}
+.mode-switch button[aria-pressed=true]{background:var(--accent);color:#111b18}
+.mode-switch button:hover{box-shadow:inset 0 0 0 1px var(--metal)}
+.tools .wrap{gap:8px}
+#story-group{display:flex;align-items:center;gap:5px;margin-right:auto}
+#story-group button{background:none;border:0;padding:3px;display:flex}
+#story-group span.av{width:34px;height:34px}
+#story-group>span{color:var(--dim);font-size:14px;margin-left:7px}
+body.journey .tools .wrap{justify-content:space-between;gap:16px}
+body.journey #player-level{min-height:40px}
+body.journey main .sec{padding-top:0;padding-bottom:70px}
+body.journey .part{margin-top:0}
+body.journey .pgrid{grid-template-columns:minmax(0,1.14fr) minmax(340px,1fr);gap:24px}
+body.journey .part.nomap .pgrid{grid-template-columns:1fr;max-width:850px}
+body.journey .steps{order:-1;min-width:0}
+body.journey .pgrid>.vw{position:sticky;top:82px}
+body.journey .st.upcoming{display:block;min-width:0;border:0;box-shadow:none;background:transparent}
+body.journey .st>details>summary{display:flex;cursor:default;flex-wrap:nowrap;min-height:0;padding:0 0 12px;border-bottom:1px solid var(--line);background:none;pointer-events:none}
+body.journey .st .stt{font:400 clamp(25px,2vw,34px)/1.15 Georgia,serif;text-wrap:balance;color:var(--ink)}
+body.journey .lvb{font-size:14px;padding:3px 8px}
+body.journey .sb{margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch}
+#journey{padding:22px clamp(16px,2.2vw,36px) 18px}
+#story-bar>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+#story-head,#line-text{color:var(--metal);font-weight:650;letter-spacing:.075em;text-transform:uppercase;font-size:13px}
+#step-num{color:var(--dim);font-size:14px;flex:none}
+#story-bar .bar{height:3px;background:var(--line)}
+#story-bar #act-meter{background:var(--metal)}
+.undo,#current-actions{border:0;padding:8px 0;background:none;text-decoration:underline;text-underline-offset:4px;font-size:14px;color:var(--metal);text-align:left}
+.undo{margin-top:6px}
+#route-done{padding-block:24px}
+#route-done p{margin:16px 0}
+#scene-control,.map-link,.loot,.encounter,.handover,.recovery,.step-how{scroll-margin-block:108px}
+body.journey .level-note{order:-12}
+body.journey .hazard:first-of-type{order:-11}
+body.journey .hazard{font-size:15px;margin:10px 0 0}
+body.journey .hazard strong{display:inline;color:#ffbdab}
+body.journey .encounter{order:-10;margin:8px 0 0}
+body.journey .return-note{order:-9}
+body.journey .recovery{order:1;margin-top:14px}
+#scene-control{order:-7;margin-top:14px}
+.line-top,.quick,.advance{display:flex;gap:9px;align-items:center}
+.line-top{justify-content:space-between}
+#line-text{color:var(--accent)}
+.pick-line{position:relative;display:block;padding:6px 10px;border-radius:6px;border:1px solid var(--line);color:var(--dim);flex:none;font-size:14px}
+#line-choice{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.pick-line:focus-within{outline:2px solid var(--metal)}
+body.journey .step-how{order:-6;padding:0;list-style:none;margin:10px 0;max-width:none}
+body.journey .st .step-how li.reading-now{padding:16px 18px;margin:0;background:linear-gradient(125deg,var(--land),var(--deep));border-inline-start:3px solid var(--accent);border-radius:0 7px 7px 0}
+body.journey .st .sb li.reading-now p{font-size:18px;line-height:1.6;margin:0}
+body.journey .st .sb li.reading-now p>b:first-child:last-child{display:block;color:var(--ink);font:600 21px/1.25 Georgia,serif;margin-bottom:6px}
+#instruction-actions{order:-5}
+.quick{flex-wrap:wrap;gap:6px}
+.quick .btn,#branch{color:var(--metal);border-color:var(--rim);font-size:14px;display:inline-flex;align-items:center;gap:7px;text-align:left;min-height:40px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#branch{margin-top:9px}
+.quick svg{flex:none}
+.advance{margin-top:16px;flex-wrap:wrap;gap:8px}
+.advance button{min-height:44px;font-size:16px}
+.advance button:disabled{opacity:.5;cursor:default}
+#next-line,#finish.last{color:#11201b;background:var(--accent);font-weight:650;flex:1;border-color:var(--accent)}
+#finish:not(.last){font-size:14px;border:0;background:none;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+#line-preview{font-size:14px;color:var(--dim);margin:8px 0}
+#ingredients button{margin-bottom:10px}
+#ingredients button:before{content:"○ ";color:var(--metal)}
+#ingredients button[aria-pressed=true]:before{content:"✓ ";color:var(--accent)}
+body.journey .sb>.map-link,body.journey .sb>.locate-list,body.journey .sb>.build-link,body.journey .sb>.eq-per-step{order:3;align-self:flex-start}
+body.journey .sb>.handover,body.journey .sb>.loot{order:2}
+body.journey .sb>.step-ref{order:5}
+body.journey .sb>.loot{margin-block:10px}
+body.journey .st .sb>.respec-team{order:0}
+body.journey .sb>.hazard:last-of-type:not(:first-of-type){order:2}
+body.journey .sb>.roster{order:3}
+#story-head:focus,#line-text:focus{outline:none}
+#side .guide-index:hover,#current-actions:hover{color:var(--accent)}
+body:not(.journey) .st .sb>.map-link{margin-block:10px}
+body:not(.journey) .map-link+.locate-list{margin-bottom:14px}
+body:not(.journey) .tools a{display:none}
+body:not(.journey) .tools .mode-switch button{padding-inline:9px}
+@media(min-width:1001px){
+ .hero .wrap{padding-block:14px}
+ .hero .die{max-width:95px}
+ .hero h1{font-size:clamp(30px,3.2vw,40px)}
+ #side{top:61px;height:calc(100dvh - 61px)}
+}
+@media(max-width:1150px){
+ .tools .wrap .who button{padding-inline:6px}
+ .tools .wrap{padding-inline:8px}
+ .tools .wrap .level-control span{font-size:12px}
+ #resume{min-width:120px;padding-inline:6px}
+ body.journey .pgrid{grid-template-columns:1fr 1fr;gap:14px}
+ #story-group>span{display:none}
+}
+@media(max-width:1000px){
+ body.journey .pgrid{grid-template-columns:1fr}
+ body.journey .pgrid>.vw{position:relative;top:0}
+ #story-group span.av{width:29px;height:29px}
+ body.journey .tools .wrap{gap:6px}
+ .story-only #story-head{font-size:12px}
+ body.journey .st .sb li.reading-now p{font-size:17px}
+}
+@media(max-width:850px){
+ #story-group{display:none}
+ body.journey .tools .wrap{display:flex;flex-wrap:nowrap;min-height:50px;padding:5px 12px}
+ body.journey .hero .wrap{grid-template-columns:66px 1fr;gap:5px 10px;padding:12px}
+ body.journey .hero .die .num b{font-size:14px;width:39px;height:39px}
+ body.journey .hero h1{font-size:24px;line-height:1.1}
+ body.journey .hero .wrap>div:nth-child(3){display:none}
+ body.journey .hero .eyebrow{display:none}
+ .hero #queue-open{display:inline-block;font-size:13px;padding:3px 7px;min-height:32px;margin:4px 0 0 10px}
+ body.journey .hero #cnt{font-size:13px}
+ body.journey #journey{padding:14px 14px 12px}
+ body.journey .st .stt{font-size:23px}
+ body.journey .st .sb li.reading-now{padding:13px}
+ body.journey .st .sb li.reading-now p>b:first-child:last-child{font-size:19px}
+ body.journey .pgrid>.vw{display:none}
+ body.journey #story-bar>div:first-child{gap:5px;margin-bottom:8px}
+ #step-num{font-size:13px}
+ body.journey .lvb{font-size:13px}
+ body:not(.journey) .tools .wrap{display:grid;grid-template-columns:auto minmax(70px,1fr) auto auto;gap:5px}
+ body:not(.journey) .mode-switch button[aria-pressed=true]{display:none}
+ body:not(.journey) .mode-switch{border:0;background:none}
+ body:not(.journey) .mode-switch #go-story{padding:0 4px;font-size:13px;color:var(--accent)}
+ body:not(.journey) #resume{width:auto;min-width:0;padding:6px;font-size:12px}
+ body:not(.journey) #resume small{font-size:12px}
+ body:not(.journey) .tools .who{grid-column:1/-1}
+ #scene-control,.map-link,.loot,.encounter,.handover,.recovery,.step-how{scroll-margin-block:120px}
+ body.journey #scene-control{scroll-margin-top:68px}
+ body.journey .sb .step-ref{margin-top:12px}
+}
+@media(max-width:520px){
+ .tools .mode-switch button{font-size:13px;padding:7px 10px}
+ body:not(.journey) .tools .level-control span{display:none}
+ body:not(.journey) .tools .tg{line-height:1.1;font-size:12px}
+ body:not(.journey) .tools .who button{flex:1 1 auto;min-width:0;white-space:nowrap}
+ .advance{display:grid;grid-template-columns:auto 1fr}
+ #finish:not(.last){grid-column:1/-1;padding:2px 4px;min-height:36px}
+ .advance button{font-size:15px;padding:7px 11px}
+ .quick .btn{font-size:14px;padding:6px 9px}
+ .hero .wrap{gap:5px}
+}
+@media(max-width:385px){
+ body.journey .hero #cnt{font-size:12px}
+ .hero #queue-open{margin-left:4px;font-size:12px;padding-inline:4px}
+ body:not(.journey) .tools .wrap{gap:3px;padding-inline:3px}
+ body:not(.journey) .tools .who button{font-size:11px;padding-inline:3px}
+ body:not(.journey) .tools .tg{font-size:11px;max-width:70px}
+ body:not(.journey) .tools #resume{font-size:11px;white-space:normal}
+ body.journey .mode-switch button{padding-inline:7px}
+ .advance button{padding-inline:7px;font-size:14px}
+}
+
+/* Dê prioridade ao risco imediato e deixe as consultas junto da operação. */
+body.journey .st>.sb{margin:0}
+body.journey .encounter:not(.at-risk){order:2}
+body.journey .encounter.at-risk{order:-6}
+body.journey .sb>.return-note{order:1}
+body.journey .sb>.orin-kit{order:2}
+body.journey .hazard strong{display:block}
+body.journey .sb>.hazard.after-path{order:-6}
+body.journey .sb>.hazard.after-path+*{margin-top:10px}
+body.journey .sb>.step-how{order:-5}
+body.journey #instruction-actions{order:-4}
+body.journey .st .sb p{overflow-wrap:anywhere}
+.st .sb details>summary:after{display:none}
+.st .sb details.encounter>summary:before{content:"+";color:var(--accent)}
+.st .sb details.encounter[open]>summary:before{content:"−"}
+.st .sb details.encounter>summary{justify-content:flex-start;flex-wrap:nowrap;min-height:42px}
+.st .sb .encounter[open]>summary{border:0}
+.st .sb .encounter:not([open])>summary{color:var(--metal)}
+.st .sb .encounter{padding-block:3px 7px}
+.encounter:not([open]){padding-bottom:3px!important}
+.encounter.at-risk>summary{align-items:baseline}
+.st .sb .encounter>summary>span{font-size:14px;font-weight:400;color:var(--dim);margin-left:auto}
+.st .sb .encounter div:last-child{padding-bottom:6px}
+.recovery a{display:inline-block;margin-right:8px}
+.st .sb .locate-list:empty{display:none}
+.css-sep{height:1px;background:var(--rim)}
+#quick-recovery{color:var(--accent)}
+#quick-recovery:before{content:"↶ ";font-size:17px}
+body.journey .hero h1{color:var(--ink)}
+.hero #queue-open{display:inline-flex;margin:4px 0 0 10px}
+body.journey .hero .wrap>div:nth-child(3){background:linear-gradient(100deg,transparent,#0004);padding:10px 18px;border-radius:6px}
+.hero .sync{margin-top:5px}
+#dock #nav-collections{display:none}
+#prep-summary{color:var(--dim);font-size:14px}
+#next-line:hover,#finish.last:hover{background:var(--metal)}
+.st .sb .next-place{color:var(--metal)}
+@media(min-width:851px){
+ #eqfab{position:static;order:6;box-shadow:none;min-height:40px;padding:6px 12px}
+ body:not(.journey) .tools .mode-switch [aria-pressed=true]{display:none}
+ body:not(.journey) .tools .mode-switch{border:0;background:none}
+ body:not(.journey) .tools #go-story{color:var(--accent)}
+ .hero .wrap{padding-block:10px}
+ .hero .acts{gap:10px}
+ .hero .act{color:var(--ink)}
+ body.journey .hero .wrap>div:nth-child(3){background:#0716167a}
+}
+@media(min-width:851px) and (max-width:1190px){
+ .tools .wrap{gap:5px;padding-inline:9px;justify-content:space-between}
+ body:not(.journey) .tools .who button{padding:3px 5px}
+ body:not(.journey) .tools .who .av{display:none}
+ .tools .wrap .sp{display:none}
+ .tools .wrap .tg{font-size:13px}
+ body:not(.journey) #eqfab{padding:4px 8px;font-size:0}
+ body:not(.journey) #eqfab:before{font-size:21px}
+}
+@media(max-width:850px){
+ #dock{grid-template-columns:repeat(5,1fr);align-items:center}
+ #dock #nav-collections{display:grid}
+ #dock button:not(#eqfab),#dock #eqfab{font-size:12px}
+ .hero #queue-open{display:none}
+ .hero #cnt{font-size:14px}
+ body.journey .hero .wrap{grid-template-columns:62px 1fr}
+ body.journey .hero .wrap>div:nth-child(2){padding:0}
+ body.journey .hero .wrap h1{font-size:24px}
+ body.journey .hero .wrap #cnt{font-size:14px}
+ body.journey .tools .wrap .level-control span:before{content:none}
+ body.journey .tools .wrap .level-control span{font-size:14px}
+ body.journey #player-level{min-width:49px;font-size:16px}
+ .hero .die .num b{letter-spacing:0}
+ .mode-switch button{min-height:36px}
+ .quick .btn{min-height:43px}
+ .st .sb .return-note{margin-block:14px 4px}
+ body.journey .sb .locate-list,body.journey .sb .map-link{padding-bottom:4px}
+ body.journey #scene-control{margin-top:9px}
+ #line-preview{line-height:1.35}
+ body.journey #current-actions{font-size:15px}
+ #line-choice{max-width:100%}
+}
+@media(max-width:500px){
+ #dock button:not(#eqfab),#dock #eqfab{font-size:11.5px}
+ .tools .wrap{padding-inline:5px}
+}
+@media(max-width:375px){
+ #dock button:not(#eqfab),#dock #eqfab{font-size:11px}
+ body.journey .tools .wrap{padding-inline:6px;gap:4px}
+ body.journey .mode-switch button{font-size:12px}
+ body.journey .hero .wrap h1{font-size:21px}
+ body.journey .hero .wrap #cnt{font-size:13px}
+ .tools .wrap .level-control span{font-size:12px}
+ #dock{grid-template-columns:1fr 1fr 1fr 1fr 1.23fr}
+}
+
+
 </style>
 <style>@media(min-width:851px){#eqfab svg{display:none}}</style><nav id="dock" aria-label="Atalhos da campanha"><button type="button" id="nav-search"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M16 16l5 5M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0"/></svg>Buscar</button>
 <button type="button" id="nav-map"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Mapa</button>
 <button type="button" id="nav-team"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21a7 7 0 0 1 14 0M13 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0M16 4a4 4 0 0 1 0 8m1 3q5 1 5 6"/></svg>Grupo</button>
-<button type="button" id="eqfab" class="eqbtn"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6ZM12 6v11M7 9h10"/></svg>Equipamento</button>
+<button type="button" id="nav-collections" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M4 7 6 3h12l2 4v13H4ZM4 9h16M9 8v4h6V8"/></svg>Coletas</button>
+<button type="button" id="eqfab" aria-label="Equipamento atual" class="eqbtn"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6ZM12 6v11M7 9h10"/></svg>Equipamento</button>
 </nav>
 <dialog id="dlg">
-  <p>Apagar todas as marcações e o nível salvo? Essa ação não pode ser desfeita.</p>
+  <p>Apagar as marcações, as escolhas de coleta, a posição nas instruções e o nível salvo? Essa ação não pode ser desfeita.</p>
   <div class="row"><button class="btn" id="no" type="button">Cancelar</button><button class="btn danger" id="yes" type="button">Zerar tudo</button></div>
 </dialog>
 
@@ -1487,7 +1817,7 @@ const PARTY=[
   [10,"Feiticeiro 8","Selecione um Talento · 1/1~{s:conjurador}|Magias · 1/1~{s:porta}."],
   [11,"Feiticeiro 9","Aprenda {s:imob_monstro}."],
   [12,"Feiticeiro 10","Metamagia~{s:elevada}.|Truque e magia~{s:choque} e {s:cone_frio}."]]},
- {k:"ka",cls:"Bárbara 12",role:"Entre na linha de frente junto da Lae'zel. Mantenha Bárbaro e evite armadura pesada para aproveitar a Fúria.",
+ {k:"ka",cls:"Bárbara 12",role:"Entre na linha de frente junto da Lae'zel. Mantenha Bárbaro e evite armadura pesada para aproveitar a Fúria. A peça de Raphael tem exceções, mas a interação com Frenesi não foi confirmada. Confira as condições ao equipar e guarde a brunea.",
   lv:[[1,"Bárbara 1","Automático~{s:furia} e {s:defesa_sem_armadura}. Karlach já possui o truque {s:taumaturgia} como tiefling de Zariel.|Magias~A Bárbara não prepara magias. Os poderes de tiefling aparecem automaticamente."],
   [2,"Bárbara 2","Automático~{s:ataque_descuidado} e Senso de Perigo."],
   [3,"Bárbara 3 · Berserker","Escolha Berserker. {s:frenesi} substitui a Fúria e libera Golpe Frenético e Arremesso Furioso.|Raça · automático~Destruição Cauterizante. Use antes de entrar em Fúria."],
@@ -1735,7 +2065,7 @@ const ACTS=[
   {id:"a1-46",t:"Sangue de Lathander, na câmara secreta",wiki:"Find_the_Blood_of_Lathander",lv:"7",map:"w",p:["**Gire as duas estátuas** na passagem oeste do salão. A do sul deve olhar para oeste, a do norte para leste. Se a do sul travar, aplique {s:graxa} à base e tente novamente.",
    "**Passe pelas barreiras.** Destrua os cristais de energia à distância. Desagrupe um aliado para desarmar os emissores de pulsos no modo por turnos. Contorne a segunda barreira pelas rochas para enxergar o cristal escondido.",
    "**Antes de puxar a maça**, clique no encaixe do pedestal, insira o Brasão do Mestre da Aurora e confirme. Só então recolha o Sangue de Lathander. Se esqueceu o brasão, volte ao vitral."],items:[["i1-29","blood","sh","Arma dela até o fim do jogo."]]},
-  {id:"a1-47",t:"Conferir antes do Ato 2",lv:"7",p:["**Abra Equipamento deste passo** e confira os itens marcados. Distribua pergaminhos de cura e ressurreição e guarde o Ferro Infernal. Confirme o resultado do santuário e de Nere no diário. A troca de região já pode ter encerrado missões pendentes.",
+  {id:"a1-47",t:"Conferir antes do Ato 2",lv:"7",p:["**Use Conferir equipamento neste passo** e confira os itens marcados. Distribua pergaminhos de cura e ressurreição e guarde o Ferro Infernal. Confirme o resultado do santuário e de Nere no diário. A troca de região já pode ter encerrado missões pendentes.",
    "**Entre no Ato 2.** Para seguir a rota dos Harpistas, volte a Forjatroz e use o elevador. Leve uma tocha ou o truque {s:luz}. Siga a patrulha até a Estalagem Última Luz."]}]}],
  gear:[
   ["arma simples + escudo → {i:spellsparkler} + escudo","arma inicial → {i:justice}","{i:everburn} → {i:unseen}","maça + {i:safeguard} → {i:blood} + {i:safeguard}"],
@@ -1858,7 +2188,7 @@ const ACTS=[
    "**Abra a sala secreta de Fraygo.** Entre na hospedaria a oeste da ponte. Suba um lance e use a escada de mão em X −12, Y 87. Com a chave de Zomm, interaja com o armário vermelho (X −17, Y 82). Atravesse e leia o pergaminho ensanguentado na mesa à direita (X −21, Y 79). Leve a lista.",
    "**Consiga o passe.** Do outro lado da rua, suba no estabelecimento de Sharess (X 24, Y 92). Coloque a lista e a arma do crime com quem falará com Valeria. Diga que os assassinatos estão ligados ao culto de Bhaal e mostre a prova. Guarde o passe para os guardas da ponte levadiça.",
    "**Se Arfur saiu da mansão**, procure-o perto da apresentação no salão de Sharess (X 22, Y 75). Confronte-o sobre os brinquedos e peça a senha da loja de fogos. Anote a indicação de que o tio Felogyr enviou você.",
-   "**Antes da Cidade Baixa**, fale com Voss no estabelecimento de Sharess e combine encontrá-lo nos esgotos. Assista à coroação de Gortash na fortaleza sem iniciar combate. Fale com Mizora e resolva a conversa no acampamento antes de tentar salvar o duque."],items:[["i3-1","displacement","ka",""],["i3-2","horns","ka","Feitos para bárbaro: +2 necrótico enquanto ela não estiver com vida cheia."]]}]},
+   "**Antes da Cidade Baixa**, fale com Voss no estabelecimento de Sharess e combine encontrá-lo nos esgotos. Assista à coroação de Gortash na fortaleza sem iniciar combate. Com Wyll recrutado, fale com Mizora na fortaleza. Faça um descanso longo e resolva a proposta no acampamento antes de ir ao Trono de Ferro. Recusar o pacto ainda permite resgatar o duque."],items:[["i3-1","displacement","ka",""],["i3-2","horns","ka","Feitos para bárbaro: +2 necrótico enquanto ela não estiver com vida cheia."]]}]},
  {t:"Lower City",steps:[
   {id:"a3-3",t:"Docas, banco, Minsc e Casa do Pesar",alias:"Parasitas, Nine Fingers e missões",wiki:"Aid_the_Underduke",lv:"10–11",map:"b",p:["**Nas docas**, localize o navio guardado em X −208, Y −134. Separe quem consegue ficar invisível, suba quando os vigias se afastarem e examine o recipiente disfarçado na popa (X −203, Y −124). Recolha as amostras disponíveis.",
    "**Siga a pista dos brinquedos.** Se obteve a senha, procure Avery na loja de fogos de Felogyr (X 12, Y −125). Diga que o tio Felogyr enviou você. A autorização vale só até o segundo piso. Para investigar o último, separe um aliado invisível. Ao enfrentar os cultistas, mantenha o grupo longe dos barris e evite fogo. Confira o diário após eliminar os fabricantes.",
@@ -1897,7 +2227,7 @@ const ACTS=[
    "**Se Astarion for capturado**, use Ajudar imediatamente junto ao círculo dele. Ocupe os símbolos do ritual para bloquear as ligações e use dano em área nos morcegos. Após vencer, abra o sarcófago no centro para concluir a missão."]},
   {id:"a3-10",t:"Voss e o resgate no Trono de Ferro",alias:"Esgotos: o Duque, o Omeluum e a Silver Sword",wiki:"Iron_Throne",lv:"12",map:"b",p:["**Confirme o encontro com Voss.** Na Travessia do Draco, procure-o no estabelecimento de Sharess. Assista à conversa com Raphael e fale com Voss sobre libertar Orfeu. Se aceitou o contrato e recebeu o Martelo Órfico, mostre-o ali mesmo. Se recusou, combine o encontro nos esgotos e recupere o martelo na Casa da Esperança.",
    "**Receba a espada de Lae'zel.** Se ainda não recebeu a recompensa, leve o Martelo Órfico ao ponto de rota das Ruínas da Cidade Baixa, nos esgotos. Procure Voss em X −70, Y 828, mostre o martelo e confira a Espada de Prata do Plano Astral na mochila. O resgate no submarino é uma missão separada.",
-   "**Ache o submarino antes de destruir a fundição.** Confirme a coroação e a conversa com Mizora. Entre no armazém da Carga de Flymm, elimine os inimigos e mova as caixas até revelar o alçapão. No porão, siga pelas salas até o cais. Fale com Redhammer junto ao submarino.",
+   "**Ache o submarino antes de destruir a fundição.** Confirme a coroação e, se recrutou Wyll, a conversa com Mizora no acampamento. Entre no armazém da Carga de Flymm, elimine os inimigos e mova as caixas até revelar o alçapão. No porão, siga pelas salas até o cais. Fale com Redhammer junto ao submarino.",
    "**Prepare a equipe antes de embarcar.** Distribua poções de velocidade, pergaminhos de mobilidade e cura. Ao receber o aviso de Gortash, voltar permite se preparar. Prosseguir torna Gortash hostil e inicia a evacuação. Não conte com uma segunda viagem.",
    "**No Honra há cinco turnos.** Divida a equipe logo na escada. Abra as alavancas pelo caminho. Envie um aliado para a cela central da ala leste, onde fica o duque, e outro para o sudoeste, onde pode estar Omeluum.",
    "**Retire os reféns.** Cure o duque e use {s:porta} para levá-lo para perto da escada. Use Ajudar em Omeluum e a habilidade dele de teleporte ao submarino. Abra as demais celas e suba antes do fim da contagem."],items:[["i3-10","silversword","lz","Na Lae'zel, os bônus githyanki funcionam."]]},
@@ -1955,7 +2285,7 @@ function linkedLabel(id,html){
   !fragment||fragment.startsWith("<button ")?fragment:`<label for="c-${id}">${fragment}</label>`).join("");
 }
 const ruleItem=([id,t])=>`<li class="it">${ck(id).replace("<input","<input aria-label=\""+esc(t)+"\"")}<span class="lt"><span>${linkedLabel(id,illustrated(esc(t)))}</span></span></li>`;
-const loot=([id,k,o,note],place)=>`<li class="it" data-o="${o}">${ck(id)}<span class="lt"><label for="c-${id}"><span class="chip ${o}">${esc(P[o])}</span></label>${chip("i",k,false)}<span class="item-tools"><button type="button" data-quest="${k}" aria-haspopup="dialog">Como conseguir</button>${wikiLink(k)}${place?`<button type="button" data-place="${place.id}">Ver no mapa</button>`:""}</span>${note?`<span class="nt">${linkedLabel(id,fmt(note))}</span>`:""}</span></li>`;
+const loot=([id,k,o,note],place)=>`<li class="it" data-o="${o}">${ck(id)}<span class="lt"><label for="c-${id}"><span class="chip ${o}">${esc(P[o])}</span></label>${chip("i",k,false)}<span class="item-tools"><button type="button" data-quest="${k}" aria-haspopup="dialog">Como conseguir</button>${wikiLink(k)}${place?`<button type="button" data-place="${place.id}">Ver no mapa</button>`:""}</span>${note?`<span class="nt">${linkedLabel(id,fmt(note))}</span>`:""}<select aria-label="Planejar coleta de ${esc(IT[k][0])}" data-defer="${id}"><option value="">Pendente</option><option value="later">Depois</option><option value="pass">Dispensar</option></select></span></li>`;
 const placeNames={
  "Everburn Blade": "Espada do Fogo Eterno",
  "Amulet of Lost Voices": "O Amuleto das Vozes Perdidas",
@@ -2138,29 +2468,255 @@ const warnings={
  "a3-15":["Antes do barco e da decisão no prisma","Confira as três pedras e o Martelo Órfico antes de romper com o Imperador. Não o ataque fora do diálogo. Sem martelo e sem o Imperador, recusar a última oferta de Raphael pode encerrar a partida."],
  "a3-17":["Limite de turnos","Entre no portal assim que abrir. Se o contador terminar antes de derrotar o cérebro, a campanha acaba. Não use a detonação manual de Gale."]
 };
-const wikiSource=page=>`<a class="reference" target="_blank" rel="noopener noreferrer" href="https://bg3.wiki/wiki/${page||'Game_Over'}">BG3 Wiki ↗</a>`;
+const wikiSource=(page,label="BG3 Wiki")=>`<a class="reference" target="_blank" rel="noopener noreferrer" href="https://bg3.wiki/wiki/${page||'Game_Over'}">${label}</a>`;
 function briefing(step){
  const warning=warnings[step.id];
  const fightsHere=fights[step.id]||[];
  return (warning?`<aside class="hazard"><strong>${esc(warning[0])}</strong> ${esc(warning[1])} ${wikiSource(warning[2])}</aside>`:"")+
- fightsHere.map(([name,trigger,response,wiki])=>`<details class="encounter" open><summary>${esc(name)}</summary><div><b>Gatilho</b> · ${esc(trigger)}</div><div><b>Resposta</b> · ${esc(response)} ${wikiSource(wiki)}</div></details>`).join("");
+ fightsHere.map(([name,trigger,response,wiki])=>`<details class="encounter" open><summary>${esc(name)}<span>Combate</span></summary><div><b>Gatilho</b> · ${esc(trigger)}</div><div><b>Resposta</b> · ${esc(response)} ${wikiSource(wiki)}</div></details>`).join("");
 }
 function battleIndex(act){
  const ids=act.parts.flatMap(pt=>pt.steps.filter(step=>fights[step.id]));
  return `<details class="boss"><summary><h3>Chefes do ${act.t} no Honra</h3></summary><nav>${ids.map(s=>`<button class="btn" type="button" data-fight="${s.id}">${esc(fights[s.id].map(f=>f[0]).join(' · '))}</button>`).join("")}</nav></details>`
 }
 
+// As chaves dos destinos vêm de PARTSHOT. Os números são posições das instruções, começando em 1.
+const returns={
+ "a1-14":["Volte no passo 35","Antes de sair, aceite o pedido de Mol. Obtenha o bilhete no passo 16 e a carta no 24. Volte quando o ritual tiver parado."],
+ "a1-16":["Volte no passo 36","Recrute Karlach agora. A luta com Anders fica para a volta, depois das compras e da investigação de Kagha."],
+ "a1-30":["Volte após a estufa","Conclua as compras e a cura de Thulla. As Botas de Tempestade Estrondosa só entram na troca com Omeluum depois do exame do passo 32."],
+ "a1-31":["Desvio opcional","Só quer as botas? Após conferir os dois ingredientes, pule para a entrega. Bernard e o porão são necessários para a rota do cajado com Luz Guia."],
+ "a1-33":["Por que voltar?","Ainda falta apresentar a carta a Kagha, ajudar os refugiados e preparar explosivos. Volte ao barco na praia duergar no passo 41, após o descanso."],
+ "a1-42":["Volte no passo 48","Faça o mosteiro primeiro para obter o brasão e a maça. Depois volte ao elevador de Forjatroz com uma fonte de luz."],
+ "a2-8":["Volte no passo 11","Veja as celas e separe uma arma de concussão. Entregá-la pode iniciar a fuga. Antes de agir, confira a rota até o barco, os dois grupos e a segurança da estalagem."],
+ "a2-15":["Coleta no passo 17","A fuga de Ketheric é esperada. Guarde o registro do escudo para a plataforma da Colônia."],
+ "a3-1":["Guarde a bomba","Resgate os reféns do Trono de Ferro no passo 10 antes de desativar a Fundição no 11."],
+ "a3-10":["Duas missões independentes","Para a espada, fale com Voss nos esgotos. Para o resgate, use o submarino de Redhammer antes da Fundição."]
+};
+const chapters={
+ "a1-4":{1:"Recrutamento na praia",2:"Portal",3:"Armadilha dos tieflings",4:"Reserva"},
+ "a1-11":{1:"Forja",2:"Volo e o anel",4:"Missões"},
+ "a1-16":{1:"Encontrar Karlach",3:"Substituir Gale"},
+ "a1-22":{1:"Porão e espelho",3:"Tesouro",4:"Livro · retomar no 39"},
+ "a1-25":{1:"Palco e prisão",5:"Cirurgia opcional",7:"Abdirak · opcional",8:"Esmagador · opcional"},
+ "a1-30":{1:"Comércio",3:"Resgatar Thulla",6:"Investigação de Omeluum",9:"Glut · opcional"},
+ "a1-31":{1:"Pátio e torretas",3:"Jardim e gerador",6:"Estufa",9:"Escolha de caminho",10:"Bernard · opcional",12:"Porão e cajado · opcional",14:"Retorno a Omeluum",17:"Comércio na colônia"},
+ "a1-32":{1:"Espectador",2:"Bulete",3:"Duergar"},
+ "a1-34":{1:"Confronto",3:"Ídolo",5:"Recompensa de Mol"},
+ "a1-36":{1:"Halsin",2:"Víscera",3:"Minthara",4:"Dror Ragzlin",5:"Tesouro e pátio",7:"Refugiados"},
+ "a1-40":{1:"Desembarque",2:"Metal de Dammon",3:"Preparar o resgate",5:"Pólvora",7:"Nere e os gnomos"},
+ "a1-41":{1:"Minério e moldes",3:"Primeira fundição e Troz",5:"Recolher o saque",6:"Segunda fundição"},
+ "a1-43":{1:"Vitral",2:"Armas",4:"Brasão",5:"Elmo · opcional"},
+ "a2-1":{1:"Última Luz",2:"Comércio e resgate",4:"Motor e forja"},
+ "a2-9":{1:"Preparar diálogos",2:"Taverna",3:"Pedágio",4:"Casa de Cura"},
+ "a2-10":{1:"Art e o alaúde",3:"Portal de Halsin",4:"Oliver"},
+ "a2-11":{1:"Libertação",3:"Barco",4:"Cais e recompensa"},
+ "a2-12":{1:"Mausoléu",2:"Estátua",3:"Balthazar",4:"Cofre"},
+ "s2-1":{1:"Corredor",2:"Furtividade",3:"Reflexo",4:"Fé",5:"Biblioteca",7:"Ponto sem volta"},
+ "a2-16":{1:"Zevlor",2:"Mizora",3:"Ketheric e Myrkul",5:"Saque e portal"},
+ "a3-1":{1:"Comércio",2:"Circo",3:"Cartas e Tara",5:"Brinquedos",7:"Homicídio no templo",9:"Gnomos"},
+ "a3-2":{1:"Entrada",2:"Danthelon",3:"Fraygo",4:"Passe",6:"Coroação"},
+ "a3-3":{1:"Docas",2:"Fogos",3:"Família de Gortash",4:"Guilda",5:"Banco",7:"Cisterna e Minsc",9:"Casa do Pesar"},
+ "a3-6":{1:"Helsik",3:"Ritual",4:"Arquivo e convite",6:"Amuleto"},
+ "a3-8":{1:"Haarlep",2:"Senha",3:"Martelo ou contrato"},
+ "a3-7":{1:"Salvar Esperança",3:"Raphael e saída"},
+ "a3-9":{1:"Anel",2:"Senha",3:"Porta",4:"Ritual"},
+ "a3-10":{1:"Voss e a espada",3:"Acesso ao submarino",5:"Trono de Ferro"},
+ "a3-11":{1:"Volo",2:"Gondianos",4:"Titã e desligamento"},
+ "a3-14":{1:"Prova de vinho",2:"Figaro",3:"Tribunal",5:"Templo e emboscada",7:"Orin"},
+ "a3-15":{1:"Ponto sem volta",2:"Prisma",3:"Salão Superior"}
+};
+// O número de um pino auxiliar é local ao visualizador, nunca uma coordenada.
+const instructionPins={
+ "s1-1":[2,null],"a1-4":[0,1,2,4],"a1-11":[0,1,1,2],"a1-16":[null,1],"a1-21":[null,null,null,1],
+ "a1-25":[1,null,null,null,null,null,2,3],"a1-26":[null,null,4],
+ "a1-30":[null,1,4,4,4,2,3,3,5],"a1-31":[null,null,null,null,null,10,10,10,10,11,11,7,7,"a1-30-d3","a1-30-d3","a1-30-d3","a1-30-d3"],
+ "a1-32":[null,8,9],"a1-34":[0,1,null,null,2],"a1-36":[7,4,5,null,8,9,7],
+ "a1-38":[11,null,13],"a1-40":[null,null,null,0,1,1,2,2],"a1-41":[null,3,7,7,7,7],
+ "a1-43":[null,1,2,null,3],"a1-44":[4,5],"a2-1":[null,0,null,3,3,5],
+ "a2-7":[null,0],"a2-9":[null,0,1,2],"a2-10":[0,2,null,3,3],"a2-11":[null,4,null,null,1],"a2-12":[null,null,null,0,0],
+ "s2-1":[null,3,4,5,6,6,7],"a2-16":[null,1,null,null,"a2-15-d0"],
+ "a3-1":[0,1,4,2,null,5,6,6],"a3-2":[7,3,8,9],"a3-3":[null,null,4,null,0,0,5,5,1,1],
+ "a3-6":[3,3,3,0,0,0,0],"a3-8":[2,4,5],"a3-9":[6,7,0],
+ "a3-10":[2,2,8,8,null,1],"a3-11":[9,10,10],"a3-14":[11,12,13,14,15,16,null]
+};
+function pinFor(id,index){
+ const key=instructionPins[id]?.[index];
+ return typeof key==="number"?id+"-d"+key:key||id;
+}
+function destinationLabel(p){
+ return p.label==="Eldritch Rune"?"Runa Preternatural":gameName(p.label)
+}
+function stepContext(s){
+ const note=returns[s.id];
+ return (note?`<div class="return-note"><b>${note[0]}</b> · ${note[1]}</div>`:"")+fallbackFor(s)
+}
+function destinations(s,locations){
+ const places=locations.filter(p=>p.step===s.id);
+ if(s.id==="a3-10")places.sort((a,b)=>[2,8,1].indexOf(+a.id.split("-d")[1])-[2,8,1].indexOf(+b.id.split("-d")[1]));
+ return places.length?`<div class="locate-list">${places.map(d=>`<button type="button" data-place="${d.id}">${esc(destinationLabel(d))}</button>`).join("")}</div>`:""
+}
+
+// Recomendações condicionais. Marcar um passo nunca significa que um NPC morreu.
+const fallbackItems={};
+function recovery(keys,verdict,plan,source){
+ for(const k of keys.split(" "))fallbackItems[k]=[verdict,plan,source];
+}
+const beforeShadow="Volte antes de aceitar a entrada no Pendor das Sombras, no passo 14 do Ato 2. ";
+const beforeCity="Volte antes de seguir para Baldur’s Gate no fim do Ato 2. ";
+const beforeBoat="Volte antes de embarcar para o Tanque Mórfico no passo 15. ";
+recovery("everburn","Só no prólogo","Se Zhalk resistiu e ainda há tempo, repita Comando com outro espaço disponível. Já saiu pelo transponder? Não há retorno ao Nautiloide. Use a espada inicial de Lae’zel e prossiga.");
+recovery("lostvoices haste bracers luminous_armour underdog staffbless","Enquanto houver acesso",beforeShadow+"Confira o recipiente ou o chão no destino indicado. Se estiver vazio, procure primeiro nas mochilas dos aliados, no baú do acampamento e no último comerciante a quem vendeu.");
+recovery("safeguard","Enquanto Dammon estiver no santuário","Procure Dammon na forja antes da partida dos refugiados. Se ele já partiu, a venda desse escudo em outro ato não está confirmada. Mantenha o escudo inicial de Umbralma.");
+recovery("whisper","Muda de vendedor","Enquanto Volo estiver preso, procure Grat no pátio se ainda for amigável. Depois do resgate, procure Volo no acampamento e use Trocar durante o diálogo. O anel é único. Grat deixa de vendê-lo quando Volo parte.");
+recovery("spellsparkler","Escolha única","Se ainda há tempo, abra a saída da estalagem e fale com Florrick no pátio. Se morreu ou você escolheu outra arma, a conversa não oferece nova escolha. Mantenha o cajado atual e não conte com as cargas elétricas.");
+recovery("mistystep","Verifique a primeira fonte acessada","Veja o baú junto à cama de Víscera e a troca com Omeluum após o exame. Só existe uma cópia, na primeira das duas fontes acessada. Se já a recolheu, não espere outra no segundo local.");
+recovery("restoration","Alternativa no Ato 3","Se perdeu a compra com Derryth, entre no banco na Cidade Baixa no passo 3. Desça o primeiro lance de escadas e examine o baú Private Stash na sala a leste, X −85, Y −185. Confira permissões e visão dos guardas antes de mexer nele.");
+recovery("caustic genial","Depende do comerciante",beforeShadow+"Reabra a troca com o vendedor indicado na colônia. Se já saiu da região em definitivo, a venda da peça em outro ato não está confirmada.");
+recovery("speed","Se entregou as botas","Se Thulla ainda vive, cure-a e peça a recompensa. Se devolveu a peça à sargento Thrinn em Forjatroz e ela morreu no conflito, procure no saque de Thrinn. Não conte com um segundo par.");
+recovery("stormy","Falhar nos testes ainda permite avançar","Confira o diário e o poder Survival Instinct. Os testes da poção mudam os efeitos temporários. Termine o exame, fale de novo com Omeluum e abra Trocar. Se a negociação do anel ainda estiver aberta, conclua o diálogo e confira a loja. Faltam fungos? Volte à estufa, uma subida acima do gerador. Compre antes do Pendor das Sombras. No Ato 3, mesmo resgatado, Omeluum não volta a negociar.","Help_Omeluum_Investigate_the_Parasite");
+recovery("hellrider","Depende de Zevlor","Se a investigação terminou, volte à câmara de Zevlor para receber as luvas. Se ele morreu e o corpo ainda está acessível, confira o saque. Se os refugiados já partiram, uma nova entrega da recompensa não está confirmada.");
+recovery("ringprot","O pedido precisa existir antes do fim do rito","Confira no diário se Mol já pediu o ídolo. Com a missão ativa e o ritual interrompido, entregue a ela antes da partida dos tieflings. Se o rito terminou antes do pedido, não dá para iniciar a missão. Não roube o ídolo por esse anel.","Steal_the_Sacred_Idol");
+recovery("justice crusher nightwalkers grymskull","Depende de conseguir saquear",beforeShadow+"Se o portador caiu, procure o corpo ou a bolsa de saque no local da luta. Se caiu em um abismo ou partiu com o item, não há outra fonte confirmada. Não arrisque o grupo para recuperar a peça.");
+recovery("hair","Acordo único no covil","Falhar em exigir os dois prêmios pode deixar só uma escolha. Se Ethel morreu sem entregar o cabelo ou a negociação acabou sem o item, não conte com o bônus. Confira seu Carisma real na ficha antes de distribuir os próximos pontos.");
+recovery("adam_scale adam_splint","Até esgotar o mithral","Confira os dois veios e o inventário. Com minério disponível, ejete o molde anterior, insira o correto e faça outra fundição. Só há dois minérios no jogo. Se gastou ambos, não há terceira fundição.","The_Adamantine_Forge");
+recovery("holylance belligerent blood","Depende do estado do mosteiro",beforeShadow+"Se o local continua de pé, entre pelo caminho conhecido. Se foi destruído, não conte com acesso ao saque. Não acione a arma do mosteiro para tentar corrigir a missão.");
+recovery("unseen","Antes da hostilidade do Criadouro","Visite Jeera antes de confrontar a capitã. Se a loja já fechou, o saque da comerciante não garante o estoque completo. Mantenha a arma anterior de Lae’zel.");
+recovery("cloakprot harpers evasive","Enquanto a loja estiver disponível",beforeCity+"Vá à Última Luz e procure o vendedor indicado. Se a proteção caiu, confira a sobrevivência do comerciante. Não há reposição garantida em Baldur’s Gate.");
+recovery("flawed_helm flawed_gloves","Se Dammon sobreviveu","Se os testes de Kith falharam, tente comprar a liga antes de deixar Forjatroz. Com ferro avulso, priorize o motor de Karlach. Volte a Dammon na Última Luz e peça novas peças. O elmo é a segunda peça e as luvas a terceira. Se ele morreu, não há substituto confirmado.","Dammon");
+recovery("coruscation luminous_gloves mental callous","Enquanto houver acesso",beforeCity+"Use o destino do baú. Se a área ficou hostil, examine a maldição e o caminho de volta antes de entrar. Depois da viagem à cidade, não há retorno ao Ato 2.");
+recovery("sentinel fistbreaker halberd","Antes do ataque às Torres","Com as Torres ainda neutras, procure Lann Tarv no térreo antes de entrar no Pendor. Depois da hostilidade, comprar dele pode ser impossível. O saque não garante todo o estoque.");
+recovery("thunderskin","Segunda chance no Ato 3","Se não comprou a capa nas Torres, procure Araj Oblodra na loja Crimson Draughts na Cidade Baixa, X −92, Y −78. Confira a troca se ela estiver lá.");
+recovery("potent","Depende do resgate","Se a prisão ainda está ocupada, volte antes do Pendor, liberte o grupo e fale com Alfira na Última Luz. Se os prisioneiros morreram ou Alfira não sobreviveu, não conte com o manto. Mantenha a peça atual e confira se ela permite Armadura Arcana.","Rescue_the_Tieflings");
+recovery("ketheric","Antes de sair da Colônia","Ketheric fugiu do telhado? Continue até Myrkul. Depois da vitória, volte à plataforma e saqueie o corpo antes de usar o portal. Se já saiu, o retorno à arena não está confirmado. Mantenha o Escudo de Defesa se o obteve.");
+recovery("displacement horns legacy persistence","Enquanto o vendedor estiver disponível",beforeBoat+"Confira a loja indicada e o ouro. Se o vendedor morreu, não há segunda loja confirmada para esta peça.");
+recovery("birthright","Confira os dois vendedores","Antes da luta na torre, confira Rolan ou a projeção de Lorroakan no térreo. Se nenhum estiver disponível, mantenha o elmo anterior. Não transfira o Elmo Quebra-punhos antes de obter o chapéu.");
+recovery("regen","O estoque depende de Rolan","Se Rolan morreu, confira a projeção de Lorroakan. Se só Lorroakan morreu, procure Rolan logo após a luta na Torre de Ramazith. O anel pode desaparecer do inventário dele. Sem ambos, fica indisponível.");
+recovery("greaterhealth helldusk_gloves helldusk_armour","Confira antes de sair da casa","Confira o pedestal ou o corpo do portador indicado. Se Haarlep fugiu, não conte com as luvas. Se já voltou à loja, a recuperação posterior de cada peça não foi confirmada. Não sacrifique o contrato nem o grupo pelo saque.");
+recovery("silversword","Enquanto Voss estiver disponível","Se não recebeu a espada na Travessia, combine o encontro com Voss e mostre o Martelo Órfico nos esgotos, X −70, Y 828. Se ele morreu, confira o saque. Não confunda o resgate de Omeluum com essa entrega.");
+recovery("helldusk_boots","Enquanto a fortaleza estiver acessível",beforeBoat+"Mesmo após a luta com Gortash, confira o baú dourado trancado no último andar. Verifique armadilhas e use o especialista em fechaduras.");
+const fallbackSteps={
+ "a1-22":["Errou a resposta ao espelho?","Saia do trajeto da esfera de fogo. Quando ela voltar ao espelho, inicie a conversa de novo. O questionário pode ser repetido. Se leu o Diário Sombrio, há também uma tentativa de se passar por Ilyn Toth com Persuasão CD 15.","Ornate_Mirror"],
+ "a1-28":["Os disparos ainda estão ativos?","Volte para dentro do posto sem se expor ao portão. Mire à distância na pedra luminosa no topo do cajado da estátua de Selûne. Confirme que a luz se apagou antes de mandar o grupo sair.","Sel%C3%BBnite_Outpost"],
+ "a1-34":["Kagha recusou mudar de lado?","Derrote os Druidas das Sombras e os inimigos que se juntarem a eles. Mesmo se Kagha morrer nesse confronto, confira no diário se o ritual foi interrompido. Fale com Zevlor e só volte ao ídolo se Mol já fez o pedido.","Investigate_Kagha"],
+ "a1-36":["O acampamento inteiro ficou hostil?","Após a morte de Dror Ragzlin, isso ocorre mesmo em furtividade. Confira os líderes restantes no diário. Saia do combate se for possível e viaje por um ponto de rota fora do pátio. Não volte a Grat esperando poder negociar.","Defeat_the_Goblins"],
+ "a1-41":["O martelo não feriu Troz?","Examine o chefe. Mantenha os aliados fora da lava e do centro. Acione a válvula de novo e atraia Troz para o disco com um pé na lava. Espere aparecer o estado Superheated antes de puxar a alavanca. É possível acertar os controles à distância.","Grym"],
+ "a1-43":["Perdeu uma arma cerimonial?","Use uma arma comum do mesmo tipo no altar e confira se acendeu. Busque o brasão na bolsa atrás do painel. Sem ele, deixe a maça no pedestal da câmara secreta até conseguir voltar.","Find_the_Blood_of_Lathander"],
+ "a1-44":["A barreira não baixou?","Confira a mochila de quem pegou o fragmento githyanki de Therezzyn ou procure no corpo dela se houve luta. Insira-o no dispositivo em X 1390, Y −757. Se ela ainda estiver disposta a conversar, mostrar o artefato também permite a passagem.","The_Githyanki_Warrior"],
+ "a1-45":["Vlaakith já apareceu?","Se ainda pode escolher uma resposta, aceite ouvir as ordens e evite provocá-la ou sondar sua mente. Se ela já lançou Desejo e encerrou a partida, não existe recuperação dessa campanha no Honra.","Vlaakith"],
+ "a1-46":["Puxou a maça sem o brasão?","Você tem quatro rodadas. Se trouxe o brasão, insira-o agora no pedestal para desativar a armadilha. Sem ele, destrua as quatro máquinas solares. Para sair do campo de força, use Passo Nebuloso ou destrua a fonte sob a plataforma em X 1063, Y −788. Se precisar evacuar, use o portal para o teto e saia do mosteiro antes da explosão.","Find_the_Blood_of_Lathander"],
+ "a2-1":["Dammon não está na forja?","Confira o estábulo da Última Luz e o resultado do resgate dos refugiados. Se Dammon morreu, não há outro mecânico para o motor de Karlach. Siga com a armadura anterior e dispense as encomendas que ficaram sem entregar.","Dammon"],
+ "a2-7":["As Torres ficaram hostis?","Confira o diário e o estado dos guardas. Se o ataque às Torres já começou, não tente reabrir as lojas no meio da luta. As compras de Lann Tarv ficam comprometidas. Para a capa, confira a alternativa de Araj no Ato 3.","Infiltrate_Moonrise_Towers"],
+ "a2-12":["Deixou Balthazar vivo?","Se ainda não entrou no Pendor, volte à sala dele na Manopla de Shar e resolva o confronto ali. Se já atravessou, prepare-se para reencontrá-lo perto da Canção da Noite. Afaste os aliados das bordas antes da conversa.","Balthazar"],
+ "a2-15":["Ketheric sumiu sem deixar o escudo?","A fuga no telhado faz parte do combate. Descanse em segurança, atravesse a ponte estreita do telhado e desça pela abertura da torre. A segunda luta e o saque ficam na Colônia, no passo 17.","Defeat_Ketheric_Thorm"],
+ "a3-2":["Já chegou à Cidade Baixa sem a coroação?","Com a fortaleza ainda neutra, volte ao salão de audiências antes de desativar a Vigília. Assista à cerimônia e, com Wyll recrutado, fale com Mizora e descanse para resolver a proposta antes do submarino. Recusar o pacto ainda permite salvar o duque.","Rescue_the_Grand_Duke"],
+ "a3-5":["A loja de Dammon está vazia?","Vá à Forja dos Nove, na Cidade Baixa. Se o ferreiro não sobreviveu aos atos anteriores, não há substituto confirmado para essas vendas. Mantenha o equipamento anterior de Lae’zel e Umbralma.","Dammon"],
+ "a3-6":["O portal não abriu ou faltou o disfarce?","Recolha os componentes que não acenderam e recoloque-os nas pontas corretas. A ordem não importa. Se já entrou e Esperança não ajudou, procure roupas de devedor nos guarda-roupas de mogno do corredor circular.","House_of_Hope"],
+ "a3-8":["Ficou sem a chave de Haarlep?","Examine o retrato a oeste da cama com outro aliado se necessário. Detecte a armadilha (Percepção CD 18), desarme-a (Prestidigitação CD 20) e use o botão. A fechadura do cofre aceita ferramentas de ladrão (CD 25). Leia o bilhete para obter a senha.","House_of_Hope"],
+ "a3-7":["O alarme disparou antes de libertar Esperança?","Com o martelo, vá ao alçapão a leste, ao sul dos portais externos, antes de tentar sair da casa. Equipe o Martelo Órfico e quebre os dois cristais. Se o diário já deu o resgate por perdido, prepare a saída sem contar com as curas dela.","Save_Hope"],
+ "a3-12":["Enfrentou Gortash antes do resgate?","Se Gortash já morreu, a prisão foi destruída. Não há nova viagem de submarino. Confira o diário e o acampamento. Se Wyll aceitou o pacto de Mizora para salvar o pai, ela pode trazê-lo de volta. Isso não recupera os outros reféns.","Rescue_the_Grand_Duke"],
+ "a1-2":["Zhalk resistiu?","Dedique o turno do aliado mais próximo ao transponder. Marque o passo ao terminar a tentativa. Se saiu sem a espada, dispense apenas o item.","Escape_the_Nautiloid"],
+ "a1-4":["Gale morreu?","Afaste quem estiver sofrendo dano da aura. Use Revivificação, a missão de ressurreição de Gale ou Funestus antes de descansar. Não espere o último descanso.","In_Case_of_Death..."],
+ "a1-12":["Mirkon não sobreviveu?","Sem a senha dele, ajude outras crianças, por exemplo Arabella. Procure Doni e confira se Mol aceita conversar antes de encerrar o rito. Se Mirkon morreu, o resgate dele não pode ser repetido.","Steal_the_Sacred_Idol"],
+ "a1-13":["Arabella morreu?","A libertação no santuário foi perdida. Não planeje os encontros posteriores com ela. Para se aproximar de Mol, tente salvar Mirkon se a missão ainda estiver aberta.","Save_Arabella"],
+ "a1-19":["Barcus foi arremessado?","Se morreu ao soltar o freio, não há novo resgate no moinho. Siga com o resgate dos demais gnomos de Forjatroz sem contar com Barcus.","Rescue_the_Gnome"],
+ "a1-25":["Volo sumiu do pátio?","Veja a jaula de Gribbo na Capela. Se já abriu a grade, procure Volo no acampamento. A cirurgia é opcional. Se ele morreu, não conte com o olho.","Rescue_Volo"],
+ "a1-31":["Faltou um fungo ou falhou no exame?","Procure os dois ingredientes nas mochilas, nas prateleiras e junto à parede da estufa. Com um de cada, volte a Omeluum sem enfrentar Bernard. Falhou nos testes da poção? Confira o poder Survival Instinct com quem a bebeu e o fim da investigação no diário. Termine a conversa sobre o anel e abra Trocar. Compre as botas antes de entrar no Pendor das Sombras. Omeluum não negocia no Ato 3.","Help_Omeluum_Investigate_the_Parasite"],
+ "a1-37":["Ethel morreu antes de negociar?","O cabelo depende do acordo. Se Mayrina vive, ainda é possível falar com ela. Confira o quarto da bruxa e procure a varinha para a decisão junto ao caixão. Não mate a sobrevivente para tentar reabrir o acordo.","Save_Mayrina"],
+ "a1-40":["Nere morreu no desabamento?","Confira o diário e os sobreviventes no local. Uma morte já registrada não é revertida por quebrar os escombros. Veja se o corpo ainda pode ser saqueado e siga para a forja sem presumir que os gnomos foram salvos.","Save_the_Grymforge_Gnomes"],
+ "a2-3":["Isobel foi levada?","Conclua a luta, confira os sobreviventes e procure Jaheira. Não presuma que a proteção da estalagem voltou. Reavalie as compras com Dammon e a recompensa de Alfira antes de avançar.","Resolve_the_Abduction"],
+ "a2-10":["O portal de Halsin caiu?","Se o diário registrou a perda de Halsin na travessia, não conte com uma nova tentativa. A história principal pode seguir, mas a cura da maldição fica comprometida.","Lift_the_Shadow_Curse"],
+ "a2-11":["Não encontrou os prisioneiros?","Se já fugiram, confira o cais e a estalagem. Se o diário encerrou o resgate após entrar no Pendor, voltar à prisão não recupera os mortos. Não marque o manto sem recebê-lo.","Rescue_the_Tieflings"],
+ "s2-1":["Entrou no Pendor sem terminar os resgates?","Consulte o diário. O acesso ao Ato 1 se fecha e há perdas irreversíveis na prisão. Não insista em atravessar os avisos para voltar ao Ato 1. Prossiga com os sobreviventes.","Shadowfell"],
+ "a3-3":["Minsc caiu?","Se ele está inconsciente, confirme que Jaheira está disponível e defenda Minsc na conversa com o Imperador. Se morreu ou perdeu Jaheira, não conte com o recrutamento. Siga para as outras missões da Cidade Baixa.","Aid_the_Underduke"],
+ "a3-10":["Ficou alguém para trás?","Enquanto o contador corre, use Ajudar em Omeluum e o teleporte dele. Garanta uma volta ao submarino. Depois da destruição não há segunda viagem de resgate. Confira os sobreviventes antes de entrar na Fundição.","Iron_Throne"],
+ "a3-14":["Dolor escapou da prova de vinho?","Vá à alfaiataria de Figaro e interrompa o ataque. Se Dolor já caiu, procure no corpo a bolsa de mãos e leia o papel com a senha. A fuga inicial não encerra a investigação.","Investigate_the_Murders"]
+};
+for(const [dest,source] of Object.entries({"a1-14":"ringprot","a1-15":"hellrider","a1-17":"spellsparkler","a1-30":"stormy","a2-8":"potent","a2-16":"ketheric","a3-4":"regen"}))fallbackSteps[dest]=fallbackItems[source];
+// Um caminho de saída por passo, além das alternativas específicas dos itens.
+// Onde a missão não é repetível, a orientação trata de como continuar a rota.
+Object.assign(fallbackSteps,{
+ "s1-1":["A cápsula não abriu?","Ainda na nave, transfira a runa a quem vai usar o painel. Se já caiu na praia, procure Umbralma na porta da cripta. Passou por lá sem falar com ela? Confira também o Santuário Esmeralda. Perder o resgate não impede o recrutamento.","Shadowheart"],
+ "a1-1":["Os baús não seguraram os reforços?","Não volte para reposicioná-los durante a luta. Separe um integrante para avançar ao transponder e abandone a tentativa da espada se a equipe ficar exposta.","Escape_the_Nautiloid"],
+ "a1-3":["Poucos turnos sobrando?","Selecione quem está mais perto do console, use Disparada para avançar e interaja assim que alcançar o comando. Não espere o restante do grupo. Se a contagem já encerrou a partida, não há nova tentativa no Honra.","Game_Over"],
+ "a1-5":["A porta não abriu?","Em vez de insistir na mesma fechadura, examine a trilha externa da capela até o alçapão ou use a entrada de cima. Se os saqueadores estão hostis, saia da linha de visão e só tente outra entrada depois de sair do combate.","Explore_the_Ruins"],
+ "a1-6":["A armadilha disparou?","Entre no modo por turnos, retire os aliados do fogo e do óleo e procure o botão do pilar com o personagem mais próximo. Se não houver passagem segura, recue. Volte para saquear quando conseguir neutralizar o mecanismo.","Explore_the_Ruins"],
+ "a1-7":["Não percebeu o botão?","Leve outro aliado até a parede perto da estátua para tentar a Percepção com ele. Se a passagem continuar oculta, procure Funestus no acampamento mais tarde. O amuleto continuará exigindo entrar na sala.","Withers"],
+ "a1-9":["Confirmou escolhas erradas?","Fale de novo com Funestus no acampamento e peça para mudar de classe, com 100 po disponíveis. Se só errou a lista preparada, abra o grimório fora de combate e troque as preparadas sem pagar um novo reset.","Withers"],
+ "a1-10":["Wyll não está no portão?","Se sobreviveu, procure a área de treino das crianças depois de entrar no santuário. Confira também o acampamento se já recrutou Karlach. Wyll não ocupa uma vaga obrigatória nesta formação.","Wyll"],
+ "a1-16":["Karlach não entrou no grupo?","Se o grupo está cheio, libere a vaga de Gale no acampamento e volte à Estrada Elevada. Se Karlach recusou após o massacre do santuário ou a conclusão do Rito dos Espinhos, não conte com recrutamento posterior. Use a opção de manter Gale e conclua o passo sem simular a troca.","Karlach"],
+ "a1-18":["Os guardas notaram você?","Se ainda há diálogo, tente a opção com seu melhor bônus. Se virou combate, recue para fora da vila e volte pelo norte quando for seguro. O moinho e o porão continuam sendo objetivos separados.","Blighted_Village"],
+ "a1-20":["Sem trombeta ou sem reforços?","Confira se Grumo está vivo e se ainda está no Ato 1. Não baseie o combate na convocação. Se os ogros morreram, a trombeta não os ressuscita. A rota prossegue sem eles.","Lump_the_Enlightened"],
+ "a1-23":["Não encontrou a carta?","Leve outro integrante à fenda da árvore e confira as mochilas de quem abriu o recipiente. Se o ritual já terminou, confira o diário antes de insistir na exposição de Kagha. Não presuma que ainda dá para aceitar o pedido de Mol.","Investigate_Kagha"],
+ "a1-24":["A passagem ficou hostil?","Saia da visão dos guardas e recue se a fuga estiver habilitada. Antes de voltar, examine se a hostilidade é temporária. Não conte com compras de Grat em um acampamento hostil. Se Volo ainda estiver preso, procure a jaula na Capela.","Goblin_Camp"],
+ "a1-27":["Os discos saíram da posição inicial?","Há uma alavanca oculta em X 442, Y 64. Aproxime um aliado com Percepção para revelá-la (CD 15) e abra a trava com ferramentas de ladrão (Prestidigitação CD 15). Se falhar, tente outro aliado ou retome os discos pela posição final.","Defiled_Temple"],
+ "a1-29":["A Bulete fugiu?","Não persiga pelo abismo. Reagrupe no posto, encerre o combate e avance à colônia. Examine as escamas se ela reaparecer. A rota oferece outra passagem pela região no passo 33.","Diamond_Scales"],
+ "a1-32":["Quer evitar um dos combates?","Confira o diário de Spaw antes de embarcar. Evitar o Espectador ou a Bulete não impede a volta à superfície. Se ainda quer encontrá-los, volte antes do Pendor e não siga um inimigo em fuga para uma borda.","Shadowfell"],
+ "a1-33":["Já embarcou?","Se já ouviu Nere, resolva o desabamento antes de viajar ou descansar. Quando for seguro, volte ao santuário e confira a carta de Kagha. Embarcar e entrar no Pendor das Sombras são cortes diferentes.","Time_sensitive_activities"],
+ "a1-38":["Esqueceu a ametista?","Volte pelo poço da vila e procure no piso do covil em X −550, Y −350. Se não pretende ler a Necromancia de Thay, guarde o livro e siga. A leitura não é necessária para embarcar para Forjatroz.","Necromancy_of_Thay"],
+ "a1-39":["Falta uma entrega?","Antes de partir confira Mol no esconderijo, Zevlor e o diário dos refugiados. Se já partiram, não conte com a entrega do ídolo. Prepare a pólvora e faça o descanso antes de acionar a urgência de Nere.","Time_sensitive_activities"],
+ "a1-42":["Usou o elevador por engano?","Antes de entrar no Pendor das Sombras, ainda é possível voltar às áreas do Ato 1 pelo mapa fora de combate. Confira o diário primeiro. Voltar de região não desfaz missões já encerradas.","Shadowfell"],
+ "a1-47":["Esqueceu algo no Ato 1?","Use Coletas para localizar o item e verificar se o vendedor ou o acesso ainda existe. Volte antes do Pendor. Não insista em retornar ao Ato 1 depois dos avisos do jogo.","Game_Over"],
+ "a2-5":["Perdeu a lanterna ou a bênção?","Se os Harpistas recolheram a lanterna, fale com Isobel. Se já libertou a fada, use o sino. Outra lanterna fica no quarto de Balthazar nas Torres, se já consegue chegar lá em segurança. Não tente atravessar as sombras densas só com uma tocha.","Moonlantern"],
+ "a2-9":["Um dos diálogos virou combate?","O fracasso de uma conversa não determina as outras. Consulte a reação daquele Thorm, disperse o grupo e preserve uma saída. Após Malus, procure o alaúde no saque para poder acordar Art.","Lift_the_Shadow_Curse"],
+ "a2-13":["Não conseguiu convencer Yurgir?","Se o combate já começou, confira quem está Caçado e evite agrupar os aliados junto das bombas. Se vencer, procure a Gema Umbral perto da cama. O fracasso no diálogo não impede recolher a gema.","Kill_Raphael%27s_Old_Enemy"],
+ "a2-14":["Jaheira caiu?","Se estiver apenas caída, use Ajudar ou cura antes do próximo ataque. Se morreu antes de se tornar companheira e não pode ser revivida, prossiga pelas Torres sem presumir que poderá recrutar Minsc.","Aid_the_Underduke"],
+ "a3-1":["Tara incendiou as cartas?","Se ela foi embora sem incendiá-las, saqueie o ninho no telhado e volte a Danzo. Se as cartas foram destruídas, não há outra cópia confirmada. Continue as investigações dos brinquedos e do templo separadamente.","Find_the_Missing_Letters"],
+ "a3-9":["Astarion foi capturado?","Alcance o círculo dele e use Ajudar antes do início do quarto turno. Verifique se ele voltou à ordem de iniciativa como aliado livre. Se o ritual o consumiu, a morte é permanente e Funestus não resolve.","Cazador_Szarr/Combat"],
+ "a3-11":["Toobin morreu e você não tem a bomba?","Use Falar com Mortos em Toobin e pergunte como destruir a Vigília. Se o corpo não responder, leia Property of Zanner Toobin, que ele carregava, e The Many Faces of Gond, na estante da área cirúrgica antes do Titã. Confira o código no Neurocitor. Se já tem a bomba de Wulbren, pode usá-la ali depois do resgate.","Disable_the_Steel_Watch"],
+ "a3-13":["Entrou na Via do Draco?","Se ainda não iniciou o confronto, volte pelo acesso da prisão, saia da zona de perigo e viaje à Cidade Baixa. A rota de Orin não exige a vitória sobre Ansur. Se já está lutando, não presuma que a fuga estará disponível.","The_Wyrmway"],
+ "a3-15":["Não tem o Martelo Órfico?","Antes do barco, volte à Casa da Esperança se ainda puder fazer essa missão. Já no prisma, não rompa com o Imperador sem saída. Se ele partiu e Raphael ainda oferece o acordo como última opção, recusá-lo pode encerrar a partida.","Game_Over"],
+ "a3-16":["O dragão fechou a passagem?","Use as rampas laterais e mobilidade para manter o portador das pedras vivo. Não gaste a rodada inteira tentando matar o dragão. Proteja a canalização até o próximo turno do aliado ilitide.","Karsus%27_Compulsion"],
+ "a3-17":["Seu dano não está funcionando?","Examine as imunidades desta rodada antes de gastar mais ataques. Alterne o tipo de dano e saia das plataformas marcadas. Se a contagem terminar sem vitória não há retorno à cidade para preparar outra tentativa.","The_Netherbrain/Combat"]
+});
+
+const itemArticle=key=>encodeURIComponent(IT[key][5].replaceAll(" ","_"));
+const galeOption='<button type="button" class="btn" data-gale-opt></button>';
+function fallbackBox([title,body,source],key,extra=""){
+ return `<details class="recovery"><summary>Se deu errado · ${esc(title)}</summary><p>${esc(body)} ${source?wikiSource(source,"Missão na Wiki"):""} ${key?wikiSource(itemArticle(key),"Item na Wiki"):""} ${key==="stormy"?wikiSource("Omeluum","Omeluum"):""}</p>${extra}</details>`;
+}
+function fallbackFor(s){
+ const info=fallbackSteps[s.id];
+ const key=info&&Object.keys(fallbackItems).find(k=>fallbackItems[k]===info);
+ const rows=(s.items||[]).filter(([,k])=>k!==key);
+ const extra=rows.map(([,k])=>`<p><button class="btn" data-quest="${k}" data-recover type="button">${esc(IT[k][0])} · Ver alternativa</button></p>`).join("");
+ if(info)return fallbackBox(info,key,s.id==="a1-16"?galeOption:extra);
+ if(!rows.length)return "";
+ if(rows.length===1)return fallbackBox(fallbackItems[rows[0][1]],rows[0][1]);
+ return `<details class="recovery"><summary>Se deu errado · alternativas de coleta</summary>${extra}</details>`
+}
+
+// O lugar da caixa é histórico. O passo de coleta pode vir depois.
+const transfers={"a1-31":"stormy","a2-16":"ketheric"};
+const deliveryByItem=new Map(Object.entries(transfers).map(([id,key])=>[key,id]));
+function collectionPoint(key,step){
+ const row=itinerary[equipmentOrder.get(deliveryByItem.get(key)||step.id)];
+ return row.act+" · "+(row.step===step?"Passo ":"Coleta no passo ")+row.n;
+}
+function returnItem(s){
+ const key=transfers[s.id];
+ if(!key)return "";
+ const source=ACTS.flatMap(a=>a.parts.flatMap(pt=>pt.steps)).find(row=>row.items?.some(r=>r[1]===key));
+ const [tick,,owner]=source.items.find(r=>r[1]===key);
+ return `<section class="handover"><b>${key==="stormy"?"Após a compra com Omeluum · passo 32":"Após saquear Ketheric · passo 17"}</b>
+ <button type="button" data-quest="${key}"><img loading="lazy" src="itens/${key}.png" alt="">${esc(IT[key][0])} · ${NAMES[owner]}</button>
+ <div data-register="${tick}"></div></section>`
+}
+
 function walkthrough(s){
- const steps=s.p.map(x=>`<li><p>${fmt(x)}</p></li>`).join("");
- const ref=s.wiki?`<a class="step-ref" href="https://bg3.wiki/wiki/${s.wiki}" target="_blank" rel="noopener noreferrer">Detalhes na BG3 Wiki (inglês) ↗</a>`:"";
- return `<ol class="step-how">${steps}</ol>${ref}${s.id==="a2-16"?`<aside class="hazard"><strong>Saída do Ato 2 · defesa do prisma</strong> ${portal} ${wikiSource("Help_Your_Protector")}</aside>`:""}`;
+ const steps=s.p.map((x,i)=>{
+  const chapter=chapters[s.id]?.[i+1];
+  return `<li data-pos="${i}">${chapter?`<strong class="chapter">${esc(chapter)}</strong>`:""}<p>${fmt(x)}</p></li>`
+ }).join("");
+ const ref=s.wiki?`<a class="step-ref" href="https://bg3.wiki/wiki/${s.wiki}" target="_blank" rel="noopener noreferrer">Detalhes na BG3 Wiki (inglês)</a>`:"";
+ return `<ol class="step-how">${steps}</ol>${ref}${s.id==="a2-16"?`<aside class="hazard after-path"><strong>Saída do Ato 2 · defesa do prisma</strong> ${portal} ${wikiSource("Help_Your_Protector")}</aside>`:""}`;
 }
 function stepHtml(s,n,point,locations=[]){
  const its=s.items||[];
- const links=locations.filter(p=>p.step===s.id&&!p.items.length);
- const locateList=links.length?`<div class="locate-list">${links.map(d=>`<button type="button" data-place="${d.id}">${esc(d.label)}</button>`).join("")}</div>`:"";
- return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img loading="lazy" src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${briefing(s)}${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}Ver no mapa</button>${point[3]||s.find?`<span>${esc(bilingualPlace(point[3]||s.find))}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(bilingualPlace(s.find))}</p>`:""}${locateList}<button type="button" class="eq-per-step" data-gear-step="${s.id}" aria-haspopup="dialog">Equipamento deste passo</button>${buildStepLink(s.id)}${walkthrough(s)}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
-function openStep(id){const art=document.getElementById("p-"+id);if(!art)return;viewedStep=id;if(document.body.dataset.w)document.querySelector("#who button").click();if(hideBox.checked&&art.hidden){art.classList.add("review");art.hidden=false;}const d=art.querySelector("details");d.open=true;const box=art.getBoundingClientRect();if(box.top<110||box.bottom>innerHeight-60)art.scrollIntoView({block:"start"});art.classList.add("flash");setTimeout(()=>art.classList.remove("flash"),1200)}
+ const locateList=destinations(s,locations);
+ return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img loading="lazy" src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${briefing(s)}${s.id==="a3-14"?'<div class="orin-kit return-note"></div>':""}${stepContext(s)}${walkthrough(s)}${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}${s.id==="a3-10"?"Resgatar Omeluum":s.id==="a2-15"?"Subir ao telhado":"Ver no mapa"}</button>${point[3]||s.find?`<span>${esc(bilingualPlace(point[3]||s.find))}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(bilingualPlace(s.find))}</p>`:""}${locateList}${returnItem(s)}${its.length||transfers[s.id]||[switchStep,"a1-47","a1-39"].includes(s.id)?`<button type="button" class="eq-per-step" data-gear-step="${s.id}" aria-haspopup="dialog">Conferir equipamento neste passo</button>`:""}${buildStepLink(s.id)}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
+function openStep(id){if(inStory())chooseMode("guide");const art=document.getElementById("p-"+id);if(!art)return;viewedStep=id;if(document.body.dataset.w)document.querySelector("#who button").click();if(hideBox.checked&&art.hidden){art.classList.add("review");art.hidden=false;}const d=art.querySelector("details");d.open=true;const box=art.getBoundingClientRect();if(box.top<110||box.bottom>innerHeight-60)art.scrollIntoView({block:"start"});art.classList.add("flash");setTimeout(()=>art.classList.remove("flash"),1200)}
+// O checklist antigo é a única fonte de aquisição e conclusão.
 const crests={
  "ato-1":["Os Ermos","M24 3 10 23h7L5 39h38L31 23h7ZM24 18v29M14 47h20"],
  "ato-2":["Terras Malsombradas","M30 4A21 21 0 1 0 44 34 23 23 0 0 1 30 4ZM34 13l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"],
@@ -2171,7 +2727,7 @@ function actTitle(act){
  return `<svg class="crest" viewBox="0 0 48 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span>${esc(act.t)}<small>${region}</small></span>`;
 }
 function actHtml(a){let n=0;const num={};{let k=0;a.parts.forEach(pt=>pt.steps.forEach(s=>num[s.id]=++k))}
- return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${actTitle(a)}</h2><span class="tally" data-t="${a.id}"></span>${a.id==="ato-1"?buildShortcut("ga","Grupo inicial"):""}<a href="#${a.id}-eq">Equipamento atual</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><button class="btn" type="button" data-gear-step="">Ver equipamento atual</button><details class="why"><summary>Dicas de equipamento do ${esc(a.t)}</summary><ul>${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></details></div>${battleIndex(a)}</section>`}
+ return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${actTitle(a)}</h2><span class="tally" data-t="${a.id}"></span>${a.id==="ato-1"?buildShortcut("ga","Grupo inicial"):""}<a href="#${a.id}-eq">Equipamento atual</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><details class="why"><summary>Dicas de equipamento do ${esc(a.t)}</summary><ul>${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></details></div>${battleIndex(a)}</section>`}
 
 const SLOTICON=["sword","helm","cloak","armor","gloves","boots","amulet","ring"];
 const AVC={vc:"var(--vc)",ka:"var(--ka)",lz:"var(--lz)",sh:"var(--sh)",ga:"#7fa7d9"};
@@ -2400,7 +2956,7 @@ const companionGuides={
 };
 function companionSource(key){
  const guide=companionGuides[key];
- return guide?`<div class="build-source"><a target="_blank" rel="noopener noreferrer" href="https://gamestegy.com/post/bg3/${guide[0]}">Guia de ${esc(NAMES[key])} na Gamestegy ↗</a><small>${esc(guide[1])}</small></div>`:"";
+ return guide?`<div class="build-source"><a target="_blank" rel="noopener noreferrer" href="https://gamestegy.com/post/bg3/${guide[0]}">Guia de ${esc(NAMES[key])} na Gamestegy</a><small>${esc(guide[1])}</small></div>`:"";
 }
 function levelChoices(key,n,choices){
  const base=buildLine(choices),prep=levelPreparation(key,n);
@@ -2430,7 +2986,7 @@ function displayBuild(root,stage,key=stage){
     ${p.equipment?`<h4>Equipamento inicial</h4><p>${fmt(p.equipment)}</p>`:""}
     ${p.note?`<p class="build-advice">${fmt(p.note)}</p>`:""}
     ${companionSource(p.k)}
-    ${p.k==="ga"?'<a href="https://bg3.wiki/wiki/Evocation_School" rel="noopener noreferrer" target="_blank">Escola de Evocação ↗</a>':""}
+    ${p.k==="ga"?'<a href="https://bg3.wiki/wiki/Evocation_School" rel="noopener noreferrer" target="_blank">Escola de Evocação</a>':""}
    </div>
    <div class="build-progression">${spellbookPanel(p.k,p.lv.length)}<ol class="build-levels">${p.lv.map(([n,title,s])=>`<li data-level="${n}"><span class="level-tag">Nv ${n}</span><div><strong>${esc(title)}</strong><div>${levelChoices(p.k,n,s)}</div></div></li>`).join("")}</ol></div>
    </article>
@@ -2489,13 +3045,13 @@ function followBuildLink(){
  const selected=buildLinks[location.hash];
  if(selected){
   const [stage,key,level]=selected;
-  openBuild(level&&key!=="ga"&&key!=="ka"?(ticks[switchStep]?"ka":"ga"):stage,key,level);
+  openBuild(level&&key!=="ga"&&key!=="ka"?campaignStage():stage,key,level);
  }
 }
 window.addEventListener("hashchange",followBuildLink);
 window.addEventListener("DOMContentLoaded",followBuildLink,{once:true});
 function syncFormation(){
- const current=ticks[switchStep]?"ka":"ga";
+ const current=campaignStage();
  if(teamPanel.dataset.campaign!==current){
   teamPanel.dataset.campaign=current;
   document.querySelector("#p-a1-9 .respec-list").innerHTML=withersTeam(current);
@@ -2535,14 +3091,14 @@ buildDialog.querySelector("button").onclick=()=>buildDialog.close();
 buildDialog.addEventListener("click",e=>{if(e.target===buildDialog)buildDialog.close()});
 
 
-const rosterHtml=r=>`<div class="roster"><span>No grupo agora:</span>${r.in.map(k=>`${av(k)}<span>${esc(NAMES[k])}</span>`).join("")}${r.out?r.out.map(k=>`${av(k)}<span class="out">${esc(NAMES[k])}</span>`).join(""):""}${r.note?`<span>${esc(r.note)}</span>`:""}</div>`;
+const rosterHtml=r=>`<div class="roster"><span>Formação prevista na rota</span>${r.in.map(k=>`${av(k)}<span>${esc(NAMES[k])}</span>`).join("")}${r.out?r.out.map(k=>`${av(k)}<span class="out">${esc(NAMES[k])}</span>`).join(""):""}${r.note?`<span>${esc(r.note)}</span>`:""}</div>`;
 
 const W="wilderness";
 function mapLinks(act,i){
  const area=act==="ato-1"?(i===0?0:i===10?2:1):act==="ato-2"?3:i===0?4:5;
  const game=["0-nautiloid","1-wilderness","1-rosymorn","2-shadowcursed-lands","3-rivington","3-city"][area];
  const slug=["nautiloid","wilderness","shadow-cursed-lands","shadow-cursed-lands","baldurs-gate","baldurs-gate"][area];
- return '<span class="sources">'+[["Map Genie","https://mapgenie.io/baldurs-gate-3/maps/"+slug],["Wand","https://wand.com/pt/maps/baldurs-gate-3/"+slug],["Gamestegy","https://gamestegy.com/bg3/maps/act-"+game]].map(([name,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a>').join("")+'</span>';
+ return '<details class="more-maps"><summary>Outros mapas</summary><span class="sources">'+[["Map Genie","https://mapgenie.io/baldurs-gate-3/maps/"+slug],["Wand","https://wand.com/pt/maps/baldurs-gate-3/"+slug],["Gamestegy","https://gamestegy.com/bg3/maps/act-"+game]].map(([name,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+name+'</a>').join("")+'</span></details>';
 }
 // Referências Wand (longitude, latitude) e pontas dos waypoints nos prints do Map Genie.
 // Ajuste linear independente para cada eixo após projetar a latitude em Mercator.
@@ -2940,7 +3496,13 @@ function partShot(a,pi,num){
 
 const rulesHtml=`<section class="sec wrap" id="regras"><header><h2>${RULES.t}</h2><span class="tally" data-t="regras"></span></header><p class="goal">${esc(RULES.goal)}</p><div class="groups">${RULES.g.map(g=>`<div class="grp"><h3>${esc(g[0])}</h3><ul class="cl">${g[1].map(ruleItem).join("")}</ul></div>`).join("")}</div></section>`;
 
-document.getElementById("list").innerHTML=ACTS.map(actHtml).join("")+rulesHtml;document.querySelector("main").append(document.getElementById("grupo"));
+document.getElementById("list").innerHTML=ACTS.map(actHtml).join("")+rulesHtml;
+for(const sb of document.querySelectorAll(".sb")){
+ const route=sb.querySelector(".step-how");
+ const link=sb.querySelector(".map-link");
+ if(link&&route)route.before(link);
+}
+document.querySelector("main").append(document.getElementById("grupo"));
 for(const c of document.querySelectorAll(".stack td")){let i=0,p=c;while(p=p.previousElementSibling)i++;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}
 
 const SECS=[{id:"regras",t:"Regras",ids:RULES.g.flatMap(g=>g[1].map(i=>i[0]))},...ACTS.map(a=>({id:a.id,t:a.t,ids:a.parts.flatMap(p=>p.steps.flatMap(s=>[s.id,...(s.items||[]).map(i=>i[0])]))}))];
@@ -2948,7 +3510,7 @@ const all=SECS.flatMap(s=>s.ids);
 document.getElementById("acts").innerHTML=SECS.map(s=>`<a class="act" href="#${s.id}"><span>${esc(s.t)}</span><span class="bar"><i data-b="${s.id}"></i></span><small data-n="${s.id}"></small></a>`).join("");
 
 const side=document.getElementById("side");
-side.innerHTML=`<a class="h" href="#grupo">Grupo e builds</a><a class="h" href="#regras">Regras de ouro</a><button type="button" class="guide-index" aria-haspopup="dialog" onclick="closeIndex();document.getElementById('guide').showModal()">✧ Regras do guia</button>`+ACTS.map(a=>{let n=0;return `<a class="h" href="#${a.id}">${esc(a.t)}</a>`+a.parts.map(pt=>`<div class="pt">${esc(pt.t)}</div>`+pt.steps.map(s=>`<a class="s${s.warn?" warn":""}" href="#p-${s.id}" data-s="${s.id}"><b>${++n}</b><span>${esc(s.t)}</span></a>`).join("")).join("")+`<a class="s" href="#${a.id}-eq"><b>⚔</b><span>Equipamento atual</span></a>`}).join("");
+side.innerHTML=`<a class="h" href="#grupo">Grupo e builds</a><a class="h" href="#regras">Regras de ouro</a><button type="button" class="guide-index" id="guide-open" aria-haspopup="dialog" onclick="closeIndex();document.getElementById('guide').showModal()">✧ Regras do guia</button>`+ACTS.map(a=>{let n=0;return `<a class="h" href="#${a.id}">${esc(a.t)}</a>`+a.parts.map(pt=>`<div class="pt">${esc(pt.t)}</div>`+pt.steps.map(s=>`<a class="s${s.warn?" warn":""}" href="#p-${s.id}" data-s="${s.id}"><b>${++n}</b><span>${esc(s.t)}</span></a>`).join("")).join("")+`<a class="s" href="#${a.id}-eq"><b>⚔</b><span>Equipamento atual</span></a>`}).join("");
 const buildEntry=document.createElement("div");
 buildEntry.innerHTML=buildShortcut("ga","Build do Gale") + buildShortcut("ka","Build da Karlach");
 side.firstElementChild.after(...buildEntry.children);
@@ -2977,36 +3539,91 @@ for(const a of ACTS)for(const [i,part] of a.parts.entries())for(const step of pa
  }
  searchIndex.set(step.id,{names,text:normalize([step.t,step.alias,step.find,a.t,part.t,place,...names,...step.p.map(line=>line.replaceAll('**',''))].join(" "))});
 }
-side.insertAdjacentHTML("afterbegin",'<div class="finder"><div class="eyebrow">Índice da campanha<button id="dismiss" class="idx" aria-label="Fechar índice">×</button></div><input type="search" id="query" placeholder="Buscar passo, dica ou item…" aria-label="Buscar passo ou item"><div role="status" id="hits"></div></div>');
+side.insertAdjacentHTML("afterbegin",'<div class="finder"><div class="eyebrow">Índice da campanha<button id="dismiss" class="idx" aria-label="Fechar índice">×</button></div><input type="search" id="query" placeholder="Passo, item, chefe ou magia…" aria-label="Buscar passo ou item"><div role="status" id="hits"></div></div>');
 const query=document.getElementById("query");
+const itineraryForSearch=new Map(ACTS.flatMap(a=>a.parts.flatMap(p=>p.steps.map(s=>[s.id,s]))));
+// O índice ordena por intenção. A lista canônica continua em "entries".
+const spellNames=s=>s.replace(/\{([si]):([^}]+)\}/g,(_,t,k)=>((t==="s"?SP:IT)[k]||[k])[0]);
+const lessons=[];
+for(const member of [...lateBuilds,initialBuilds.find(b=>b.k==="ga")]){
+ for(const [level,title,text] of member.lv){
+  const words=spellNames(title+" "+text);
+  const aliases=[...text.matchAll(/\{s:([^}]+)\}/g)].map(m=>SP[m[1]]?.[1]||"");
+  lessons.push({member:member.k,level,title,words,hay:normalize([member.cls,NAMES[member.k],words,...aliases].join(" "))});
+ }
+}
+const indexOrder=[...side.children];
+const extraResults=document.createElement("div");
+extraResults.id="other-results";
+side.append(extraResults);
+let topHit;
 function filterIndex(){
  const q=normalize(query.value.trim());
- let count=0;
- for(const link of side.children){
+ const matches=[];
+ for(const el of [...extraResults.children])if(el.dataset.s)side.insertBefore(el,extraResults);
+ extraResults.replaceChildren();
+ for(const link of indexOrder){
   if(link.matches(".finder"))continue;
   if(link.dataset.build){
-   const isGale=link.dataset.build==="ga";
-   link.hidden=!q?link.dataset.build!==(teamPanel.dataset.campaign||"ga"):!normalize(link.textContent+" "+(isGale?"mago evocação grupo inicial":"berserker bárbara")).includes(q);
-   if(!link.hidden&&q)count++;
-   continue;
+   link.hidden=!!q||link.dataset.build!==(teamPanel.dataset.campaign||"ga");
+   continue
   }
-  const entry=searchIndex.get(link.dataset.s);
-  link.hidden=!!q&&!entry?.text.includes(q);
-  if(entry){
-   link.querySelector("small")?.remove();
-   if(!link.hidden&&q){
-    count++;
-    const match=entry.names.find(n=>n&&normalize(n).includes(q));
-    if(match){const label=document.createElement("small");label.textContent=match;link.lastElementChild.append(label)}
-   }
-  }
+  const id=link.dataset.s,entry=searchIndex.get(id);
+  link.hidden=!!q;
+  if(!entry)continue;
+  link.querySelector("small")?.remove();
+  if(!q)continue;
+  const s=itineraryForSearch.get(id);
+  const title=normalize(s.t);
+  const boss=(fights[id]||[]).find(f=>normalize(f[0]).includes(q));
+  const key=(s.items||[]).find(([,k])=>[IT[k][0],IT[k][5]].some(n=>normalize(n).includes(q)))?.[1];
+  const more=[...s.p.map(spellNames),...(warnings[id]||[]),...(fights[id]||[]).flat(),...(returns[id]||[]),...(fallbackSteps[id]||[])];
+  const delivery=transfers[id];
+  const forSale=delivery&&[IT[delivery][0],IT[delivery][5]].some(n=>normalize(n).includes(q));
+  if(!entry.text.includes(q)&&!normalize(more.join(" ")).includes(q)&&!forSale)continue;
+  link.hidden=false;
+  const rank=key||title===q||boss||forSale?0:title.includes(q)||normalize(s.alias||"").includes(q)?1:2;
+  const label=document.createElement("small");
+  label.textContent=boss?"Chefe · "+boss[0]:key?(key==="stormy"?"Início e registro · ":key==="ketheric"?"Registro · ":"Item · ")+IT[key][0]:
+   forSale?"Coleta e confirmação · "+IT[transfers[id]][0]:
+   entry.names.find(n=>n&&normalize(n).includes(q))||(rank<2?"Objetivo":"Menção no roteiro");
+  link.lastElementChild.append(label);
+  matches.push({link,rank});
  }
- document.getElementById("hits").textContent=q?(count?count+(count===1?" resultado":" resultados"):"Nenhum passo encontrado"):"";
+ if(q){
+  for(const lesson of lessons.filter(l=>l.hay.includes(q))){
+   const link=document.createElement("button");
+   link.className="build-link";link.type="button";
+   link.textContent=`Ficha · ${NAMES[lesson.member]} · Nv ${lesson.level} · ${lesson.title}`;
+   link.onclick=()=>{closeIndex();query.blur();openBuild(["ga","ka"].includes(lesson.member)?lesson.member:campaignStage(),lesson.member,lesson.level)};
+   matches.push({link,rank:normalize(lesson.words).includes(q)?1:2});
+  }
+  for(const [id,[name,english,desc]] of Object.entries(SP)){
+   if(![name,english].some(n=>normalize(n).includes(q)))continue;
+   const link=document.createElement("button");
+   link.type="button";link.className="build-link";link.textContent=name+" · "+english;
+   link.onclick=()=>{closeIndex();query.blur();const dialog=document.getElementById("spell-result");
+    dialog.querySelector("h2").textContent=name;
+    dialog.querySelector("article").innerHTML=`${chip("s",id,false)}<p>${esc(english)}</p><p>${esc(desc)}</p>${wikiSource(encodeURIComponent(english.replaceAll(" ","_")))}`;
+    dialog.showModal()
+   };
+   matches.push({link,rank:[name,english].some(n=>normalize(n)===q)?0:1});
+  }
+  matches.sort((a,b)=>a.rank-b.rank);
+  extraResults.append(...matches.map(m=>m.link));
+ }else{
+
+  for(const link of indexOrder.slice(1))side.insertBefore(link,extraResults);
+ }
+ const count=matches.length;
+ topHit=matches[0]?.link;
+ document.getElementById("hits").textContent=q?(count?count+(count===1?" resultado":" resultados")+" · Enter abre o primeiro":"Nenhum resultado"):"";
  side.scrollTop=0;
 }
 query.addEventListener("input",filterIndex);
-filterIndex();
-query.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();(query.value.trim()&&buildEntries.find(l=>!l.hidden)||entries.find(l=>!l.hidden))?.click()}});
+query.addEventListener("keydown",e=>{if(e.key==="Enter"&&query.value.trim()){e.preventDefault();topHit?.click()}});
+
+
 function closeIndex(){document.body.classList.remove("navopen");idxBtn.setAttribute("aria-expanded","false")}
 document.getElementById("dismiss").onclick=closeIndex;
 idxBtn.addEventListener("click",()=>{if(document.body.classList.contains("navopen"))query.focus()});
@@ -3045,7 +3662,7 @@ function levelCheck(s){
  if(s.id==="a1-12")return ["caution",level<high?"Prefira o nível 3":"Prepare o grupo",caution];
  if(caution)return ["caution","Confira o aviso","Nível suficiente. "+caution];
  if(level<high)return ["caution","Na faixa · prefira "+high,"Você já está na faixa do guia. Para ter mais margem no Honra, prefira o nível "+high+"."];
- return ["ready","Pode seguir","Seu nível atende à recomendação deste passo."];
+ return ["ready","Nível suficiente","Seu nível atende à recomendação deste passo."];
 }
 function updateLevels(){
  markBuildLevel(teamPanel);
@@ -3066,30 +3683,29 @@ function updateNextLevel(){
  const [state,short,desc]=step?levelCheck(step):["","",""];
  resume.dataset.readiness=state;
  if(!step)return;
- resume.textContent="Próximo passo →";
- if(short){
-  const feedback=document.createElement("small");
-  feedback.textContent=short;resume.append(feedback);
- }
+ const row=itinerary.find(r=>r.step===step);
+ const label=document.body.dataset.w?"Voltar à rota":"Próximo passo";
+ resume.textContent=label;
+ const destination=document.createElement("small");
+ destination.textContent=row.act+" · "+row.n;
+ resume.append(destination);
  resume.title=step.t+(desc?" · "+desc:"");
 }
 lvSelect.addEventListener("change",()=>{
  try{if(lvSelect.value)localStorage.setItem(levelKey,lvSelect.value);else localStorage.removeItem(levelKey)}catch{}
- updateLevels();
+ updateLevels();updateStory();
 });
-updateLevels();
 
-
-resume.onclick=()=>openStep(resume.dataset.id);
+resume.onclick=()=>document.body.dataset.w?showStory():openStep(resume.dataset.id);
 function refreshRoute(){
  const owner=document.body.dataset.w;
  const filtering=document.body.classList.contains("hide");
  for(const step of allSteps){
   const row=document.getElementById("p-"+step.id);
   const relevant=(step.items||[]).filter(([,,who])=>!owner||owner===who);
-  const pendingItem=relevant.some(([id])=>!ticks[id]);
+
   row.classList.remove("review");
-  row.hidden=!!(owner&&!relevant.length||filtering&&ticks[step.id]&&!pendingItem);
+  row.hidden=!!(owner&&!relevant.length||filtering&&ticks[step.id]);
  }
  const next=entries.find(a=>!ticks[a.dataset.s]);
  resume.disabled=!next;
@@ -3098,7 +3714,7 @@ function refreshRoute(){
  resume.title=next?document.querySelector("#p-"+next.dataset.s+" .stt").textContent:"";
  updateNextLevel();
  for(const part of document.querySelectorAll(".part")){
-  const upcoming=part.querySelector(".st:not([hidden]):has(>input:not(:checked))");
+  const upcoming=next&&part.querySelector("#p-"+next.dataset.s);
   part.querySelectorAll(".upcoming").forEach(e=>e.classList.remove("upcoming"));
   upcoming?.classList.add("upcoming");
   for(const pin of part.querySelectorAll(".pin")){
@@ -3215,7 +3831,12 @@ const mapGoals={
  "a3-10":"Voss · X −70, Y 828 nos esgotos. Para o Trono de Ferro, vá ao submarino pelo porão da Carga de Flymm.",
  "a3-11":"Salve Volo nas docas. Na fundição, procure Toobin na sala dos fundos e desça ao laboratório após o Trono de Ferro."
 };
-function mapGoal(step){return mapGoals[step.id]||plain(step.p[0])}
+function mapGoal(step){
+ if(step.id==="a3-10")return "Suba de volta ao submarino dentro dos cinco turnos. Na cela, use Ajudar em Omeluum e o teleporte dele para sair.";
+ if(step.id==="a2-15")return "Suba ao telhado para enfrentar Ketheric. Espere a fuga e descanse antes de saltar para a Colônia.";
+ if(step.id==="a3-1")return "Ponto de viagem de Rivington. Primeiro visite Ferg sem Umbralma no grupo. Use os destinos do circo, correio e templo para as outras missões.";
+ return mapGoals[step.id]||plain(step.p[0])
+}
 // Os destinos agrupados têm a mesma interação, exceto o saque de Troz.
 const pickup={
  everburn:"Use Comando → Soltar em Zhalk. Recolha a espada no chão antes de tocar no transponder.",
@@ -3346,7 +3967,7 @@ function setupViewer(fig){
   const {pin}=point;
   const main=byStep.get(pin.dataset.id);
   const intro=quest==="stormy"&&point.data?.items.includes("genial");
-  const d=intro?{...point.data,label:"Blurg · pesquisa de Omeluum",items:[],info:"Na colônia (X 111, Y −89), feche a troca e conte a Blurg sobre o girino. Aceite o exame de Omeluum e confira o pedido dos dois ingredientes no diário. As Botas de Tempestade Estrondosa são vendidas por Omeluum depois da entrega."}:point.data||{step:main.id,label:main.t,info:mapGoal(main),items:(main.items||[]).map(row=>row[1])};
+  const d=intro?{...point.data,label:"Blurg · pesquisa de Omeluum",items:[],info:"Na colônia (X 111, Y −89), feche a troca e conte a Blurg sobre o girino. Aceite o exame de Omeluum e confira o pedido dos dois ingredientes no diário. As Botas de Tempestade Estrondosa são vendidas por Omeluum depois da entrega."}:point.data||{step:main.id,label:main.id==="a3-10"?"Omeluum · Trono de Ferro":main.id==="a2-15"?"Escada das Torres do Luar":main.t,info:mapGoal(main),items:[]};
   pin.setAttribute("aria-expanded","true");
   const step=byStep.get(d.step);
   card.innerHTML=`<button type="button" class="dismiss-poi" aria-label="Fechar detalhes">×</button>
@@ -3369,7 +3990,7 @@ function setupViewer(fig){
  card.addEventListener("click",e=>{
   const id=chosen?.data?.step||chosen?.pin.dataset.id;
   if(e.target.closest(".dismiss-poi"))closeCard();
-  if(id&&e.target.closest(".poi-go")){closeCard();collapse();if(questDialog.open)questDialog.close();openStep(id)}
+  if(id&&e.target.closest(".poi-go")){closeCard();collapse();if(questDialog.open)questDialog.close();if(collections.open)collections.close();if(eqd.open)eqd.close();openStep(id)}
  });
  for(const p of points.slice(routeCount)){
   p.pin.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")showCard(p)});
@@ -3721,13 +4342,11 @@ const equipmentOrder=new Map(itinerary.map(({step},i)=>[step.id,i]));
 const stageChange=equipmentOrder.get(switchStep);
 let viewedStep="",drawerStep="";
 function currentGearStep(){
- const focus=document.getElementById("p-"+viewedStep);
- if(focus&&!focus.hidden&&focus.querySelector("details").open)return viewedStep;
  return resume.dataset.id||itinerary.at(-1).step.id;
 }
-function gearAt(id){
+function gearAt(id,keepGale=false){
  const at=equipmentOrder.get(id);
- const activeKarlach=at>stageChange||(at===stageChange&&ticks[switchStep]);
+ const activeKarlach=!keepGale&&(at>stageChange||(at===stageChange&&!!ticks[switchStep]));
  const group=["vc",activeKarlach?"ka":"ga","lz","sh"];
  const gear=Object.fromEntries(group.map(k=>[k,{}]));
  const obtained=[],loose=[],changes=[];
@@ -3743,7 +4362,7 @@ function gearAt(id){
   let member=owner;
   if(key==="stormy"&&has("nightwalkers"))member="sh";
   if(key==="fistbreaker"&&has("birthright"))member="sh";
-  if(!gear[member])continue;
+  if(!gear[member]){loose.push(key);continue}
   if(["lostvoices","staffbless","hair"].includes(key)||key==="bracers"&&has("adam_scale")){
    loose.push(key);continue;
   }
@@ -3772,7 +4391,7 @@ const startingKit={
 const gearSlots=["weapon","helm","cloak","armor","gloves","boots","amulet","ring"];
 function gearCard(k,kit){
  const initial=startingKit[k];
- const item=key=>`<span class="worn-item">${chip("i",key,false)}${wikiLink(key,"↗")}</span>`;
+ const item=key=>`<span class="worn-item">${chip("i",key,false)}${wikiLink(key,"")}</span>`;
  const single=key=>kit[key]?item(kit[key]):initial[key]?`<span class="starting">${initial[key]}</span>`:"";
  const slots=gearSlots.map((slot,i)=>{
   let content=slot==="ring"?(kit.ring||[]).map(item).join(""):single(slot);
@@ -3784,28 +4403,36 @@ function gearCard(k,kit){
 const stepName=row=>row.act+" · Passo "+row.n+" · "+row.step.t;
 function paintGear(){
  const id=drawerStep||currentGearStep();
- const {group,gear,loose,changes,at,activeKarlach}=gearAt(id);
+ const {group,gear,loose,changes,at,activeKarlach}=gearAt(id,preferences.keepGale);
  const current=changes.filter(r=>r.step===id),past=changes.filter(r=>r.step!==id);
  const marker=({key,tick,owner,n,act})=>`<label class="claim">
-  <input type="checkbox" data-claim="${tick}" ${ticks[tick]?"checked":""}>
+  <input type="checkbox" data-claim="${tick}" ${write?"":"disabled"} ${ticks[tick]?"checked":""}>
   <img src="itens/${key}.png" loading="lazy" alt="">
   <span>${esc(IT[key][0])}<small>${esc(NAMES[owner])}${past.some(r=>r.tick===tick)?" · "+act+" · Passo "+n:""}</small></span>
  </label>`;
  const row=itinerary[at];
- document.getElementById("eqt").textContent="Equipamento · "+row.act+" · Passo "+row.n;
+ const preview=id!==currentGearStep();
+ eqd.dataset.preview=String(preview);
+ const write=!preview||eqd.dataset.allow===id;
+ document.getElementById("eqt").textContent=(preview?"Prévia":"Equipamento atual")+" · "+row.act+" · Passo "+row.n;
  eqd.dataset.step=id;
  eqBody.innerHTML=`<div class="gear-where">
   <select aria-label="Ver equipamento até o passo" id="gear-step">${itinerary.map(r=>`<option value="${r.step.id}"${r.step===row.step?" selected":""}>${esc(stepName(r))}</option>`).join("")}</select>
   ${id!==currentGearStep()?'<button type="button" class="btn" data-return-gear>Passo atual</button>':""}
   ${buildShortcut(activeKarlach?"ka":"ga","Build com "+(activeKarlach?"Karlach":"Gale"))}
  </div>
- <p class="gear-intro">Itens marcados até este passo, distribuídos conforme a rota. Marque só o que já pegou. As caixas também atualizam a lista da campanha.</p>
+ <p class="gear-intro">${preview?"Prévia da formação e dos itens marcados até a etapa em consulta. A campanha continua em "+esc(stepName(itinerary[equipmentOrder.get(currentGearStep())]))+".":"Formação da campanha. Marque somente itens que já obteve."}</p>
+ ${at>=stageChange&&!preview?galeOption:""}
+ ${write?(preview?'<p class="gear-intro">Edição ativa. As caixas atualizam a campanha.</p>':""):'<button class="btn" data-edit-preview>Permitir registrar coletas nesta prévia</button>'}
+ ${gear.ka?.armor==="helldusk_armour"?'<aside class="hazard">Frenesi com a armadura de Raphael não confirmado. Veja se surge impedimento de Fúria e, se necessário, use a brunea anterior. '+wikiSource("Helldusk_Armour")+'</aside>':""}
  ${current.length?`<section class="gear-here"><h4>Itens deste passo</h4><div class="check-kit">${current.map(marker).join("")}</div></section>`:""}
  ${past.length?`<details class="gear-past"><summary>Revisar itens dos passos anteriores · ${past.filter(r=>ticks[r.tick]).length}/${past.length}</summary><div class="check-kit">${past.map(marker).join("")}</div></details>`:""}
  <div class="inv current-kit">${group.map(k=>gearCard(k,gear[k])).join("")}</div>
  ${loose.length?`<details class="pack"><summary>Reservas e consumíveis · ${loose.length}</summary>${loose.map(k=>chip("i",k)).join(" ")}</details>`:""}`;
+ syncGaleOption();
 }
 function openEq(id){
+ delete eqd.dataset.allow;
  drawerStep=equipmentOrder.has(id)?id:"";
  paintGear();
  if(!eqd.open)eqd.showModal();
@@ -3830,11 +4457,19 @@ eqBody.addEventListener("change",e=>{
  eqBody.querySelector(`[data-claim="${tick}"]`)?.focus({preventScroll:true});
  eqd.scrollTop=scroll;
 });
-eqBody.addEventListener("click",e=>{if(e.target.closest("[data-return-gear]"))openEq()});
+eqBody.addEventListener("click",e=>{if(e.target.closest("[data-return-gear]"))openEq();if(e.target.closest("[data-edit-preview]")){eqd.dataset.allow=drawerStep;paintGear();eqBody.querySelector("[data-claim]")?.focus()}});
 document.getElementById("eqx").addEventListener("click",()=>eqd.close());
 eqd.addEventListener("click",e=>{if(e.target===eqd)eqd.close()});
 eqd.addEventListener("close",()=>{hide();eqBody.replaceChildren();drawerStep=""});
-document.getElementById("eqfab").addEventListener("click",()=>openEq());
+const equipButton=document.getElementById("eqfab");
+equipButton.addEventListener("click",()=>openEq());
+const onPhone=matchMedia("(max-width:850px)");
+function placeEquipment(){
+ document.querySelector(onPhone.matches?"#dock":".tools .wrap").append(equipButton)
+}
+onPhone.addEventListener("change",placeEquipment);
+placeEquipment();
+document.getElementById("nav-collections").onclick=()=>document.getElementById("queue-open").click();
 /* pop-ups */
 // Cada trecho usa o texto original do passo. Índices opcionais começam em zero.
 const forgeRoute=[["a1-40",0,1],["a2-1",0,3,4,5]];
@@ -3867,7 +4502,10 @@ function questMap(key,id,i){
  const links=[];
  const pin=d=>links.push([d.id,d.label]);
  const main=()=>links.push([stage,"Ver etapa no mapa"]);
- if(key==="stormy"){
+ if(key==="ketheric"){
+  if(i===0)main();
+  else [...mapTargets.values()].map(t=>t.point.data).filter(d=>d?.items.includes("ketheric")).forEach(pin);
+ }else if(key==="stormy"){
   // Blurg inicia o diálogo. Omeluum é o vendedor depois da investigação.
   if(i===1){
    main();
@@ -3898,12 +4536,19 @@ function showQuest(key){
  questDialog.dataset.item=key;
  const step=allSteps.find(s=>s.items?.some(row=>row[1]===key));
  const route=itemRoutes[key]||[[step.id]];
+ const [tick,,owner]=step.items.find(r=>r[1]===key);
  const headings=key==="stormy"?["Iniciar a investigação","Buscar os ingredientes","Voltar, beber a poção e comprar"]:null;
  questDialog.querySelector("h2").textContent=IT[key][0];
- questDialog.querySelector(".quest-body").innerHTML=route.map(([id,...indices],i)=>{
+ const item=IT[key];
+ questDialog.querySelector(".quest-body").innerHTML=`<div class="item-overview">
+ <img src="itens/${key}.png" alt=""><div><b>${esc(item[5])}</b> · ${esc(item[1])}<p>${esc(item[2])}</p><p>${esc(item[3])}</p>${wikiLink(key)}</div></div>
+ <div class="record">${esc(NAMES[owner])} · ${collectionPoint(key,step)}
+ <div data-register="${tick}"><span>Coleta · ${statusFor(tick)}</span>${purchaseTools(tick)}</div></div>
+ ${fallbackBox(fallbackItems[key],key)}`+route.map(([id,...indices],i)=>{
   const s=byStep.get(id),lines=indices.length?indices.map(n=>s.p[n]):s.p;
-  const ref=s.wiki?`<a href="https://bg3.wiki/wiki/${s.wiki}" target="_blank" rel="noopener noreferrer">BG3 Wiki ↗</a>`:"";
-  return `<section><h3>${esc(headings?.[i]||s.t)}</h3>${questMap(key,id,i)}<ol>${lines.map(line=>`<li>${questLine(line)}</li>`).join("")}</ol>${ref}</section>`;
+  const ref=s.wiki?`<a href="https://bg3.wiki/wiki/${s.wiki}" target="_blank" rel="noopener noreferrer">BG3 Wiki</a>`:"";
+  const stage=itinerary[equipmentOrder.get(id)];
+  return `<section><small>${stage.act} · Passo ${stage.n}</small><h3>${esc(headings?.[i]||s.t)}</h3>${questMap(key,id,i)}<details class="route-detail" ${route.length===1?"open":""}><summary>Instruções · ${lines.length}</summary><ol>${lines.map(line=>`<li>${questLine(line)}</li>`).join("")}</ol>${ref}</details></section>`;
  }).join("");
  if(!questDialog.open)questDialog.showModal();
  questDialog.scrollTop=0;
@@ -3915,6 +4560,10 @@ document.addEventListener("click",e=>{
  if(fromTip)cur?.focus({preventScroll:true});
  hide();
  showQuest(button.dataset.quest);
+ if(button.hasAttribute("data-recover")){
+  const box=questDialog.querySelector(".recovery");
+  box.open=true;box.scrollIntoView({block:"center"})
+ }
 });
 const tip=document.getElementById("tip");let cur=null,shownAt=0;
 let dismissTip;
@@ -3939,10 +4588,10 @@ function show(b){
  ${item||extra?`<small>${esc(item?d[1]:d[2])}</small>`:""}
  ${advice?`<p>${illustrated(esc(advice),false)}</p>`:""}
  ${item?`<p class="w"><span>Onde</span> · ${esc(d[3])}</p>`:""}
- ${row?`<button class="btn" type="button" data-quest="${key}" aria-haspopup="dialog">Como conseguir</button><p>Registro · ${esc(step.t)} · ${esc(P[row[2]])}</p>${row[3]?`<p>${esc(plain(row[3]))}</p>`:""}`:""}
+ ${row?`<button class="btn" type="button" data-quest="${key}" aria-haspopup="dialog">Como conseguir</button><p>${collectionPoint(key,step)} · ${esc(P[row[2]])}</p>${row[3]?`<p>${esc(plain(row[3]))}</p>`:""}`:""}
  ${!row&&localStep?`<small>${esc(localStep.t)} · Nv. ${esc(localStep.lv)}</small>`:""}
  ${context?`<small>${esc(NAMES[b.closest("[data-member]")?.dataset.member]||"")} · Nível ${esc(context.dataset.level)}</small>`:""}
- <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${item?"Gamestegy":"BG3 Wiki"} ↗</a>`;
+ <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${item?"Gamestegy":"BG3 Wiki"}</a>`;
  tip.querySelector(".close").onclick=()=>{b.focus({preventScroll:true});hide()};
  if(cur&&cur!==b){cur.setAttribute("aria-expanded","false");cur.removeAttribute("aria-describedby")}
  // Mantenha a área de clique livre mesmo quando os detalhes forem longos.
@@ -3991,20 +4640,104 @@ function makeDie(){
  return [...svg.querySelectorAll("linearGradient")];
 }
 const facets=makeDie();
+// O checklist antigo é a única fonte de aquisição e conclusão.
+// As preferências auxiliares não convertem vazios antigos em escolhas.
+const extraKey="bg3-honra-acompanhamento-v1";
+const localNotice=document.getElementById("local-notice");
+function readExtras(){
+ try{
+  const state=JSON.parse(localStorage.getItem(extraKey)||"{}");
+  return {keepGale:state.keepGale===true,mode:state.mode==="guide"?"guide":"journey",positions:{...state.positions},items:{...state.items}};
+ }catch{return {mode:"journey",positions:{},items:{}}}
+}
+let preferences=readExtras();
+function persistExtras(){
+ try{localStorage.setItem(extraKey,JSON.stringify(preferences))}
+ catch{warnLocal()}
+}
+function warnLocal(){
+ localNotice.hidden=false;
+ localNotice.textContent="O navegador bloqueou a gravação. As últimas mudanças podem se perder ao sair.";
+}
+const acquisitions=itinerary.flatMap(row=>(row.step.items||[]).map(([tick,key,owner])=>({...row,tick,key,owner})));
+const collections=document.getElementById("collections");
+const statusFor=id=>ticks[id]?"obtido":preferences.items[id]==="pass"?"dispensado":preferences.items[id]==="later"?"depois":"pendente";
+const availableItems=()=>acquisitions.filter(r=>ticks[r.step.id]||ticks[r.tick]||r.step.id===resume.dataset.id);
+function shoppingList(){
+ const allHere=availableItems();
+ const deferred=allHere.filter(r=>!ticks[r.tick]&&statusFor(r.tick)!=="dispensado");
+ document.getElementById("queue-open").textContent="Coletas · "+deferred.length;
+ document.getElementById("queue-open").title="Pendentes, adiadas e dispensadas até o passo atual";
+ const chosen=collections.querySelector("select").value;
+ const results=allHere.filter(({tick})=>chosen==="tudo"||chosen==="abertas"&&["pendente","depois"].includes(statusFor(tick))||chosen===statusFor(tick));
+ const target=collections.querySelector(".catalog");
+ const pos=collections.scrollTop;
+ target.innerHTML=results.map(({tick,key,owner,step})=>`<article>
+  <small>${collectionPoint(key,step)} · ${esc(NAMES[owner])} · ${statusFor(tick)}</small>
+  <button type="button" data-quest="${key}"><img alt="" src="itens/${key}.png">${esc(IT[key][0])}</button>
+  ${purchaseTools(tick)}</article>`).join("")||"<p>Nenhum item nesta lista até o passo atual.</p>";
+ collections.scrollTop=pos;
+}
+function purchaseTools(tick){
+ const state=statusFor(tick);
+ const option=(label,action)=>`<button type="button" class="btn" data-tick="${tick}" data-choice="${action}">${label}</button>`;
+ return `<div class="purchase-tools">${state==="obtido"?option("Desfazer obtenção","undo"):option("Marcar como obtido","get")+
+ (state==="pendente"?option("Depois","later")+option("Dispensar","pass"):option("Voltar a pendente","undo"))}</div>`;
+}
+function updateItems(){
+ shoppingList();
+ for(const action of document.querySelectorAll("[data-register]")){
+  const id=action.dataset.register;
+  const state=statusFor(id);
+  action.innerHTML=`<span>Coleta · ${state}</span>${purchaseTools(id)}`;
+ }
+ for(const select of document.querySelectorAll("[data-defer]")){
+  const id=select.dataset.defer;
+  select.hidden=!!ticks[id];select.value=preferences.items[id]||"";
+ }
+}
+function setItem(id,action){
+ if(!acquisitions.some(v=>v.tick===id))return;
+ if(["later","pass"].includes(action)){preferences.items[id]=action}
+ else delete preferences.items[id];
+ persistExtras();
+ const original=document.getElementById("c-"+id);
+ original.checked=action==="get";
+ original.dispatchEvent(new Event("change",{bubbles:true}));
+}
+collections.querySelector("select").onchange=shoppingList;
+document.getElementById("queue-open").onclick=()=>{
+ collections.querySelector("select").value="abertas";shoppingList();collections.showModal()
+};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-choice][data-tick]");
+ if(!b)return;
+ const container=b.closest("[data-register],.catalog");
+ setItem(b.dataset.tick,b.dataset.choice);
+ const target=container.querySelector(`[data-tick="${b.dataset.tick}"]`)||collections.querySelector("select");
+ target.focus({preventScroll:true})
+});
+document.addEventListener("change",e=>{
+ if(e.target.dataset.defer)setItem(e.target.dataset.defer,e.target.value||"undo");
+});
+
 
 function render(){
  document.querySelectorAll("input[data-k]").forEach(c=>{c.checked=!!ticks[c.dataset.k]});
- syncFormation();refreshRoute();
+ syncFormation();refreshRoute();updateItems();updateStory();
  if(eqd.open)paintGear();
  side.querySelectorAll("[data-s]").forEach(l=>l.classList.toggle("done",!!ticks[l.dataset.s]));
- let done=0;
- SECS.forEach(s=>{const d=s.ids.filter(i=>ticks[i]).length;done+=d;
-  document.querySelector(`[data-b="${s.id}"]`).style.width=(d/s.ids.length*100)+"%";
-  document.querySelector(`[data-n="${s.id}"]`).textContent=`${d}/${s.ids.length}`;
-  document.querySelector(`[data-t="${s.id}"]`).textContent=`${d} de ${s.ids.length} feitos`});
- const p=done/all.length;
+ const done=allSteps.filter(s=>ticks[s.id]).length;
+ SECS.forEach(s=>{
+  const ids=s.id==="regras"?s.ids:s.ids.filter(id=>byStep.has(id));
+  const d=ids.filter(id=>ticks[id]).length;
+  document.querySelector(`[data-b="${s.id}"]`).style.width=(d/ids.length*100)+"%";
+  document.querySelector(`[data-n="${s.id}"]`).textContent=`${d}/${ids.length}`;
+  document.querySelector(`[data-t="${s.id}"]`).textContent=`${d} de ${ids.length} ${s.id==="regras"?"regras":"passos"}`
+ });
+ const p=done/allSteps.length;
  document.getElementById("pct").textContent=Math.round(p*100)+"%";
- document.getElementById("cnt").textContent=`${done} de ${all.length} marcações`;
+ document.getElementById("cnt").textContent=`${done}/${allSteps.length} passos · ${acquisitions.filter(a=>ticks[a.tick]).length}/${acquisitions.length} itens`;
  facets.forEach((face,i)=>{
   const amount=Math.max(0,Math.min(1,20*p-i));
   for(const stop of face.children)stop.setAttribute("offset",amount);
@@ -4012,15 +4745,247 @@ function render(){
  document.querySelector(".die").title=Math.floor(p*20)+" de 20 faces completas · 5% por face";
 }
 
+// Modo Campanha. Os 82 artigos e todas as caixas permanecem no mesmo lugar.
+// A posição de leitura não altera conclusões. Só o comando de concluir chama a caixa original.
+const body=document.body;
+const storyBar=document.getElementById("story-bar");
+const storyHead=document.getElementById("story-head");
+const sceneControl=document.getElementById("scene-control");
+const actions=document.getElementById("instruction-actions");
+let activeArticle=null,lastFinished="",mode=preferences.mode;
+const inStory=()=>mode==="journey";
+const labelFor=(s,i)=>plain(s.p[i].match(/^\*\*(.*?)\*\*/)?.[1]||s.p[i]).replace(/[.,]$/,"");
+function selectedLine(s){
+ const n=preferences.positions[s.id];
+ return Number.isInteger(n)&&n>=0&&n<s.p.length?n:0;
+}
+function campaignStage(){return ticks[switchStep]&&!preferences.keepGale?"ka":"ga"}
+function syncGaleOption(){
+ body.classList.toggle("gale-only",!!preferences.keepGale);
+ for(const btn of document.querySelectorAll("[data-gale-opt]")){
+  btn.setAttribute("aria-pressed",String(!!preferences.keepGale));
+  btn.textContent=preferences.keepGale?"Gale mantido · restaurar troca com Karlach":"Karlach indisponível · manter Gale";
+ }
+}
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-gale-opt]");
+ if(!btn)return;
+ const gear=eqd.contains(btn);
+ preferences.keepGale=!preferences.keepGale;
+ persistExtras();render();
+ if(gear)eqd.querySelector("[data-gale-opt]")?.focus({preventScroll:true})
+});
+const groupNow=()=>["vc",campaignStage(),"lz","sh"];
+function updateGroup(){
+ const stage=campaignStage();
+ const group=document.getElementById("story-group");
+ const label=stage==="ka"?"Karlach no grupo":preferences.keepGale?"Gale no grupo":"Gale até o passo 17";
+ if(group.dataset.stage===label)return;
+ group.dataset.stage=label;
+ group.innerHTML=groupNow().map(k=>`<button type="button" data-build="${stage}" data-start="${k}" aria-label="Ficha de ${esc(NAMES[k])}" title="${esc(NAMES[k])}">${av(k)}</button>`).join("")+`<span>${label}</span>`;
+}
+function updateStory(){
+ syncGaleOption();
+ body.classList.toggle("journey",inStory());
+ document.getElementById("go-story").setAttribute("aria-pressed",String(inStory()));
+ document.getElementById("go-guide").setAttribute("aria-pressed",String(!inStory()));
+ const current=resume.dataset.id;
+ const art=current?document.getElementById("p-"+current):null;
+ const changed=art!==activeArticle;
+ if(activeArticle&&(changed||!inStory())){
+  activeArticle.querySelectorAll(".after-path").forEach(el=>el.hidden=false);
+  activeArticle.querySelectorAll(".reading-now").forEach(node=>node.classList.remove("reading-now"));
+  activeArticle.querySelectorAll(".encounter").forEach(el=>{el.open=true;el.classList.remove("at-risk")});
+  if(changed&&inStory())activeArticle.querySelector("details").open=false;
+  document.getElementById("parking").append(sceneControl,actions);
+  activeArticle=null;
+ }
+ updateGroup();
+ const undo=document.getElementById("undo-last");
+ undo.hidden=!lastFinished||!ticks[lastFinished];
+ if(!undo.hidden)undo.textContent="Desfazer · "+itinerary[equipmentOrder.get(lastFinished)].act+", passo "+itinerary[equipmentOrder.get(lastFinished)].n;
+ updateOrin();
+ if(!inStory())return;
+ activeArticle=art;
+ document.getElementById("route-done").hidden=!!art;
+ storyBar.hidden=!art;
+ if(!art)return;
+ const s=byStep.get(current);
+ const row=itinerary[equipmentOrder.get(current)];
+ const act=art.closest(".actsec"),part=art.closest(".part");
+ const partName=part.querySelector("h3 span").textContent;
+ storyHead.textContent=`${row.act}   /   ${partName}`;
+ document.getElementById("step-num").textContent=`Passo ${row.n} de ${act.querySelectorAll(".st").length}`;
+ document.getElementById("act-meter").style.width=(row.n-1)/act.querySelectorAll(".st").length*100+"%";
+ art.hidden=false;
+ art.querySelector("details").open=true;
+ const list=art.querySelector(".step-how");
+ if(changed){
+  list.before(sceneControl);list.after(actions);
+  const opts=document.getElementById("line-choice");
+  opts.replaceChildren(...s.p.map((line,i)=>new Option((i+1)+" · "+labelFor(s,i),i)));
+ }
+ const i=selectedLine(s);
+ // Os riscos específicos de um encontro acompanham a instrução em leitura.
+ const windows={
+  "a1-29":[[2,2]],"a1-31":[[10,11]],"a1-32":[[1,1],[2,2]],"a1-36":[[4,4]],
+  "a1-37":[[2,3]],"a1-38":[[1,2]],"a1-40":[[7,8]],"a1-41":[[3,4]],
+  "a2-5":[[2,3]],"a2-9":[[2,2],[3,3],[4,4]],"a2-10":[[4,5]],"a2-12":[[3,3]],
+  "a2-13":[[1,3]],"a2-16":[[3,4]],"a3-3":[[9,10]],"a3-7":[[3,4]],"a3-9":[[3,4]],
+  "a3-11":[[3,4]],"a3-14":[[3,6],[7,7],[0,0]]
+ };
+ const strategy=art.querySelectorAll(".encounter");
+ if(changed||sceneControl.dataset.pos!==String(i)){
+  strategy.forEach((el,n)=>{
+   const [min,max]=windows[current]?.[n]||[1,s.p.length];
+   const immediate=i+1>=min&&i+1<=max;
+   el.classList.toggle("at-risk",immediate);
+   el.open=immediate;
+  });
+  sceneControl.dataset.pos=i;
+ }
+ const future=art.querySelector(".after-path");
+ if(future)future.hidden=i!==s.p.length-1;
+ const recovery=art.querySelector(".sb>.recovery");
+ document.getElementById("quick-recovery").hidden=!recovery;
+ const caution=art.querySelector(".hazard:not(.after-path)");
+ if(caution)caution.classList.toggle("already-shown",i>0);
+
+ list.querySelectorAll(":scope>li").forEach((li,n)=>li.classList.toggle("reading-now",n===i));
+ const chapter=Object.entries(chapters[s.id]||{}).filter(([k])=>Number(k)<=i+1).at(-1)?.[1];
+ document.getElementById("line-text").textContent=`Agora · ${i+1}/${s.p.length}${chapter?"   /   "+chapter:""}`;
+ document.getElementById("line-choice").value=String(i);
+ const target=mapTargets.get(pinFor(current,i))||mapTargets.get(current);
+ const go=document.getElementById("active-map");
+ go.hidden=!target;
+ if(target){
+  const d=target.point.data;
+  go.dataset.destination=d?.id||current;
+  go.innerHTML=mapIcon("center")+" "+esc(d?destinationLabel(d):"Ver no mapa");
+ }
+ const jump=document.getElementById("branch");
+ jump.hidden=!(s.id==="a1-31"&&i<13);
+ jump.textContent="Já tenho os dois ingredientes · ir à entrega";
+ document.getElementById("previous-line").disabled=i===0;
+ document.getElementById("next-line").hidden=i===s.p.length-1;
+ document.getElementById("finish").classList.toggle("last",i===s.p.length-1);
+ document.getElementById("line-preview").textContent=i===s.p.length-1?"Confira as coletas antes de concluir.":("A seguir · "+labelFor(s,i+1));
+ const itemJump=document.getElementById("jump-loot");
+ itemJump.hidden=!(s.items?.length||transfers[current]);
+ const selected=itemJump.hidden?"":"Coletas do passo · "+((s.items?.length||0)+(transfers[current]?1:0));
+ itemJump.textContent=selected;
+ document.getElementById("no-map").hidden=!!target;
+ document.getElementById("go-tactics").hidden=!art.querySelector(".encounter:not(.at-risk)");
+ document.getElementById("current-actions").hidden=!art.querySelector(".map-link,.locate-list");
+ const ingredients=document.getElementById("ingredients");
+ ingredients.hidden=s.id!=="a1-31"||i<5||i>8;
+ for(const btn of ingredients.querySelectorAll("button"))btn.setAttribute("aria-pressed",String(!!preferences.positions[btn.dataset.ingredient]));
+}
+function updateOrin(){
+ const orin=document.querySelector(".orin-kit");
+ if(orin){
+  const lvl=+lvSelect.value;
+  orin.innerHTML=(campaignStage()==="ka"?"Gale está na reserva. Use um pergaminho de Mísseis Mágicos se disponível.":"Com Gale ativo, confira se preparou Mísseis Mágicos.")+
+  (lvl>=11?" Se aprendeu Imobilizar Monstro, confira a resistência lendária e a chance antes de gastar o espaço."+(lvl>=12?" Só use Magia Agravada se foi escolhida no nível 12 e há pontos disponíveis.":""):"");
+ }
+}
+function positionStory(){
+ scrollTo({top:0,behavior:"instant"});
+ requestAnimationFrame(()=>{followRegion();storyHead.focus({preventScroll:true})});
+}
+function selectLine(i){
+ const step=byStep.get(resume.dataset.id);
+ if(!step||i<0||i>=step.p.length)return;
+ preferences.positions[step.id]=i;
+ persistExtras();updateStory();hide();
+ sceneControl.scrollIntoView({block:"start",behavior:"instant"});
+ document.getElementById("line-text").focus({preventScroll:true})
+}
+function chooseMode(next,remember=false){
+ if(inStory()&&next==="guide"){
+  activeArticle?.querySelectorAll(".encounter").forEach(e=>e.open=true);
+ }
+ mode=next;closeIndex();hide();
+ if(inStory()&&body.dataset.w)document.querySelector("#who button").click();
+ if(remember){
+  preferences.mode=next;persistExtras();
+  if(location.hash&&location.protocol.startsWith("http"))history.replaceState(history.state,"",location.pathname+location.search);
+ }
+ updateStory();scheduleRegion()
+}
+function showStory(remember=true){
+ chooseMode("journey",remember);positionStory()
+}
+function showGuide(){
+ chooseMode("guide",true);
+ if(resume.dataset.id)openStep(resume.dataset.id);
+ else scrollTo({top:0,behavior:"instant"})
+}
+document.getElementById("go-story").onclick=()=>showStory();
+document.getElementById("go-guide").onclick=showGuide;
+document.getElementById("route-done").querySelector("button").onclick=showGuide;
+document.getElementById("line-choice").onchange=e=>selectLine(+e.target.value);
+document.getElementById("previous-line").onclick=()=>selectLine(selectedLine(byStep.get(resume.dataset.id))-1);
+document.getElementById("next-line").onclick=()=>selectLine(selectedLine(byStep.get(resume.dataset.id))+1);
+document.getElementById("branch").onclick=()=>selectLine(13);
+document.getElementById("active-map").onclick=e=>mapTargets.get(e.currentTarget.dataset.destination)?.open(e.currentTarget);
+document.getElementById("jump-loot").onclick=()=>{
+ const first=activeArticle.querySelector(".handover,.loot");
+ first.scrollIntoView({block:"start"});
+ first.querySelector("input,button")?.focus({preventScroll:true})
+};
+document.getElementById("current-actions").onclick=()=>activeArticle.querySelector(".map-link,.locate-list")?.scrollIntoView({block:"start"});
+document.getElementById("go-tactics").onclick=()=>{
+ const fight=activeArticle.querySelector(".encounter:not(.at-risk)")||activeArticle.querySelector(".encounter");
+ fight.open=true;fight.scrollIntoView({block:"start"});fight.querySelector("summary").focus({preventScroll:true})
+};
+document.getElementById("quick-recovery").onclick=()=>{
+ const box=activeArticle.querySelector(".sb>.recovery");
+ box.open=true;box.scrollIntoView({block:"start"});box.querySelector("summary").focus({preventScroll:true})
+};
+document.getElementById("ingredients").onclick=e=>{
+ const b=e.target.closest("[data-ingredient]");
+ if(!b)return;
+ preferences.positions[b.dataset.ingredient]=b.getAttribute("aria-pressed")!=="true";persistExtras();updateStory()
+};
+document.getElementById("finish").onclick=()=>{
+ const id=resume.dataset.id;
+ if(!id)return;
+ lastFinished=id;
+ document.getElementById("c-"+id).click();positionStory()
+};
+document.getElementById("undo-last").onclick=()=>{
+ const id=lastFinished;lastFinished="";
+ if(id&&ticks[id])document.getElementById("c-"+id).click();
+ positionStory()
+};
+document.addEventListener("click",e=>{
+ if(!inStory())return;
+ if(e.target.closest(".st>details>summary"))e.preventDefault();
+ const hash=e.target.closest('a[href^="#"]')?.hash;
+ if(hash&&/^#(ato-\d|regras|grupo)$/.test(hash))chooseMode("guide");
+});
+window.addEventListener("hashchange",openAnchor);
+function openAnchor(){
+ const hash=location.hash;
+ if(hash==="#campanha")showStory(false);
+ if(hash==="#guia")chooseMode("guide");
+ if(/^#(ato-\d|regras|grupo)$/.test(hash)){
+  chooseMode("guide");document.getElementById(hash.slice(1))?.scrollIntoView()
+ }
+ if(hash.startsWith("#p-")&&byStep.has(hash.slice(3)))openStep(hash.slice(3))
+}
+
 const sync=document.getElementById("sync");
 let doc=null,ready=false,pend=false,busy=false;
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){warnLocal()}}
 async function save(){saveLocal();if(!doc||!ready)return;if(busy){pend=true;return}
  busy=true;try{await doc.set({ticks});sync.textContent="Progresso salvo na sua conta."}catch(e){sync.textContent="Não consegui salvar na conta agora; ficou salvo neste navegador."}
  busy=false;if(pend){pend=false;save()}}
 
 document.getElementById("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
  if(e.target.closest(".st")&&equipmentOrder.has(k))viewedStep="";
+ if(e.target.checked&&preferences.items[k]){delete preferences.items[k];persistExtras()}
  if(e.target.checked)ticks[k]=true;else delete ticks[k];render();save()});
 const hideBox=document.getElementById("hide");
 const hideKey="bg3-honra-hide-done";
@@ -4037,19 +5002,19 @@ document.getElementById("who").addEventListener("click",e=>{const b=e.target.clo
 const dlg=document.getElementById("dlg");
 document.getElementById("reset").addEventListener("click",()=>dlg.showModal());
 document.getElementById("no").addEventListener("click",()=>dlg.close());
-document.getElementById("yes").addEventListener("click",()=>{ticks={};viewedStep="";lvSelect.value="";lvSelect.dispatchEvent(new Event("change"));render();save();dlg.close()});
+document.getElementById("yes").addEventListener("click",()=>{lastFinished="";ticks={};preferences.keepGale=false;preferences.items={};preferences.positions={};persistExtras();viewedStep="";lvSelect.value="";lvSelect.dispatchEvent(new Event("change"));render();save();dlg.close()});
 
 addEventListener("claude:export",e=>e.detail.setRows("#list",[
  ...RULES.g.flatMap(g=>g[1].map(i=>({"Seção":"Regras","Parte":g[0],"Passo":i[1],"Item":"","Para":"","Feito":ticks[i[0]]?"sim":"não"}))),
  ...ACTS.flatMap(a=>a.parts.flatMap(pt=>pt.steps.flatMap(s=>[{"Seção":a.t,"Parte":pt.t,"Passo":s.t,"Item":"","Para":"","Feito":ticks[s.id]?"sim":"não"},...(s.items||[]).map(i=>({"Seção":a.t,"Parte":pt.t,"Passo":s.t,"Item":IT[i[1]][0],"Para":P[i[2]],"Feito":ticks[i[0]]?"sim":"não"}))])))]));
-render();
+updateLevels();filterIndex();render();
 const regions=[...document.querySelectorAll(".actsec")];
 let themePending=false;
 function followRegion(){
  themePending=false;
  const current=regions.filter(s=>s.offsetHeight&&s.getBoundingClientRect().top<innerHeight*.62).at(-1);
  const active=current||document.getElementById("p-"+resume.dataset.id)?.closest(".actsec");
- const region=active?.id||"ato-1";
+ const region=active?.id||(inStory()?"ato-3":"ato-1");
  if(document.body.dataset.region!==region){
   document.body.dataset.region=region;
   if(current&&!query.value&&side.offsetWidth&&!side.matches(":hover,:focus-within")&&!document.body.classList.contains("navopen")){
@@ -4065,10 +5030,17 @@ addEventListener("scroll",scheduleRegion,{passive:true});
 addEventListener("resize",scheduleRegion);
 const regionObserver=new ResizeObserver(scheduleRegion);
 regions.forEach(region=>regionObserver.observe(region));
+openAnchor();
 followRegion();
 document.getElementById("nav-search").onclick=()=>idxBtn.click();
-document.getElementById("nav-team").onclick=()=>openBuild(ticks[switchStep]?"ka":"ga","vc");
+document.getElementById("nav-team").onclick=()=>openBuild(campaignStage(),"vc");
 document.getElementById("nav-map").onclick=()=>{
+ if(inStory()){
+  const target=activeArticle&&document.getElementById("active-map");
+  if(target&&!target.hidden)mapTargets.get(target.dataset.destination)?.open(document.getElementById("nav-map"));
+  else showGuide();
+  return;
+ }
  const visible=[...document.querySelectorAll(".part")].filter(el=>el.offsetHeight&&el.querySelector(".vw"));
  const near=el=>{const r=el.getBoundingClientRect();return Math.max(0,r.top-innerHeight*.4,innerHeight*.4-r.bottom)};
  const part=visible.sort((a,b)=>near(a)-near(b))[0];
