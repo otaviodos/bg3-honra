@@ -985,6 +985,15 @@ dialog,#build-dialog,#eqd,#tip{background:var(--wash);color:var(--ink);border-co
  .actsec>header{background:linear-gradient(90deg,var(--deep),color-mix(in srgb,var(--deep) 75%,transparent) 52%,transparent),var(--vista) 78% bottom/cover,var(--sky)}
  .actsec>header a,.actsec .tally{background:var(--deep);padding:3px 6px;border-radius:3px}
 }
+.hazard,.encounter{border-inline-start:3px solid var(--metal);background:color-mix(in srgb,var(--bg) 76%,transparent);margin:10px 0;padding:10px 14px;font-size:15px}
+.hazard{border-color:#ff9d80}
+.hazard strong{display:block;color:#ffbda4;line-height:1.4;margin-bottom:4px}
+.encounter b,.reference{color:var(--metal)}
+.reference{font-size:14px;white-space:nowrap}
+.st details.encounter>summary{font-size:16px;font-weight:650;min-height:38px;color:var(--metal);padding:4px 0;justify-content:space-between}
+.encounter div{margin-top:6px}
+.boss nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
 </style>
 <style>@media(min-width:851px){#eqfab svg{display:none}}</style><nav id="dock" aria-label="Atalhos da campanha"><button type="button" id="nav-search"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M16 16l5 5M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0"/></svg>Buscar</button>
 <button type="button" id="nav-map"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Mapa</button>
@@ -1113,7 +1122,7 @@ cadeia:["Relâmpago em Cadeia","Chain Lightning","O relâmpago atinge o alvo e p
 desintegrar:["Desintegrar","Disintegrate","Grande dano de força em um alvo. Se ele passar no teste de Destreza, evita o dano.","webp"],
 esfera_otiluke:["Esfera Congelante de Otiluke","Otiluke's Freezing Sphere","Explosão de frio em área. Pode ser lançada imediatamente ou guardada por alguns turnos.","webp"],
 porta:["Porta Dimensional","Dimension Door","Teleporta você e um aliado adjacente até 18 m. Fuga de emergência."],
-imob_monstro:["Imobilizar Monstro","Hold Monster","Como Imobilizar Pessoa, mas em qualquer criatura. Paralisado não usa Ação Lendária."],
+imob_monstro:["Imobilizar Monstro","Hold Monster","Pode paralisar um alvo válido. Confira as imunidades e a resistência antes de lançar. Exige concentração."],
 cone_frio:["Cone de Frio","Cone of Cold","8d8 de frio em cone; teste de Constituição para metade."],
 armadura_arcana:["Armadura Arcana","Mage Armour","Sem armadura, a CA base vira 13 + modificador de Destreza até o descanso longo. Combina com o Manto potente."],
 furia:["Fúria","Rage","Ação bônus: resistência a dano contundente, perfurante e cortante, dano extra corpo a corpo e vantagem em testes de Força. Em fúria não se lança magia nem se concentra."],
@@ -1527,11 +1536,11 @@ const PARTYWHY=[
  "**Reservas que aparecem depois:** Halsin (fim do Ato 1), Jaheira (Ato 2) e Minsc (Ato 3). Nenhum supera esse grupo; deixe no acampamento."
 ];
 
-const RULES={id:"regras",t:"Regras de ouro",goal:"Valem a run inteira. Um TPK vem de um erro numa luta, não de falta de dano.",g:[
- ["Antes da luta",[["g1","Evitar toda luta difícil até o nível 5"],["g2","Deixar Tia Ethel, a Phase Spider e a Crèche para o nível 6"],["g10","Começar todo combate com surpresa; se a luta é certa, não abrir diálogo"],["g6","Mandar todo barril explosivo para o acampamento"],["g11","Alerta cedo em pelo menos um personagem"],["r1","Mandar um personagem sozinho desarmar armadilhas (Shift+G desagrupa)"]]],
- ["Durante a luta",[["r2","Controle vale mais que dano: chefe incapacitado não usa Ação Lendária"],["r3","Levantar caídos no mesmo turno, com Palavra Curativa à distância"],["g8","Jogar poções nos caídos em vez de andar até eles"],["r4","Ficar longe de beiradas; ter Queda Suave antes de áreas com abismo"]]],
- ["Quando a luta vira",[["r5","A run só acaba se os 4 caírem: tirar 1 personagem com Fugir e ressuscitar os outros com o Withers"],["r6","Um Pergaminho de Revivificação em cada personagem"]]],
- ["Logística",[["g3","Guardar Poção de Velocidade, Elixir de Força do Gigante da Colina e Elixir de Sede de Sangue para os chefes"],["g12","Elixir de Força do Gigante da Colina na Karlach ou na Lae'zel antes de lutas grandes"],["g4","Orientação em todo teste de perícia"],["g5","Inspiração só para diálogos importantes"],["g7","Respec e subir de nível reabastecem vendedores"],["g9","Vender o que não usa até o fim do Ato 2"],["r7","Backup do save fora do jogo só contra save corrompido"]]]]};
+const RULES={id:"regras",t:"Regras de ouro",goal:"Antes de agir, confira o risco do diálogo, o limite de turnos e a saída. Estas marcações são lembretes e não avançam a rota.",g:[
+ ["Antes da luta",[["g1","Evitar toda luta difícil até o nível 5"],["g2","Prefira nível 6 para Tia Ethel e a aranha. Siga a recomendação do passo para o Criadouro."],["g10","Tente surpreender apenas se o alvo puder ser surpreendido e você não perder uma saída por diálogo. Alerta impede surpresa."],["g6","Mandar todo barril explosivo para o acampamento"],["g11","Alerta cedo em pelo menos um personagem"],["r1","Mandar um personagem sozinho desarmar armadilhas (Shift+G desagrupa)"]]],
+ ["Durante a luta",[["r2","Examine o chefe e as imunidades. Incapacitar costuma impedir ações lendárias. Confira a condição antes de confiar no controle."],["r3","Levantar caídos no mesmo turno, com Palavra Curativa à distância"],["g8","Jogar poções nos caídos em vez de andar até eles"],["r4","Fique longe das bordas. Use Queda Suave só em descidas com destino seguro. Ela não protege contra todo abismo."]]],
+ ["Quando a luta vira",[["r5","Há saída? Afaste um aliado, use Fugir se disponível e ressuscite os outros com Funestus no acampamento. Sem fuga, proteja quem pode levantar o grupo e use pergaminhos. Diálogos, explosões e contagens podem encerrar a partida mesmo com sobreviventes."],["r6","Um Pergaminho de Revivificação em cada personagem"]]],
+ ["Logística",[["g3","Guardar Poção de Velocidade, Elixir de Força do Gigante da Colina e Elixir de Sede de Sangue para os chefes"],["g12","Elixir de Força do Gigante da Colina na Karlach ou na Lae'zel antes de lutas grandes"],["g4","Use Orientação quando disponível. Confira antes se o conjurador já mantém outra concentração."],["g5","Inspiração só para diálogos importantes"],["g7","Respec e subir de nível reabastecem vendedores"],["g9","Vender o que não usa até o fim do Ato 2"],["r7","Backup do save fora do jogo só contra save corrompido"]]]]};
 
 const ACTS=[
 {id:"ato-1",t:"Ato 1",goal:"Nível 5 antes dos líderes goblins e nível 6 antes da Tia Ethel, da Phase Spider e da Crèche. A Forja Adamantina só faz 2 peças.",
@@ -1663,7 +1672,7 @@ const ACTS=[
    "**Entregue os ingredientes.** Viaje à Gruta do Lago Ebâneo. Volte ao local de Blurg e fale com Omeluum. Selecione quem deve receber o poder do parasita, transfira os ingredientes para esse personagem e deixe que ele conduza a conversa.",
    "**Beba a poção.** Entregue os cogumelos, aceite beber e continue o exame. Há uma resistência automática de Constituição CD 15. Depois, para resistir às ilusões e ao pânico, escolha Sabedoria ou Inteligência conforme o melhor bônus do personagem (CD 10 e depois CD 15).",
    "**Não gaste Inspiração só pelas botas.** Falhas podem causar envenenamento, desvantagem em testes de Carisma ou o efeito temporário Dazed. Mesmo passando em tudo, o girino permanece. O sinal de conclusão é receber o poder ilitide (Survival Instinct) e ver a investigação encerrada no diário.",
-   "**Compre as Botas de Tempestade Estrondosa.** A oferta do anel é uma negociação separada. Termine o diálogo, fale novamente com Omeluum e abra a troca pelo ícone de comércio. Procure as botas na aba de equipamentos, pague e confira o inventário do protagonista. Volte à lista da Colônia Miconídea para marcar a compra."],items:[["i1-15","staffbless","vc","Segunda arma: troque pelo cajado Magifaísca quando quiser Bênção grátis antes de um chefe."]]},
+   "**Compre as Botas de Tempestade Estrondosa.** A oferta do anel é uma negociação separada. Termine o diálogo, fale novamente com Omeluum e abra a troca pelo ícone de comércio. Procure as botas na aba de equipamentos, pague e confira o inventário do protagonista. Registre a compra aqui ou na lista da Colônia Miconídea. Ambas atualizam o mesmo item."],items:[["i1-15","staffbless","vc","Segunda arma: troque pelo cajado Magifaísca quando quiser Bênção grátis antes de um chefe."]]},
   {id:"a1-32",t:"Espectador, Bulete e duergar (opcional)",alias:"Spectator, Bulette e Duergar (opcional)",lv:"5",map:"u",p:["**Espectador.** A oeste do posto selûnita, aproxime só um aliado das figuras petrificadas. Ao surgir o monstro, concentre o dano nele. Se um drow for dominado, um golpe fraco pode quebrar o encanto.",
    "**Bulete.** Examine as escamas dela antes de atacar. Prefira golpes fortes a vários acertos fracos e mantenha o grupo longe das bordas. Se precisar, recue para o posto.",
    "**Duergar.** Fale com Spaw para receber a missão da praia, aproxime-se pelo alto e priorize o líder que levanta os cadáveres. Informe Spaw do resultado. Não embarque ainda."]},
@@ -1726,7 +1735,7 @@ const ACTS=[
   {id:"a1-46",t:"Sangue de Lathander, na câmara secreta",wiki:"Find_the_Blood_of_Lathander",lv:"7",map:"w",p:["**Gire as duas estátuas** na passagem oeste do salão. A do sul deve olhar para oeste, a do norte para leste. Se a do sul travar, aplique {s:graxa} à base e tente novamente.",
    "**Passe pelas barreiras.** Destrua os cristais de energia à distância. Desagrupe um aliado para desarmar os emissores de pulsos no modo por turnos. Contorne a segunda barreira pelas rochas para enxergar o cristal escondido.",
    "**Antes de puxar a maça**, clique no encaixe do pedestal, insira o Brasão do Mestre da Aurora e confirme. Só então recolha o Sangue de Lathander. Se esqueceu o brasão, volte ao vitral."],items:[["i1-29","blood","sh","Arma dela até o fim do jogo."]]},
-  {id:"a1-47",t:"Conferir antes do Ato 2",lv:"7",p:["**Abra Equipamento deste passo** e confira os itens marcados. Distribua pergaminhos de cura e ressurreição e guarde o Ferro Infernal. Resolva as missões pendentes do santuário e de Nere.",
+  {id:"a1-47",t:"Conferir antes do Ato 2",lv:"7",p:["**Abra Equipamento deste passo** e confira os itens marcados. Distribua pergaminhos de cura e ressurreição e guarde o Ferro Infernal. Confirme o resultado do santuário e de Nere no diário. A troca de região já pode ter encerrado missões pendentes.",
    "**Entre no Ato 2.** Para seguir a rota dos Harpistas, volte a Forjatroz e use o elevador. Leve uma tocha ou o truque {s:luz}. Siga a patrulha até a Estalagem Última Luz."]}]}],
  gear:[
   ["arma simples + escudo → {i:spellsparkler} + escudo","arma inicial → {i:justice}","{i:everburn} → {i:unseen}","maça + {i:safeguard} → {i:blood} + {i:safeguard}"],
@@ -1741,7 +1750,7 @@ const ACTS=[
   "**Elmo do Crânio de Troz e Adamantine Splint exigem armadura pesada:** só a Lae'zel usa sem penalidade. A Brunea de Adamantina vai para a Karlach, que é quem mais apanha.",
   "**Magifaísca com as Luvas dos Céus Beligerantes:** cada feixe do Raio Místico gera Cargas Elétricas e, no Honra, isso deixa o alvo Reverberando.",
   "**Você fica com pouco item no Ato 1** de propósito: o que protege o grupo neste ato é a armadura das duas linhas de frente."],
- boss:[["Tia Ethel","Cria cópias ilusórias que somem com qualquer dano","Bata com armas; magias de área estouram as cópias"],["Dror Ragzlin","Mirar um aliado dele dá ação extra aos Absolutistas","Barris, com ele isolado"],["Grym","Ao apanhar, dobra o movimento e ganha 10 PV temporários","Comando: Parar; martelo da forja"],["Phase Spider Matriarch","Atacar os filhotes dispara a Tumba de Teia","Foque nela"],["Bulette","Contra-ataca se apanhar com as escamas de diamante ativas","Pare de bater nesses turnos"],["Spectator","Pesadelo Ocular depois de 5 Sonhos Paranoicos","Mate rápido"],["Inquisidor W'wargaz","Até 2 garras psíquicas por rodada quando ele ou aliados apanham","Foque nele"]]},
+},
 {id:"ato-2",t:"Ato 2",goal:"Ketheric no nível 9, com a Bênção da Pixie, a Nightsong libertada e os Thorm resolvidos na conversa.",
  parts:[
  {t:"Last Light Inn",steps:[
@@ -1818,7 +1827,7 @@ const ACTS=[
    "**Procure Mizora** em outra cápsula no centro de transformação. Examine o painel e selecione a opção de libertação. Antes de descer pelo elevador, use o dispositivo de restauração quando todos precisarem. No Honra, reserve-o para a preparação final.",
    "**Na arena**, mande o aliado mais móvel para a plataforma de Aylin e use Ajudar nas correntes. Priorize o devorador de mentes. O diálogo de arrependimento pode pular a fase humana de Ketheric. Libertar Aylin por si só remove a invulnerabilidade.",
    "**Contra o Apóstolo de Myrkul**, intercepte os necromitas antes que ele os consuma. Saia da aura para curar e mantenha alguém fora da plataforma central.",
-   "**Antes do portal**, saqueie o corpo de Ketheric na plataforma. Recolha a pedra e o Escudo de Ketheric. Confira o escudo no inventário e marque a caixa do passo anterior. Só então use o portal de saída."]}]}],
+   "**Antes do portal**, saqueie o corpo de Ketheric na plataforma. Recolha a pedra e o Escudo de Ketheric. Confira o escudo no inventário e registre a coleta aqui ou na caixa do passo anterior. Só então use o portal de saída."]}]}],
  gear:[
   ["{i:spellsparkler} + {i:sentinel}","{i:justice} → {i:halberd}","{i:unseen}","{i:blood} + {i:safeguard} → {i:ketheric}"],
   ["{i:fistbreaker}","{i:haste} → {i:flawed_helm}","{i:grymskull}","{i:holylance}"],
@@ -1831,7 +1840,7 @@ const ACTS=[
  gearNote:["**Anel de Fulgor + Anel de Brilho Contestador:** fique iluminado ({s:luz} em você). Cada magia de dano faz o alvo brilhar, e daí em diante cada feixe do Raio Místico causa +2 radiante.",
   "**Manto potente não é armadura:** você troca a armadura média por ela e por {s:armadura_arcana}. Perde cerca de 1 de CA e ganha o seu Carisma no dano de cada truque e PV temporários a cada turno.",
   "**Anel Perigoso fica de fora:** dá vantagem no ataque, mas desvantagem nos testes de resistência, e no Honra um teste perdido pode encerrar a run."],
- boss:[["Kar'niss","Fanático morto pode silenciar quem o matou","Mate os fanáticos com a Karlach ou a Lae'zel"],["Malus Thorm","Ao apanhar, as assistentes gritam em área","Conversa; ou assistentes primeiro"],["Gerringothe","Ao perder armadura, transforma inimigos em ouro","Conversa; ou incapacite antes"],["Yurgir","Emboscada em quem está Caçado","Persuasão"],["Balthazar","Mortes criam névoa que cura mortos-vivos","Barris; saia da névoa"],["Ketheric","Revida quando um lacaio sob ordens dele ataca","Padrão Hipnótico nos lacaios"],["Apóstolo de Myrkul","Amedronta quem ataca","Proteção contra o Bem e o Mal"]]},
+},
 {id:"ato-3",t:"Ato 3",goal:"Nível 12 logo cedo, depois os chefes. Banquete dos Heróis antes de cada um.",
  parts:[
  {t:"Rivington e Wyrm's Crossing",steps:[
@@ -1880,7 +1889,7 @@ const ACTS=[
   {id:"a3-7",t:"Libertar Esperança e derrotar Raphael",alias:"Raphael",wiki:"Save_Hope",lv:"12",map:"b",p:["**Ache a prisão.** Depois de obter o Martelo Órfico, volte pelo corredor leste até a escotilha em X −6450, Y 2910. Equipe o martelo como arma antes de descer. Mantenha o grupo longe das bordas para evitar quedas.",
    "**Quebre as correntes.** Elimine os espectadores e aproxime o portador do martelo de cada cristal. Use a ação especial da arma em cada um dos dois cristais, sem mirar em Esperança. Confirme que ela entrou como aliada e volte pela escotilha. Recoloque sua arma de combate antes de tocar no portal.",
    "**Prepare o grupo** longe do centro. Interaja com o portal para iniciar o encontro e tente convencer Yurgir a mudar de lado. Se falhar, espalhe os personagens para reduzir o dano em área.",
-   "**Destrua os pilares** com dano de força ou concussão e mantenha Esperança protegida. Examine Raphael antes de lançar magias radiantes. Depois da vitória, saqueie a armadura e use o portal para voltar à loja."],items:[["i3-8","helldusk_armour","ka","CA 21 na Karlach sem exigir proficiência."]]}]},
+   "**Destrua os pilares** com dano de força ou concussão e mantenha Esperança protegida. Examine Raphael antes de lançar magias radiantes. Depois da vitória, saqueie a armadura e use o portal para voltar à loja."],items:[["i3-8","helldusk_armour","ka","CA 21 na Karlach sem exigir proficiência. Confira a interação com Frenesi antes da troca."]]}]},
  {t:"Chefes no nível 12",steps:[
   {id:"a3-9",t:"Cazador",wiki:"Szarr_Palace",lv:"12",map:"b",p:["**Recupere o anel.** Entre no Palácio Szarr pela muralha e desça ao andar dos aposentos. No canil (X −1289, Y 982), aproxime-se com Percepção alta para detectar Godey. Convença-o a entregar o anel da família ou derrote-o e saqueie o corpo.",
    "**Aprenda a senha.** No quarto de hóspedes em X −1299, Y 967, mantenha o grupo no corredor e lance {s:remover_maldicao} no corpo de Victoria. Espere o efeito necrótico sumir. Abra o armário de mogno e use Ler no dicionário de Kozakura. Só recolhê-lo não ensina as palavras.",
@@ -1908,7 +1917,7 @@ const ACTS=[
    "**Obtenha o Amuleto de Bhaal.** Apresente as mãos aos guardas da antecâmara. Para poupar Valeria, recuse o sacrifício e derrote Sarevok. Abra o inventário dele, recolha o amuleto e liberte Valeria das correntes na sala do ritual.",
    "**Abra a primeira porta.** Volte aos esgotos e viaje às Ruínas da Cidade Baixa. Se a porta de pedra permanecer fechada, atire em um dos corpos pendurados sobre o círculo (X −142, Y 934) para fazer o sangue cair nele.",
    "**Atravesse a emboscada.** Na passagem, localize o conjurador que mantém a contagem, use mobilidade para alcançá-lo e elimine-o primeiro. Só na porta interna (X 2, Y 1006) encoste o Amuleto de Bhaal. Recupere os recursos antes de avançar ao altar e reserve Inspiração para proteger o refém no diálogo.",
-   "**Na luta em grupo**, examine Imparável. Retire as cargas com vários impactos, como {s:misseis} de um pergaminho ou de Gale. Faça os atacantes agirem logo depois, antes que as cargas voltem. Para o Impulso Sombrio em duelo, a luta muda. Após vencer, pegue a pedra e liberte o refém."]}]},
+   "**Na luta em grupo**, examine Imparável. Retire as cargas com vários impactos, como {s:misseis} de um pergaminho. Faça os atacantes agirem logo depois, antes que as cargas voltem. Mantenha distância da borda e verifique o Edito de Bhaal antes de terminar cada turno. No duelo individual do Impulso Sombrio, examine os efeitos do duelista e a forma de Orin antes de atacar. Após vencer, pegue a pedra e liberte o refém."]}]},
  {t:"Final",steps:[
   {id:"a3-15",t:"Subir ao cérebro",wiki:"Confront_the_Elder_Brain",lv:"12",map:"b",p:["**Antes do barco**, confirme as três pedras, faça o descanso longo, distribua poções e pergaminhos de mobilidade e equipe o grupo. A viagem ao Tanque Mórfico inicia a reta final.",
    "**Nos esgotos**, viaje às Ruínas da Cidade Baixa e siga a passagem até o cais marcado. Interaja com o barco e confirme o aviso. Após a tentativa de dominar o cérebro, resolva no prisma quem usará as pedras.",
@@ -1916,7 +1925,7 @@ const ACTS=[
   {id:"a3-16",t:"Aliados, dragão e acesso à coroa",alias:"Mizora e o dragão",wiki:"The_High_Hall",lv:"12",map:"b",p:["**Ao chegar ao topo**, abra as ações de aliados disponíveis e convoque reforços para ocupar o centro. Se Mizora estiver disponível, use-a para apoiar o avanço. A rota também funciona sem ela.",
    "**Avance pelas rampas laterais** para evitar os tentáculos da superfície. Use {s:porta}, voo ou Disparada. Neutralize os devoradores de mentes junto à coroa para reduzir o risco de atordoamento.",
    "**Não pare para matar o dragão.** Se ele alcançar a equipe, use controle apenas se o exame indicar chance favorável. Guarde as ações do portador das pedras para a coroa."]},
-  {id:"a3-17",t:"Abrir o portal e derrotar o Cérebro de Netheril",alias:"Os apoios e o portal",wiki:"The_Netherbrain/Combat",lv:"12",map:"b",p:["**Junte o grupo junto à coroa.** Selecione o aliado ilitide que carrega as pedras das pedras e use Compulsão de Karsus na coroa. Proteja quem está canalizando até o portal abrir. Entre com os quatro assim que possível.",
+  {id:"a3-17",t:"Abrir o portal e derrotar o Cérebro de Netheril",alias:"Os apoios e o portal",wiki:"The_Netherbrain/Combat",lv:"12",map:"b",p:["**Proteja o portador na coroa.** Espalhe os demais aliados para reduzir os saltos de energia. Selecione o aliado ilitide que carrega as pedras e use Compulsão de Karsus na coroa. Proteja quem está canalizando até o portal abrir. Entre com os quatro assim que possível.",
    "**Ataque o Cérebro de Netheril.** No Honra, examine as imunidades a cada rodada. Alterne os tipos de dano que usou na rodada anterior. Separe os golpes físicos, de força e elementais para não perder um turno inteiro.",
    "**Observe as plataformas.** Quando surgirem os orbes, salte, voe ou use {s:nebuloso} para sair das superfícies marcadas antes da detonação. Priorize terminar a luta enquanto ainda há terreno seguro."]}]}],
  gear:[
@@ -1929,9 +1938,9 @@ const ACTS=[
   ["{i:greaterhealth}","{i:mistystep}","{i:harpers}","{i:restoration}"],
   ["{i:coruscation} + {i:callous}","{i:crusher} + {i:regen}","{i:caustic}","{i:ringprot} + {i:mental}"]],
  gearNote:["**Legado dos Mestres custa 2.100 po no Honra.** Comece a juntar ouro no fim do Ato 2.",
-  "**A Armadura do Crepúsculo do Inferno não exige proficiência:** na Karlach vira CA 21, resistência a fogo e −3 em todo dano recebido.",
+  "**A Armadura do Crepúsculo do Inferno não exige proficiência.** CA 21, resistência a fogo e redução de 3 de dano. Interação com Frenesi não confirmada. Mantenha a brunea disponível caso a condição de armadura pesada apareça.",
   "**Quando você pegar o Direito de Nascença,** o Elmo Quebra-punhos passa para a Shadowheart."],
- boss:[["Raphael","Encanta quem ataca","Barris nos 4 pilares"],["Cazador","Enxame vampírico toda rodada","Guardiões Espirituais e Bola de Fogo"],["Orin","Revida em quem ataca","Imobilizar Monstro com Magia agravada"],["Gortash","Marca quem bate nele","Steel Watch desligada antes"],["Coroa de Karsus","Energia salta para 3 alvos a menos de 8 m","Fiquem espalhados"]]}
+}
 ];
 
 const SLOTS=["Arma","Cabeça","Capa","Armadura","Luvas","Botas","Amuleto","Anéis"];
@@ -2062,16 +2071,95 @@ const placeNames={
 };
 const gameName=name=>placeNames[name?.replaceAll('’',"'")]||name;
 const bilingualPlace=name=>gameName(name)===name?name:gameName(name)+' · '+name;
+// A ficha do encontro é a fonte tanto do índice quanto do alerta no passo.
+// [nome, gatilho, resposta, artigo]. IDs internos podem divergir do número visível.
+const fights={
+ "a1-29":[["Bulete","As escamas concedem 100 PV temporários. Enquanto durarem, dano abaixo de 15 não a afeta e o primeiro golpe pode provocar retaliação.","Afaste aliados das bordas e entre si. Concentre golpes de pelo menos 15 de dano para romper as escamas. Se só tiver ataques fracos, recue para o posto.","Diamond_Scales"]],
+ "a1-31":[["Bernard · opcional","Uma resposta hostil pode iniciar o combate. O autômato pode saltar e causar dano elétrico.","Se só quer as botas, volte após pegar os fungos. Para subir ao topo, leia os versos primeiro. Se houver luta, espalhe o grupo e saia da aura.","Bernard"]],
+ "a1-32":[["Espectador","Ao acumular cinco Sonhos Paranoicos pode usar o Pesadelo Ocular.","Aproxime um aliado separado. Não agrupe a equipe ao redor das estátuas. Concentre os ataques no Espectador e confira a contagem.","Spectator"]],
+ "a1-36":[["Dror Ragzlin","Mirar um aliado dele pode conceder Surto de Ação aos absolutistas próximos.","Termine compras e resgates primeiro. Isole Dror, separe os conjuradores e evite dar ataques extras ao grupo dele.","Dror_Ragzlin"]],
+ "a1-37":[["Tia Ethel","Conjurar pode gerar novas cópias uma vez por rodada. Círculos mais altos podem criar mais ilusões.","Examine a reação antes de conjurar. Use armas nas cópias enquanto estiver disponível. Se a reação já foi gasta, vários projéteis podem limpar as restantes. Para negociar, tire Silêncio e pare o dano contínuo.","Auntie_Ethel/Combat"]],
+ "a1-38":[["Aranha Interplanar Matriarca","Atacar filhotes pode prender o agressor em uma tumba de teia.","Destrua ovos antes da luta, se for seguro. Priorize a matriarca e confirme que ninguém está na ponte de teia antes de queimá-la.","Phase_Spider_Matriarch"]],
+ "a1-40":[["Nere","Depois de ser atacado, pode criar cópias de Visagem Psiônica que reagem a novos ataques.","Afaste o grupo da lava antes da explosão. Quando a proteção aparecer, examine a condição e separe o atacante dos aliados antes de gastar outro golpe.","Legendary_action"]],
+ "a1-41":[["Troz · Grym","Ao ser atingido pode dobrar o movimento e ganhar 10 PV temporários. Ao perdê-los emite uma onda de 4d8 trovejante com empurrão de 4 m.","Fique fora da linha da lava. Aqueça Troz com a lava, atraia-o para o cadinho e tire os aliados do centro antes de acionar o martelo. Confira os PV temporários antes de atacar.","Grym"]],
+ "a1-45":[["Inquisidor W’wargaz","Ataques contra ele ou aliados podem invocar até duas garras psíquicas por rodada.","Separe os conjuradores. Priorize o inquisidor e evite gastar ataques isolados nos aliados dele enquanto puder invocar garras.","Legendary_action"]],
+ "a2-5":[["Kar’niss","Ao matar um fanático, o atacante pode sofrer 6d10 psíquico e Silêncio uma vez por rodada.","Examine a reação. Se Santuário o proteger, use um aliado resistente para finalizar um fanático. Preserve quem precisa conjurar e foque o guia assim que puder.","Kar%27niss"]],
+ "a2-9":[["Thisobald Thorm","A mudança de bebida pode desencadear um transbordamento.","Prepare o diálogo antes de se sentar. Se houver luta, separe os aliados, examine as resistências e saia das áreas afetadas antes de atacar.","Thisobald_Thorm/Combat"],
+ ["Gerringothe Thorm","A perda de partes da armadura pode incapacitar por quatro turnos.","Guarde o ouro no acampamento antes da conversa. Espalhe o grupo antes de destruir as caveiras. Evite expor todos à mesma reação.","Gerringothe_Thorm/Combat"],
+ ["Malus Thorm","Pode puxar um alvo ou provocar gritos das assistentes.","Use o diálogo primeiro. Se falhar, separe o grupo e neutralize as assistentes antes de concentrar dano no médico.","Malus_Thorm/Combat"]],
+ "a2-10":[["Oliver","Eliminar as sombras pode provocar a reação de Oliver.","Não encerre o turno de todos junto às sombras. Destrua os reforços à distância, saia das áreas indicadas e confira a barreira antes de avançar.","Legendary_action"]],
+ "a2-12":[["Balthazar","Uma morte pode criar miasma que cura mortos-vivos e fere os vivos.","Mantenha os combatentes longe dos corpos, saia da nuvem e puxe os mortos-vivos para fora dela. Examine a forma atual antes de lançar magias.","Balthazar"]],
+ "a2-13":[["Yurgir","Atacar ou conjurar com o personagem Caçado pode ativar uma emboscada.","Tente o diálogo. Se falhar, identifique o retrato marcado, tire o alvo do alcance e use outro personagem para atacar.","Yurgir/Combat"]],
+ "a2-15":[["Ketheric Thorm","Um lacaio sob ordens dele pode provocar um ataque adicional de Ketheric.","Controle o lacaio marcado e separe o grupo das bordas. Depois da fuga, recupere recursos antes de pular.","Ketheric_Thorm/Combat"]],
+ "a2-16":[["Apóstolo de Myrkul","O primeiro agressor pode sofrer Olhar dos Mortos. A aura junto da plataforma impede cura.","Liberte Aylin se estiver presa. Comece com alguém resistente, intercepte os necromitas e deixe uma rota para sair da aura antes de curar.","Apostle_of_Myrkul"]],
+ "a3-3":[["Viconia · Casa do Pesar","Atacar os aliados dela pode ativar Santuário da Perda. Dano radiante pode ser devolvido.","Separe o grupo na entrada, examine as condições de cada alvo e troque o tipo de dano antes de gastar uma magia radiante.","Viconia_DeVir/Combat"]],
+ "a3-7":[["Raphael","A reação pode atingir o agressor e aliados próximos. Cambions protegidos podem devolver dano radiante em dobro como fogo.","Espalhe o grupo antes de tocar o portal. Examine os cambions e use força ou concussão nos pilares. Não conte com barris para neutralizar os quatro.","Raphael/Combat"]],
+ "a3-9":[["Cazador","Se capturado, Astarion pode morrer permanentemente no início do quarto turno. O enxame é uma reação possível.","Use Ajudar no Astarion preso e confirme que voltou a agir. Mantenha aliados afastados da borda e confira o alvo do enxame.","Cazador_Szarr/Combat"]],
+ "a3-11":[["Titã da Vigília de Aço","No Honra, Molhado não concede a vulnerabilidade elétrica esperada contra o Titã.","Resgate os reféns antes de sabotar a Fundição. Examine a defesa atual e retire aliados da área de explosão dos vigias.","Steel_Watcher_Titan/Combat"]],
+ "a3-12":[["Gortash","O ataque pode deixar o agressor marcado.","Desligue a Vigília antes. Afaste o marcado de outros aliados, destrua os emissores de longe e saia dos círculos das granadas.","Enver_Gortash/Combat"]],
+ "a3-13":[["Ansur · evitar","Atacar pode provocar um sopro de retaliação.","A rota dispensa esse combate. Não abra a passagem das tochas. Se já entrou na Via do Draco, volte pela entrada e viaje para a Cidade Baixa.","Ansur/Combat"]],
+ "a3-14":[["Sarevok e o caminho ao templo","Sarevok pode contra-atacar. Depois do tribunal, Ghislev inicia uma contagem letal na passagem.","Guarde mobilidade para alcançar Ghislev. Derrube-o ou aplique Silêncio e confira que a contagem parou. Não espere para limpar os arqueiros.","Farslayer_of_Bhaal_Ghislev"],
+ ["Orin · grupo","Na forma de Algoz, um golpe corpo a corpo pode provocar um empurrão. Se ela não gastar a ação lendária na rodada, confira o Edito de Bhaal.","Fique longe da borda. Quem receber o Edito deve matar outra criatura antes de encerrar o próximo turno ou morre na hora. Reserve um inimigo fraco, dê o golpe final com o marcado e confira que o efeito saiu.","Bhaal%27s_Edict"],
+ ["Orin · duelo","No duelo individual do Impulso Sombrio, o Edito da luta em grupo não se aplica.","Confira a forma e os efeitos antes de escolher a ação. Use os recursos do duelista. Não planeje a abertura com projéteis de companheiros ausentes.","Orin/Combat"]],
+ "a3-16":[["Dragão e Coroa de Karsus","O dragão pode revidar. A energia da coroa pode saltar entre três alvos próximos em até 8 m.","Avance pelas laterais sem parar para matar o dragão. Separe os personagens, proteja o portador das pedras até o turno seguinte e prepare a entrada no portal.","Legendary_action"]],
+ "a3-17":[["Cérebro de Netheril","No Honra, os tipos de dano da rodada anterior podem se tornar ineficazes. O contador e as plataformas limitam o tempo.","Antes de atacar, examine as imunidades. Alterne dano e saia de cada superfície marcada antes da detonação. Terminar o contador sem vencer encerra a partida.","The_Netherbrain/Combat"]]
+};
+fights["a1-32"].push(fights["a1-29"][0]);
+const portal="Ao passar a noite no mirante, mande um aliado rápido interagir com o portal astral em até três turnos. Basta um. Use Disparada e deixe os atacantes para trás. Dentro do prisma, ajude o Imperador e mantenha-o vivo. Se ele morrer aqui, a campanha termina.";
+const warnings={
+ "a1-2":["Leme · 15 turnos","Já envie um aliado ao transponder. Se Comando falhar, deixe a espada. Não volte à cápsula de cura durante a luta. Sair do leme pode encerrar a partida."],
+ "a1-3":["Transponder","Interaja antes de acabar a contagem de 15 turnos. Não recue para a sala da cápsula de cura."],
+ "a1-4":["Perigo nos destroços","Não se submeta ao beijo do ilitide moribundo. Se Gale morrer, afaste-se da aura do corpo e reviva-o imediatamente. A orbe pode encerrar a partida após descansos longos."],
+ "a1-12":["Antes de entrar na enseada","Prepare o grupo fora da praia. Se já ouviu Mirkon, vá até ele sem descansar. Mantenha a concentração de Umbralma.","Time_sensitive_activities"],
+ "a1-14":["Aceite agora, furte só no passo 35","Roubar durante o ritual pode provocar um massacre. Primeiro obtenha as provas nos passos 16 e 24.","Steal_the_Sacred_Idol"],
+ "a1-17":["Incêndio em andamento","Depois de se aproximar, não viaje nem descanse. Abra a saída de Florrick e retire Benryn antes de partir.","Time_sensitive_activities"],
+ "a1-19":["Leia as duas alavancas","Acione o freio. Soltar o freio arremessa Barcus para longe.","Rescue_the_Gnome"],
+ "a1-30":["Thulla primeiro","Cure a gnoma assim que chegar à plataforma de Spaw. Não deixe o veneno avançar durante descansos enquanto explora a torre.","Time_sensitive_activities"],
+ "a1-34":["Antes do furto","Confirme que o rito foi interrompido e a missão de Mol está ativa. Se o círculo continuar em andamento, não retire o ídolo.","Steal_the_Sacred_Idol"],
+ "a1-37":["Máscaras da bruxa","Se todos vestirem as máscaras e falharem na resistência, a campanha pode acabar. Atravesse a ilusão sem equipá-las."],
+ "a1-38":["Abismo","Não salte com o grupo no buraco escuro. Para procurar a gema, desça ao piso do covil. Volte pelo poço."],
+ "a1-40":["Antes de negociar com Philomeen","Deixe o restante da equipe a mais de 18 m do barril. Não a desafie a detonar. Peça só o frasco. Depois do chamado de Nere, resolva o desabamento sem descansar nem sair."],
+ "a1-42":["Antes de aceitar a transição","Confira no diário se resolveu os líderes, os refugiados e o ritual. A passagem pode avançar essas missões. Salve os gnomos antes de sair de Forjatroz.","Time_sensitive_activities"],
+ "a1-45":["Vlaakith · derrota imediata","Não desafie a deusa a provar seu poder, não entregue Umbralma e não tente ler os pensamentos dela. Falhar no teste pode provocar Desejo e encerrar a campanha.","Vlaakith"],
+ "a1-46":["Antes de puxar a maça","Insira o brasão do vitral no pedestal. Se a armadilha disparar, há quatro rodadas para desativar a arma ou escapar da destruição do mosteiro.","Find_the_Blood_of_Lathander"],
+ "a2-1":["Orbe de Gale","A partir deste ato, não use a ação manual de detonação. Ela pode encerrar a partida. A decisão por diálogo no final do Ato 3 é diferente."],
+ "a2-3":["Antes de falar com Isobel","Posicione a equipe no quarto primeiro. Se Isobel cair e for levada, a proteção da estalagem pode ruir, matando moradores.","Resolve_the_Abduction"],
+ "a2-5":["Sombras profundas","Uma tocha não basta nas áreas densas. Confira a bênção da fada ou a lanterna antes de atravessar.","Shadow_Curse"],
+ "s2-1":["Pendor das Sombras · sem volta","Antes de aceitar a travessia, confirme resgates e recompensa de Alfira. Depois de resolver a Canção da Noite, insistir em voltar ao Ato 1 apesar dos avisos pode encerrar a campanha."],
+ "a2-15":["Último descanso antes do salto","Depois que Ketheric fugir, saia para uma área segura e recupere recursos. Na Colônia não há acampamento nem viagem livre.","Mind_Flayer_Colony"],
+ "a2-16":["Colônia · sem acampamento","Recuse detonar Gale na cena da Colônia. Esse fim antecipado não concede a conquista da Honra. Na cápsula de Mizora, escolha libertar. Matá-la com Wyll protagonista causa derrota."],
+ "a3-1":["Antes de Rivington · defesa do prisma",portal,"Help_Your_Protector"],
+ "a3-6":["Antes de viajar","Se assinou com Raphael, recupere o contrato no Arquivo antes de sair depois do alarme. Tentar voltar sem ele pode encerrar a campanha.","House_of_Hope"],
+ "a3-8":["Ao falar com Haarlep","Recuse entregar corpo e mente. Ceder ambos encerra a partida. Para as luvas, recuse o acordo e saqueie Haarlep após o combate."],
+ "a3-7":["Antes do portal","Se assinou com Raphael, confirme que destruiu o contrato. Leve o Martelo Órfico para libertar Esperança e recupere recursos antes de sair."],
+ "a3-10":["Trono de Ferro · 5 turnos","Resgate antes de destruir a Fundição ou atacar Gortash. Reserve a volta ao submarino. Se nenhum integrante voltar a tempo, a partida termina.","Iron_Throne"],
+ "a3-11":["Antes de sabotar","Confirme a volta dos reféns no submarino. Destruir a Fundição antes do resgate compromete os prisioneiros.","Disable_the_Steel_Watch"],
+ "a3-14":["Emboscada antes do templo","Interrompa Ghislev antes do fim do ritual. Na luta em grupo contra Orin, confira o Edito de Bhaal a cada rodada.","Farslayer_of_Bhaal_Ghislev"],
+ "a3-15":["Antes do barco e da decisão no prisma","Confira as três pedras e o Martelo Órfico antes de romper com o Imperador. Não o ataque fora do diálogo. Sem martelo e sem o Imperador, recusar a última oferta de Raphael pode encerrar a partida."],
+ "a3-17":["Limite de turnos","Entre no portal assim que abrir. Se o contador terminar antes de derrotar o cérebro, a campanha acaba. Não use a detonação manual de Gale."]
+};
+const wikiSource=page=>`<a class="reference" target="_blank" rel="noopener noreferrer" href="https://bg3.wiki/wiki/${page||'Game_Over'}">BG3 Wiki ↗</a>`;
+function briefing(step){
+ const warning=warnings[step.id];
+ const fightsHere=fights[step.id]||[];
+ return (warning?`<aside class="hazard"><strong>${esc(warning[0])}</strong> ${esc(warning[1])} ${wikiSource(warning[2])}</aside>`:"")+
+ fightsHere.map(([name,trigger,response,wiki])=>`<details class="encounter" open><summary>${esc(name)}</summary><div><b>Gatilho</b> · ${esc(trigger)}</div><div><b>Resposta</b> · ${esc(response)} ${wikiSource(wiki)}</div></details>`).join("");
+}
+function battleIndex(act){
+ const ids=act.parts.flatMap(pt=>pt.steps.filter(step=>fights[step.id]));
+ return `<details class="boss"><summary><h3>Chefes do ${act.t} no Honra</h3></summary><nav>${ids.map(s=>`<button class="btn" type="button" data-fight="${s.id}">${esc(fights[s.id].map(f=>f[0]).join(' · '))}</button>`).join("")}</nav></details>`
+}
+
 function walkthrough(s){
  const steps=s.p.map(x=>`<li><p>${fmt(x)}</p></li>`).join("");
  const ref=s.wiki?`<a class="step-ref" href="https://bg3.wiki/wiki/${s.wiki}" target="_blank" rel="noopener noreferrer">Detalhes na BG3 Wiki (inglês) ↗</a>`:"";
- return `<ol class="step-how">${steps}</ol>${ref}`;
+ return `<ol class="step-how">${steps}</ol>${ref}${s.id==="a2-16"?`<aside class="hazard"><strong>Saída do Ato 2 · defesa do prisma</strong> ${portal} ${wikiSource("Help_Your_Protector")}</aside>`:""}`;
 }
 function stepHtml(s,n,point,locations=[]){
  const its=s.items||[];
  const links=locations.filter(p=>p.step===s.id&&!p.items.length);
  const locateList=links.length?`<div class="locate-list">${links.map(d=>`<button type="button" data-place="${d.id}">${esc(d.label)}</button>`).join("")}</div>`:"";
- return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img loading="lazy" src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}Ver no mapa</button>${point[3]||s.find?`<span>${esc(bilingualPlace(point[3]||s.find))}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(bilingualPlace(s.find))}</p>`:""}${locateList}<button type="button" class="eq-per-step" data-gear-step="${s.id}" aria-haspopup="dialog">Equipamento deste passo</button>${buildStepLink(s.id)}${walkthrough(s)}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
+ return `<article class="st${s.warn?" warn":""}" id="p-${s.id}">${ck(s.id).replace("<input","<input aria-label=\"Concluir "+esc(s.t)+"\"")}<details><summary><span class="sn">${n}</span><span class="stt">${esc(s.t)}</span>${s.lv?`<span class="lvb">Nv ${esc(s.lv)}</span>`:""}${its.length?`<span class="mini">${its.map(([id,k,o])=>`<a class="mi ${o}" href="https://gamestegy.com/bg3/wiki/${wikiPages[k]}" target="_blank" rel="noopener noreferrer" title="${esc(IT[k][0])} (${esc(P[o])}) · Gamestegy ↗" aria-label="${esc(IT[k][0])} na Gamestegy (nova aba)"><img loading="lazy" src="itens/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'◆'}))"></a>`).join("")}</span>`:""}</summary><div class="sb"><p class="level-note" hidden></p>${briefing(s)}${point?`<p class="meta map-link"><button type="button" data-locate="${s.id}">${mapIcon("center")}Ver no mapa</button>${point[3]||s.find?`<span>${esc(bilingualPlace(point[3]||s.find))}</span>`:""}</p>`:s.find?`<p class="meta">Buscar no mapa · ${esc(bilingualPlace(s.find))}</p>`:""}${locateList}<button type="button" class="eq-per-step" data-gear-step="${s.id}" aria-haspopup="dialog">Equipamento deste passo</button>${buildStepLink(s.id)}${walkthrough(s)}${s.roster?rosterHtml(s.roster):""}${its.length?`<ul class="loot">${its.map(item=>loot(item,locations.find(d=>d.step===s.id&&d.items.includes(item[1])))).join("")}</ul>`:""}</div></details></article>`}
 function openStep(id){const art=document.getElementById("p-"+id);if(!art)return;viewedStep=id;if(document.body.dataset.w)document.querySelector("#who button").click();if(hideBox.checked&&art.hidden){art.classList.add("review");art.hidden=false;}const d=art.querySelector("details");d.open=true;const box=art.getBoundingClientRect();if(box.top<110||box.bottom>innerHeight-60)art.scrollIntoView({block:"start"});art.classList.add("flash");setTimeout(()=>art.classList.remove("flash"),1200)}
 const crests={
  "ato-1":["Os Ermos","M24 3 10 23h7L5 39h38L31 23h7ZM24 18v29M14 47h20"],
@@ -2083,7 +2171,7 @@ function actTitle(act){
  return `<svg class="crest" viewBox="0 0 48 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span>${esc(act.t)}<small>${region}</small></span>`;
 }
 function actHtml(a){let n=0;const num={};{let k=0;a.parts.forEach(pt=>pt.steps.forEach(s=>num[s.id]=++k))}
- return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${actTitle(a)}</h2><span class="tally" data-t="${a.id}"></span>${a.id==="ato-1"?buildShortcut("ga","Grupo inicial"):""}<a href="#${a.id}-eq">Equipamento atual</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><button class="btn" type="button" data-gear-step="">Ver equipamento atual</button><details class="why"><summary>Dicas de equipamento do ${esc(a.t)}</summary><ul>${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></details></div><details class="boss"><summary><h3>Chefes do ${esc(a.t)} no Honra</h3></summary><table class="stack"><thead><tr><th>Chefe</th><th>Ação Lendária</th><th>Como neutralizar</th></tr></thead><tbody>${a.boss.map(b=>`<tr>${b.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></details></section>`}
+ return `<section class="sec wrap actsec" id="${a.id}"><header><h2>${actTitle(a)}</h2><span class="tally" data-t="${a.id}"></span>${a.id==="ato-1"?buildShortcut("ga","Grupo inicial"):""}<a href="#${a.id}-eq">Equipamento atual</a></header><p class="goal">${fmt(a.goal)}</p>${a.note?`<p class="notice">${fmt(a.note)}</p>`:""}${a.parts.map((pt,pi)=>{const sh=partShot(a,pi,num);return `<div class="part${sh?"":" nomap"}" id="${a.id}-pt${pi}"><h3><span>${esc(pt.t)}</span>${mapLinks(a.id,pi)}</h3><div class="pgrid">${sh}<div class="steps">${pt.steps.map(s=>stepHtml(s,num[s.id],PARTSHOT[a.id+":"+pi]?.p[s.id],PARTSHOT[a.id+":"+pi]?.extras)).join("")}</div></div></div>`}).join("")}<div class="gearbox" id="${a.id}-eq"><button class="btn" type="button" data-gear-step="">Ver equipamento atual</button><details class="why"><summary>Dicas de equipamento do ${esc(a.t)}</summary><ul>${a.gearNote.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></details></div>${battleIndex(a)}</section>`}
 
 const SLOTICON=["sword","helm","cloak","armor","gloves","boots","amulet","ring"];
 const AVC={vc:"var(--vc)",ka:"var(--ka)",lz:"var(--lz)",sh:"var(--sh)",ga:"#7fa7d9"};
@@ -2864,6 +2952,10 @@ side.innerHTML=`<a class="h" href="#grupo">Grupo e builds</a><a class="h" href="
 const buildEntry=document.createElement("div");
 buildEntry.innerHTML=buildShortcut("ga","Build do Gale") + buildShortcut("ka","Build da Karlach");
 side.firstElementChild.after(...buildEntry.children);
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-fight]");
+ if(button)openStep(button.dataset.fight);
+});
 const idxBtn=document.getElementById("idx");
 idxBtn.addEventListener("click",()=>{const o=document.body.classList.toggle("navopen");idxBtn.setAttribute("aria-expanded",String(o))});
 side.addEventListener("click",e=>{if(e.target.closest("a")&&document.body.classList.contains("navopen")){document.body.classList.remove("navopen");idxBtn.setAttribute("aria-expanded","false")}});
